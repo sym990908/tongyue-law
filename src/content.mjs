@@ -401,7 +401,7 @@ export const t = {
       cases: [
         { tag: 'Cross-border civil', p: 'Represented a client living abroad in a loan dispute with a local company; after several rounds of negotiation, a resolution was reached on the loan amount and the return of the client’s stored property.' },
         { tag: 'Sale contract', p: 'Represented a seller in terminating a purchase contract; through negotiation, a settlement was reached under which the counterparty refunded payments within an agreed period and paid compensation.' },
-        { tag: 'Corporate debt', p: 'Represented a company in contract litigation and successfully applied to join the counterparty’s actual controller as a defendant; the court held the controller jointly and severally liable.' },
+        { tag: 'Corporate debt', p: 'Represented a company in contract litigation and applied to join the counterparty’s actual controller as a defendant; the court held the controller jointly and severally liable.' },
         { tag: 'Expropriation', p: 'Assisted clients in communicating with the relevant authorities and submitting written opinions on housing expropriation compensation, asserting the lawful interests of family members.' },
       ],
       casesNote: 'Client identities, amounts, locations and other identifying details have been removed. Every matter has different facts; past results do not represent or predict the outcome of any other matter.',
