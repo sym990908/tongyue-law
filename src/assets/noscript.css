@@ -1,0 +1,4 @@
+/* Loaded only when JavaScript is disabled: always show the navigation. */
+.site-nav { display: block; }
+.nav-toggle { display: none; }
+@media (min-width: 900px) { .site-nav { display: flex; } }
