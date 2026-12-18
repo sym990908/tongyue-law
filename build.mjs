@@ -10,6 +10,8 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
 const SITE_URL = (process.env.SITE_URL || 'https://tongyue-law.pages.dev').replace(/\/$/, '');
+// Empty for a site served at the domain root (Cloudflare Pages). Set to /repo for GitHub project pages.
+const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
 
 const LANGS = ['zh', 'en'];
 const HTML_LANG = { zh: 'zh-CN', en: 'en' };
@@ -17,7 +19,9 @@ const OG_LOCALE = { zh: 'zh_CN', en: 'en_US' };
 const PAGES = { home: '/', practice: '/practice/', about: '/about/', contact: '/contact/', privacy: '/privacy/' };
 const NAV = ['home', 'practice', 'about', 'contact'];
 
-const pathFor = (lang, page) => (lang === 'zh' ? '' : '/en') + PAGES[page];
+const routeFor = (lang, page) => (lang === 'zh' ? '' : '/en') + PAGES[page];
+const pathFor = (lang, page) => BASE + routeFor(lang, page);
+const withBase = (p) => BASE + p;
 const other = (lang) => (lang === 'zh' ? 'en' : 'zh');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');
@@ -60,7 +64,7 @@ function head(lang, page, { noindex = false } = {}) {
     name: site.lawyer[lang],
     alternateName: site.lawyer[other(lang)],
     jobTitle: lang === 'zh' ? '律师' : 'Lawyer',
-    image: SITE_URL + '/assets/portrait.jpg',
+    image: SITE_URL + withBase('/assets/portrait.jpg'),
     email: 'mailto:' + site.email,
     telephone: '+86-178-5510-3428',
     url,
@@ -83,13 +87,13 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE_URL}/assets/portrait.jpg">
+<meta property="og:image" content="${SITE_URL}${withBase('/assets/portrait.jpg')}">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 <meta name="theme-color" content="#1f3a5a">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/styles.css?v=${assetVersion}">
-<noscript><link rel="stylesheet" href="/assets/noscript.css?v=${assetVersion}"></noscript>
-<script defer src="/assets/main.js?v=${assetVersion}"></script>
+<link rel="icon" href="${withBase('/assets/favicon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="${withBase('/assets/styles.css')}?v=${assetVersion}">
+<noscript><link rel="stylesheet" href="${withBase('/assets/noscript.css')}?v=${assetVersion}"></noscript>
+<script defer src="${withBase('/assets/main.js')}?v=${assetVersion}"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>`;
 }
@@ -175,7 +179,7 @@ const pageHead = (title, intro) => `<section class="page-head">
 </section>`;
 
 const portrait = (lang, cls) =>
-  `<img class="${cls}" src="/assets/portrait.jpg?v=${assetVersion}" width="375" height="563" alt="${esc(t[lang].about.photoAlt)}" decoding="async">`;
+  `<img class="${cls}" src="${withBase('/assets/portrait.jpg')}?v=${assetVersion}" width="375" height="563" alt="${esc(t[lang].about.photoAlt)}" decoding="async">`;
 
 // ---------- pages ----------
 function home(lang) {
@@ -336,7 +340,7 @@ function contact(lang) {
         <h2 id="contact-notice">${C.noticeTitle}</h2>
         <ul>${C.notice.map((n) => `<li>${n}</li>`).join('')}</ul>
       </aside>
-      <form class="form" id="contact-form" action="/api/contact" method="post" novalidate
+      <form class="form" id="contact-form" action="${withBase('/api/contact')}" method="post" novalidate
         data-msg-sending="${esc(F.sending)}" data-msg-success="${esc(F.success)}" data-msg-error="${esc(F.error)}"
         data-msg-invalid="${esc(F.invalid)}" data-mail="${site.email}" data-mail-label="${esc(F.mailFallback)}"
         data-mail-subject="${esc(lang === 'zh' ? '咨询预约留言' : 'Consultation booking request')}">
@@ -416,10 +420,10 @@ ${header('zh', 'home')}
   <div class="wrap">
     <h1>${z.title}</h1>
     <p class="lead">${z.text}</p>
-    <p><a class="btn" href="/">${z.back}</a></p>
+    <p><a class="btn" href="${pathFor('zh', 'home')}">${z.back}</a></p>
     <h2 lang="en">${e.title}</h2>
     <p class="lead" lang="en">${e.text}</p>
-    <p lang="en"><a class="btn btn-ghost" href="/en/">${e.back}</a></p>
+    <p lang="en"><a class="btn btn-ghost" href="${pathFor('en', 'home')}">${e.back}</a></p>
   </div>
 </section>
 </main>
@@ -437,9 +441,9 @@ function admin() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>留言管理 / Messages</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/styles.css?v=${assetVersion}">
-<script defer src="/assets/admin.js?v=${assetVersion}"></script>
+<link rel="icon" href="${withBase('/assets/favicon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="${withBase('/assets/styles.css')}?v=${assetVersion}">
+<script defer src="${withBase('/assets/admin.js')}?v=${assetVersion}"></script>
 </head>
 <body class="page-admin">
 <main id="main" class="section">
@@ -463,8 +467,9 @@ function admin() {
 }
 
 // ---------- write ----------
-async function out(path, html) {
-  const file = join(DIST, path.endsWith('/') ? path + 'index.html' : path);
+async function out(urlPath, html) {
+  const rel = urlPath.replace(/^\/+/, '');
+  const file = join(DIST, rel.endsWith('/') || rel === '' ? `${rel}index.html` : rel);
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html.replace(/\n\s*\n/g, '\n'), 'utf8');
 }
@@ -472,7 +477,7 @@ async function out(path, html) {
 await rm(DIST, { recursive: true, force: true });
 await buildAssets();
 const builders = { home, practice, about, contact, privacy };
-for (const lang of LANGS) for (const [key, fn] of Object.entries(builders)) await out(pathFor(lang, key), fn(lang));
+for (const lang of LANGS) for (const [key, fn] of Object.entries(builders)) await out(routeFor(lang, key), fn(lang));
 await out('404.html', notFound());
 await out('/admin/', admin());
 
@@ -483,5 +488,5 @@ await writeFile(
     .map((u) => `  <url><loc>${u}</loc></url>`)
     .join('\n')}\n</urlset>\n`
 );
-await writeFile(join(DIST, 'robots.txt'), (await readFile(join(DIST, 'robots.txt'), 'utf8')) + `Sitemap: ${SITE_URL}/sitemap.xml\n`);
+await writeFile(join(DIST, 'robots.txt'), (await readFile(join(DIST, 'robots.txt'), 'utf8')) + `Sitemap: ${SITE_URL}${withBase('/sitemap.xml')}\n`);
 console.log(`Built ${urls.length} pages + 404 + admin → dist/  (SITE_URL=${SITE_URL})`);
