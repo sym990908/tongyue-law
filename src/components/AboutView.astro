@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, t, type Lang } from '../data/site';
+import { pathFor, withBase } from '../utils/blog';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const A = t[lang].about;
+---
+<BaseLayout
+  lang={lang}
+  title={t[lang].titles.about}
+  description={t[lang].descriptions.about}
+  activeNav="about"
+  pageClass="about"
+  ogType="profile"
+  canonicalPath={pathFor(lang, 'about')}
+  zhAlternatePath={pathFor('zh', 'about')}
+  enAlternatePath={pathFor('en', 'about')}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{A.title}</h1>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap about-grid">
+      <div class="about-photo">
+        <img
+          class="portrait portrait-about"
+          src={withBase('/assets/portrait.jpg')}
+          width="375"
+          height="563"
+          alt={A.photoAlt}
+          decoding="async"
+        />
+      </div>
+      <div class="about-text">
+        <h2>{A.bioTitle}</h2>
+        {A.bio.map((p) => <p>{p}</p>)}
+        <div class="about-lists">
+          <div>
+            <h3>{A.eduTitle}</h3>
+            <ul class="plain">
+              {A.edu.map((e) => <li>{e}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>{A.rolesTitle}</h3>
+            <ul class="plain">
+              {A.roles.map((r) => <li>{r}</li>)}
+            </ul>
+          </div>
+        </div>
+        <p class="fineprint">
+          <a href={site.profileUrl} rel="noopener noreferrer" target="_blank">{A.profileLink} ↗</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <h2>{A.valuesTitle}</h2>
+      <ul class="values">
+        {A.values.map((v) => (
+          <li>
+            <h3>{v.h}</h3>
+            <p>{v.p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{A.casesTitle}</h2>
+      <ul class="cases">
+        {A.cases.map((c) => (
+          <li>
+            <span class="tag">{c.tag}</span>
+            <p>{c.p}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="fineprint">{A.casesNote}</p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>

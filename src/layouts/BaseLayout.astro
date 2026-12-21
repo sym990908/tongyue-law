@@ -1,0 +1,123 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, t, type Lang, type StaticPageKey } from '../data/site';
+import { absoluteUrl, otherLang, pathFor, rssPath, withBase } from '../utils/blog';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  activeNav?: StaticPageKey;
+  pageClass?: string;
+  noindex?: boolean;
+  canonicalPath?: string;
+  zhAlternatePath?: string;
+  enAlternatePath?: string;
+  switchLangHref?: string;
+  ogType?: 'website' | 'profile' | 'article';
+  articleMeta?: {
+    pubDate: Date;
+    updatedDate?: Date;
+    headline: string;
+  };
+}
+
+const {
+  lang,
+  title,
+  description,
+  activeNav,
+  pageClass = 'default',
+  noindex = false,
+  canonicalPath,
+  zhAlternatePath,
+  enAlternatePath,
+  switchLangHref,
+  ogType = 'website',
+  articleMeta,
+} = Astro.props;
+
+const htmlLang = lang === 'zh' ? 'zh-CN' : 'en';
+const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
+const currentPath = canonicalPath || Astro.url.pathname;
+const canonicalUrl = absoluteUrl(currentPath, Astro.site);
+const zhUrl = zhAlternatePath ? absoluteUrl(zhAlternatePath, Astro.site) : undefined;
+const enUrl = enAlternatePath ? absoluteUrl(enAlternatePath, Astro.site) : undefined;
+const portraitUrl = absoluteUrl(withBase('/assets/portrait.jpg'), Astro.site);
+
+const personLd = {
+  '@type': 'Person',
+  name: site.lawyer[lang],
+  alternateName: site.lawyer[otherLang(lang)],
+  jobTitle: lang === 'zh' ? '律师' : 'Lawyer',
+  image: portraitUrl,
+  email: `mailto:${site.email}`,
+  telephone: '+86-178-5510-3428',
+  worksFor: {
+    '@type': 'LegalService',
+    name: site.firm[lang],
+    telephone: '+86-571-8700-6666',
+    address: site.firmAddress[lang],
+  },
+  knowsLanguage: ['zh', 'en'],
+};
+
+const jsonLd = articleMeta
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: articleMeta.headline,
+      description,
+      inLanguage: htmlLang,
+      datePublished: articleMeta.pubDate.toISOString(),
+      ...(articleMeta.updatedDate ? { dateModified: articleMeta.updatedDate.toISOString() } : {}),
+      url: canonicalUrl,
+      image: portraitUrl,
+      author: personLd,
+      publisher: personLd,
+    }
+  : {
+      '@context': 'https://schema.org',
+      ...personLd,
+      url: canonicalUrl,
+    };
+
+const fallbackSwitch = switchLangHref || pathFor(otherLang(lang), activeNav || 'home');
+---
+<!doctype html>
+<html lang={htmlLang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={canonicalUrl} />
+  {zhUrl && <link rel="alternate" hreflang="zh-CN" href={zhUrl} />}
+  {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+  {zhUrl && <link rel="alternate" hreflang="x-default" href={zhUrl} />}
+  <link rel="alternate" type="application/rss+xml" title={`${site.name.zh} RSS`} href={rssPath('zh')} />
+  <link rel="alternate" type="application/rss+xml" title={`${site.name.en} RSS`} href={rssPath('en')} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={portraitUrl} />
+  <meta property="og:locale" content={ogLocale} />
+  <meta name="theme-color" content="#1f3a5a" />
+  <link rel="icon" href={withBase('/assets/favicon.svg')} type="image/svg+xml" />
+  <noscript><link rel="stylesheet" href={withBase('/assets/noscript.css')} /></noscript>
+  <script defer src={withBase('/assets/main.js')}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>
+<body class={`page-${pageClass}`}>
+  <a class="skip" href="#main">{t[lang].skip}</a>
+  <Header lang={lang} activeNav={activeNav} switchLangHref={fallbackSwitch} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer lang={lang} />
+</body>
+</html>

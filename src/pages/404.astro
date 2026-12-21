@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../data/site';
+import { pathFor } from '../utils/blog';
+
+const z = t.zh.notFound;
+const e = t.en.notFound;
+---
+<BaseLayout
+  lang="zh"
+  title={`${t.zh.titles.notFound} / ${t.en.titles.notFound}`}
+  description={t.zh.descriptions.home}
+  pageClass="404"
+  noindex={true}
+  canonicalPath={pathFor('zh', 'home')}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{z.title}</h1>
+      <p class="lead">{z.text}</p>
+      <p><a class="btn" href={pathFor('zh', 'home')}>{z.back}</a></p>
+      <h2 lang="en">{e.title}</h2>
+      <p class="lead" lang="en">{e.text}</p>
+      <p lang="en"><a class="btn btn-ghost" href={pathFor('en', 'home')}>{e.back}</a></p>
+    </div>
+  </section>
+</BaseLayout>

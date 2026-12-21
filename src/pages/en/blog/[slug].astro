@@ -1,0 +1,15 @@
+---
+import BlogPostView from '../../../components/BlogPostView.astro';
+import { getPostsByLang, postSlug } from '../../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPostsByLang('en');
+  return posts.map((post) => ({
+    params: { slug: postSlug(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+<BlogPostView post={post} lang="en" />

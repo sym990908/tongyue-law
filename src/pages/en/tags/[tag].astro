@@ -1,0 +1,19 @@
+---
+import TagDetailView from '../../../components/TagDetailView.astro';
+import { collectTags, getPostsByLang, tagSlug } from '../../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPostsByLang('en');
+  const tags = collectTags(posts);
+  return tags.map((item) => ({
+    params: { tag: item.slug },
+    props: {
+      tag: item.tag,
+      posts: posts.filter((p) => p.data.tags.some((tg) => tagSlug(tg) === item.slug)),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+<TagDetailView lang="en" tag={tag} posts={posts} />

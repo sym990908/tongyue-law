@@ -1,20 +1,27 @@
 {
   "name": "tongyue-law",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Bilingual (zh/en) personal website for lawyer Tong Yue, Zhejiang Jindao Law Firm",
+  "description": "Bilingual (zh/en) personal legal blog & professional website for Tong Yue, Zhejiang Jindao Law Firm",
   "type": "module",
   "scripts": {
+    "dev": "astro dev",
     "build": "node build.mjs",
     "audit": "node scripts/audit.mjs",
     "check": "node build.mjs && node scripts/audit.mjs",
+    "new-post": "node scripts/new-post.mjs",
     "preview": "npx wrangler pages dev dist",
     "deploy": "node build.mjs && node scripts/audit.mjs && npx wrangler pages deploy dist --project-name tongyue-law --branch main"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.18",
+    "astro": "^5.18.2"
   },
   "devDependencies": {
+    "pagefind": "^1.6.0",
     "wrangler": "^4.176.0"
   }
 }

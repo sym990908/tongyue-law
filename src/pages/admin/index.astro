@@ -1,0 +1,32 @@
+---
+import '../../styles/global.css';
+import { withBase } from '../../utils/blog';
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>留言管理 / Messages</title>
+  <link rel="icon" href={withBase('/assets/favicon.svg')} type="image/svg+xml" />
+  <script defer src={withBase('/assets/admin.js')}></script>
+</head>
+<body class="page-admin">
+  <main id="main" class="section">
+    <div class="wrap">
+      <h1>留言管理 <small>Messages</small></h1>
+      <p class="fineprint">仅供律师本人使用。留言保存 180 天后自动删除。/ For the lawyer only. Messages auto-expire after 180 days.</p>
+      <form id="admin-form" class="form admin-form">
+        <div class="field">
+          <label for="a-token">访问令牌 / Access token</label>
+          <input id="a-token" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn" type="submit">载入 / Load</button>
+      </form>
+      <div id="admin-status" class="form-status" role="status"></div>
+      <div id="admin-list"></div>
+    </div>
+  </main>
+</body>
+</html>

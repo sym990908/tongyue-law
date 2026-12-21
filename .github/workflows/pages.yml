@@ -30,8 +30,8 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
-      - name: Build
-        run: node build.mjs && node scripts/audit.mjs
+      - name: Build & Compliance Audit
+        run: npm run check
         env:
           SITE_URL: https://sym990908.github.io
           BASE_PATH: /tongyue-law

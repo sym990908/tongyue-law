@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { site, t, type Lang } from '../data/site';
+import { otherLang, pathFor, tagPath, type BlogEntry } from '../utils/blog';
+
+export interface Props {
+  lang: Lang;
+  tag: string;
+  posts: BlogEntry[];
+}
+
+const { lang, tag, posts } = Astro.props;
+const TG = t[lang].tags;
+const B = t[lang].blog;
+const heading = TG.tagHeading.replace('{tag}', tag);
+---
+<BaseLayout
+  lang={lang}
+  title={`${heading}｜${site.name[lang]}`}
+  description={t[lang].descriptions.tags}
+  activeNav="blog"
+  pageClass="tag-detail"
+  canonicalPath={tagPath(lang, tag)}
+  switchLangHref={pathFor(otherLang(lang), 'tags')}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{heading}</h1>
+      <p class="lead">
+        {B.postCount.replace('{n}', String(posts.length))} · <a href={pathFor(lang, 'tags')}>{TG.backToTags}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <ul class="post-list">
+        {posts.map((post) => <PostCard post={post} lang={lang} />)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

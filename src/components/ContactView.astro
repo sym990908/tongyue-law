@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, t, type Lang } from '../data/site';
+import { pathFor, withBase } from '../utils/blog';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const C = t[lang].contact;
+const F = C.form;
+const consentHtml = F.consent.replace('{privacy}', pathFor(lang, 'privacy'));
+---
+<BaseLayout
+  lang={lang}
+  title={t[lang].titles.contact}
+  description={t[lang].descriptions.contact}
+  activeNav="contact"
+  pageClass="contact"
+  canonicalPath={pathFor(lang, 'contact')}
+  zhAlternatePath={pathFor('zh', 'contact')}
+  enAlternatePath={pathFor('en', 'contact')}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{C.title}</h1>
+      <p class="lead">{C.intro}</p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap contact-grid">
+      <div>
+        <aside class="notice notice-strong" aria-labelledby="contact-notice">
+          <h2 id="contact-notice">{C.noticeTitle}</h2>
+          <ul>
+            {C.notice.map((n) => <li set:html={n} />)}
+          </ul>
+        </aside>
+
+        <form
+          class="form"
+          id="contact-form"
+          action={withBase('/api/contact')}
+          method="post"
+          novalidate
+          data-msg-sending={F.sending}
+          data-msg-success={F.success}
+          data-msg-error={F.error}
+          data-msg-invalid={F.invalid}
+          data-mail={site.email}
+          data-mail-label={F.mailFallback}
+          data-mail-subject={F.mailSubject}
+        >
+          <input type="hidden" name="lang" value={lang} />
+          <div class="hp" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <div class="field">
+            <label for="f-name">
+              {F.name}<span class="req" aria-hidden="true">*</span><span class="sr-only">({F.required})</span>
+            </label>
+            <input id="f-name" name="name" type="text" required maxlength="50" autocomplete="name" placeholder={F.namePh} />
+          </div>
+
+          <div class="field">
+            <label for="f-contact">
+              {F.contact}<span class="req" aria-hidden="true">*</span><span class="sr-only">({F.required})</span>
+            </label>
+            <input id="f-contact" name="contact" type="text" required maxlength="100" autocomplete="tel" placeholder={F.contactPh} />
+          </div>
+
+          <fieldset class="field">
+            <legend>{F.method}</legend>
+            <div class="radios">
+              {F.methods.map((m, i) => (
+                <label class="radio">
+                  <input type="radio" name="method" value={m} checked={i === 0} /> {m}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-area">
+              {F.area}<span class="req" aria-hidden="true">*</span><span class="sr-only">({F.required})</span>
+            </label>
+            <select id="f-area" name="area" required>
+              <option value="">{F.areaPh}</option>
+              {F.areas.map((a) => <option value={a}>{a}</option>)}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-time">{F.time}</label>
+            <input id="f-time" name="time" type="text" maxlength="60" placeholder={F.timePh} />
+          </div>
+
+          <div class="field">
+            <label for="f-message">{F.message}</label>
+            <textarea id="f-message" name="message" rows="4" maxlength="500" placeholder={F.messagePh}></textarea>
+          </div>
+
+          <div class="field">
+            <label class="check">
+              <input type="checkbox" name="consent" value="yes" required />
+              <span>
+                <span set:html={consentHtml} />
+                <span class="req" aria-hidden="true">*</span><span class="sr-only">({F.required})</span>
+              </span>
+            </label>
+          </div>
+
+          <button class="btn btn-block" type="submit">{F.submit}</button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="direct">
+        <h2>{C.directTitle}</h2>
+        <dl>
+          <dt>{C.phoneLabel}</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd>
+          <dt>{C.emailLabel}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          <dt>{C.firmPhoneLabel}</dt><dd><a href={site.firmPhoneHref}>{site.firmPhone}</a></dd>
+          <dt>{C.addressLabel}</dt><dd>{site.firm[lang]}<br />{site.firmAddress[lang]}</dd>
+        </dl>
+        <p class="fineprint">{C.hours}</p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

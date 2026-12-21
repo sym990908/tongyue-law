@@ -1,0 +1,44 @@
+---
+import { t, type Lang } from '../data/site';
+import {
+  categoryLabel,
+  formatDate,
+  isoDate,
+  pathFor,
+  postPath,
+  readingMinutes,
+  tagPath,
+  type BlogEntry,
+} from '../utils/blog';
+
+export interface Props {
+  post: BlogEntry;
+  lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+const B = t[lang].blog;
+const mins = readingMinutes(post.body, lang);
+const catName = categoryLabel(post.data.category, lang);
+const catHref = `${pathFor(lang, 'blog')}?category=${post.data.category}`;
+---
+<li class="post-card" data-category={post.data.category}>
+  <div class="post-meta">
+    <a class="post-cat" href={catHref}>{catName}</a>
+    <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate, lang)}</time>
+    <span aria-hidden="true">·</span>
+    <span>{B.readingTime.replace('{n}', String(mins))}</span>
+  </div>
+  <h3><a href={postPath(post)}>{post.data.title}</a></h3>
+  <p class="post-excerpt">{post.data.description}</p>
+  <div class="post-foot">
+    {post.data.tags.length > 0 ? (
+      <ul class="tag-list">
+        {post.data.tags.map((tag) => (
+          <li><a class="tag-chip" href={tagPath(lang, tag)}>#{tag}</a></li>
+        ))}
+      </ul>
+    ) : <span />}
+    <a class="read-more" href={postPath(post)}>{B.readMore} <span aria-hidden="true">→</span></a>
+  </div>
+</li>

@@ -1,0 +1,18 @@
+---
+import { t, type Lang } from '../data/site';
+import { pathFor } from '../utils/blog';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const H = t[lang].home;
+---
+<section class="cta-band">
+  <div class="wrap">
+    <h2>{H.ctaBandTitle}</h2>
+    <p>{H.ctaBandText}</p>
+    <a class="btn btn-light" href={pathFor(lang, 'contact')}>{H.ctaContact}</a>
+  </div>
+</section>

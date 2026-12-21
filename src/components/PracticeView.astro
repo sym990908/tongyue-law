@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, type Lang } from '../data/site';
+import { pathFor } from '../utils/blog';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const P = t[lang].practice;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<BaseLayout
+  lang={lang}
+  title={t[lang].titles.practice}
+  description={t[lang].descriptions.practice}
+  activeNav="practice"
+  pageClass="practice"
+  canonicalPath={pathFor(lang, 'practice')}
+  zhAlternatePath={pathFor('zh', 'practice')}
+  enAlternatePath={pathFor('en', 'practice')}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{P.title}</h1>
+      <p class="lead">{P.intro}</p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      {P.areas.map((area, i) => (
+        <article class="area" id={area.id}>
+          <div class="area-head">
+            <span class="card-num">{pad(i + 1)}</span>
+            <h2>{area.name}</h2>
+          </div>
+          <p class="area-summary">{area.summary}</p>
+          <div class="area-body">
+            <div>
+              <h3>{P.servicesLabel}</h3>
+              <ul class="ticks">
+                {area.services.map((s) => <li>{s}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h3>{P.clientsLabel}</h3>
+              <p>{area.clients}</p>
+              <p class="fineprint">
+                <a href={`${pathFor(lang, 'blog')}?category=${area.id}`}>{P.relatedPosts} →</a>
+              </p>
+            </div>
+          </div>
+        </article>
+      ))}
+      <p class="fineprint">{P.footnote}</p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>

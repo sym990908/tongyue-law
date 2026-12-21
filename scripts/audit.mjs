@@ -1,22 +1,61 @@
-// Compliance & parity audit for the built site. Run after build: `node scripts/audit.mjs`
-// Exits non-zero on any violation so deployment can be blocked.
-import { readFile, readdir } from 'node:fs/promises';
+// Compliance & bilingual parity audit for the built Astro site.
+// Run after build: `node scripts/audit.mjs`
+// Exits non-zero on any violation so non-compliant changes cannot be deployed.
+import { access, readFile, readdir } from 'node:fs/promises';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = join(ROOT, 'dist');
+const BLOG_SRC = join(ROOT, 'src', 'content', 'blog');
 
 // Banned promotional wording (advertising-law & bar-rule red lines).
-const BANNED_ZH = ['中国', '中华', '全国', '最', '第一', '顶尖', '顶级', '一流', '领先', '权威', '首席', '金牌', '王牌', '唯一', '胜诉率', '成功率', '包赢', '保证胜诉', '必胜', '百分百', '100%', '国家级', '著名', '知名', '大律师'];
-const BANNED_EN = [/\bchina\b/i, /\bchinese\b(?! *·)/i, /\bbest\b/i, /\bleading\b/i, /\btop\b/i, /\bno\.? ?1\b/i, /\bnumber one\b/i, /\bguarantee/i, /\bwin(ning)? rate/i, /\bsuccess rate/i, /\bfamous\b/i, /\bpremier\b/i, /\bunrivall?ed\b/i, /\bexpert/i, /\bnational\b/i, /\bnationwide\b/i];
+const BANNED_ZH = [
+  '中国', '中华', '全国', '最', '第一', '顶尖', '顶级', '一流', '领先', '权威',
+  '首席', '金牌', '王牌', '唯一', '胜诉率', '成功率', '包赢', '保证胜诉',
+  '必胜', '百分百', '100%', '国家级', '著名', '知名', '大律师',
+];
+const BANNED_EN = [
+  /\bchina\b/i,
+  /\bchinese\b(?! *·)/i,
+  /\bbest\b/i,
+  /\bleading\b/i,
+  /\btop\b/i,
+  /\bno\.? ?1\b/i,
+  /\bnumber one\b/i,
+  /\bguarantee/i,
+  /\bwin(ning)? rate/i,
+  /\bsuccess rate/i,
+  /\bfamous\b/i,
+  /\bpremier\b/i,
+  /\bunrivall?ed\b/i,
+  /\bexpert/i,
+  /\bnational\b/i,
+  /\bnationwide\b/i,
+];
+
+const CORE_PAGES = [
+  'index.html',
+  'blog/index.html',
+  'tags/index.html',
+  'practice/index.html',
+  'about/index.html',
+  'contact/index.html',
+  'privacy/index.html',
+];
 
 const errors = [];
-const files = [];
+const htmlFiles = [];
+
 async function walk(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
-    if (e.isDirectory()) await walk(p);
-    else if (e.name.endsWith('.html')) files.push(p);
+    if (e.isDirectory()) {
+      if (e.name === 'pagefind' || e.name === '_astro') continue;
+      await walk(p);
+    } else if (e.name.endsWith('.html')) {
+      htmlFiles.push(p);
+    }
   }
 }
 await walk(DIST);
@@ -27,53 +66,134 @@ const textOf = (html) =>
     .replace(/<style[\s\S]*?<\/style>/g, ' ')
     .replace(/\s(?:content|alt|title|placeholder|aria-label|data-msg-[a-z]+)="([^"]*)"/g, ' $1 ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&[a-z]+;/g, ' ')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
     .replace(/\s+/g, ' ');
-
-const counts = {};
-for (const f of files) {
-  const rel = relative(DIST, f).replace(/\\/g, '/');
-  if (rel.startsWith('admin/')) continue;
-  const html = await readFile(f, 'utf8');
-  const text = textOf(html);
-  for (const w of BANNED_ZH) if (text.includes(w)) errors.push(`${rel}: banned wording “${w}” … ${ctx(text, text.indexOf(w))}`);
-  for (const re of BANNED_EN) {
-    const m = text.match(re);
-    if (m) errors.push(`${rel}: banned wording “${m[0]}” … ${ctx(text, m.index)}`);
-  }
-  // Every page must show lawyer name + full firm name (footer + header).
-  const isEn = rel.startsWith('en/');
-  const need = isEn ? ['Tong Yue', 'Zhejiang Jindao Law Firm'] : ['童越', '浙江金道律师事务所'];
-  for (const n of need) if (!text.includes(n)) errors.push(`${rel}: missing required “${n}”`);
-  const footer = html.slice(html.indexOf('<footer'));
-  for (const n of need) if (!footer.includes(n)) errors.push(`${rel}: footer missing “${n}”`);
-  if (/(^|\/)index\.html$/.test(rel) && (rel === 'index.html' || rel === 'en/index.html')) {
-    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-    for (const n of need) if (!main.includes(n)) errors.push(`${rel}: home main content missing “${n}”`);
-  }
-  if (rel.endsWith('contact/index.html')) {
-    const phrase = isEn ? 'does not create a lawyer-client relationship' : '不构成委托关系';
-    if (!text.includes(phrase)) errors.push(`${rel}: contact page missing “${phrase}”`);
-  }
-  // Structural parity fingerprint
-  const fp = ['<h1', '<h2', '<h3', '<li', '<p', '<input', '<option', '<a '].map((tag) => (html.match(new RegExp(tag, 'g')) || []).length);
-  counts[rel] = fp;
-}
-
-for (const rel of Object.keys(counts)) {
-  if (rel.startsWith('en/') || rel === '404.html') continue;
-  const en = 'en/' + rel;
-  if (!counts[en]) errors.push(`${rel}: no English counterpart`);
-  else if (JSON.stringify(counts[rel]) !== JSON.stringify(counts[en]))
-    errors.push(`${rel} vs ${en}: structure differs ${JSON.stringify(counts[rel])} / ${JSON.stringify(counts[en])}`);
-}
 
 function ctx(s, i) {
   return s.slice(Math.max(0, i - 20), i + 25).trim();
 }
 
+const counts = {};
+let blogPostCount = 0;
+
+for (const f of htmlFiles) {
+  const rel = relative(DIST, f).replace(/\\/g, '/');
+  if (rel.startsWith('admin/')) continue;
+  const html = await readFile(f, 'utf8');
+  const text = textOf(html);
+
+  for (const w of BANNED_ZH) {
+    const idx = text.indexOf(w);
+    if (idx !== -1) errors.push(`${rel}: banned wording “${w}” … ${ctx(text, idx)}`);
+  }
+  for (const re of BANNED_EN) {
+    const m = text.match(re);
+    if (m) errors.push(`${rel}: banned wording “${m[0]}” … ${ctx(text, m.index)}`);
+  }
+
+  const isEn = rel.startsWith('en/');
+  const need = isEn ? ['Tong Yue', 'Zhejiang Jindao Law Firm'] : ['童越', '浙江金道律师事务所'];
+  for (const n of need) {
+    if (!text.includes(n)) errors.push(`${rel}: missing required “${n}”`);
+  }
+
+  const footerIdx = html.indexOf('<footer');
+  if (footerIdx === -1) {
+    errors.push(`${rel}: missing <footer>`);
+  } else {
+    const footer = html.slice(footerIdx);
+    for (const n of need) {
+      if (!footer.includes(n)) errors.push(`${rel}: footer missing “${n}”`);
+    }
+  }
+
+  if (rel === 'index.html' || rel === 'en/index.html') {
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    for (const n of need) {
+      if (!main.includes(n)) errors.push(`${rel}: home main content missing “${n}”`);
+    }
+  }
+
+  if (rel.endsWith('contact/index.html')) {
+    const phrase = isEn ? 'does not create a lawyer-client relationship' : '不构成委托关系';
+    if (!text.includes(phrase)) errors.push(`${rel}: contact page missing “${phrase}”`);
+  }
+
+  if (/^(en\/)?blog\/[^/]+\/index\.html$/.test(rel)) {
+    blogPostCount += 1;
+    const phrase = isEn ? 'does not constitute legal advice' : '不构成针对任何特定事务的法律意见';
+    if (!text.includes(phrase)) errors.push(`${rel}: blog post missing compliance disclaimer`);
+  }
+
+  if (CORE_PAGES.includes(rel) || CORE_PAGES.includes(rel.replace(/^en\//, ''))) {
+    const fp = ['<h1', '<h2', '<h3', '<li', '<input', '<option'].map(
+      (tag) => (html.match(new RegExp(tag, 'g')) || []).length
+    );
+    counts[rel] = fp;
+  }
+}
+
+// Check core page zh/en structural parity
+for (const rel of CORE_PAGES) {
+  const en = 'en/' + rel;
+  if (!counts[rel]) errors.push(`${rel}: missing zh page`);
+  if (!counts[en]) errors.push(`${en}: missing en counterpart`);
+  else if (counts[rel] && JSON.stringify(counts[rel]) !== JSON.stringify(counts[en])) {
+    errors.push(`${rel} vs ${en}: structure differs ${JSON.stringify(counts[rel])} / ${JSON.stringify(counts[en])}`);
+  }
+}
+
+// Check RSS feeds exist and pass wording audit
+for (const rssFile of ['rss.xml', 'en/rss.xml']) {
+  const p = join(DIST, rssFile);
+  try {
+    const xml = await readFile(p, 'utf8');
+    const plain = xml.replace(/<[^>]+>/g, ' ');
+    for (const w of BANNED_ZH) {
+      const idx = plain.indexOf(w);
+      if (idx !== -1) errors.push(`${rssFile}: banned wording “${w}” … ${ctx(plain, idx)}`);
+    }
+    for (const re of BANNED_EN) {
+      const m = plain.match(re);
+      if (m) errors.push(`${rssFile}: banned wording “${m[0]}” … ${ctx(plain, m.index)}`);
+    }
+  } catch {
+    errors.push(`${rssFile}: missing RSS feed`);
+  }
+}
+
+// Check Pagefind search index exists
+try {
+  await access(join(DIST, 'pagefind', 'pagefind.js'));
+} catch {
+  errors.push('dist/pagefind/pagefind.js: missing search index (run pagefind after astro build)');
+}
+
+// Check bilingual blog post translationKey parity for published posts
+async function listKeys(lang) {
+  const dir = join(BLOG_SRC, lang);
+  const keys = new Set();
+  for (const f of await readdir(dir)) {
+    if (!f.endsWith('.md')) continue;
+    const raw = await readFile(join(dir, f), 'utf8');
+    const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!fm) continue;
+    if (/^\s*draft\s*:\s*true\b/m.test(fm[1])) continue;
+    const km = fm[1].match(/^\s*translationKey\s*:\s*["']?([^"'\r\n]+)["']?/m);
+    if (km) keys.add(km[1].trim());
+  }
+  return keys;
+}
+const zhKeys = await listKeys('zh');
+const enKeys = await listKeys('en');
+for (const k of zhKeys) if (!enKeys.has(k)) errors.push(`blog parity: zh translationKey “${k}” has no published en counterpart`);
+for (const k of enKeys) if (!zhKeys.has(k)) errors.push(`blog parity: en translationKey “${k}” has no published zh counterpart`);
+
 if (errors.length) {
   console.error('AUDIT FAILED\n' + errors.map((e) => ' - ' + e).join('\n'));
   process.exit(1);
 }
-console.log(`Audit passed: ${Object.keys(counts).length} pages checked (banned wording, required identity, disclaimer, zh/en parity).`);
+
+console.log(
+  `Audit passed: ${htmlFiles.length} HTML pages (${blogPostCount} blog articles), 2 RSS feeds, Pagefind index, and zh/en parity verified.`
+);

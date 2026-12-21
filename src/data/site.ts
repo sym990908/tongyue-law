@@ -1,9 +1,13 @@
-// Bilingual content. Every key must exist in both `zh` and `en` (checked by build.mjs).
-// Compliance notes for editors:
-//  - No national-name promotional wording and no absolute claims; the banned list lives in scripts/audit.mjs
-//    and is enforced on every build.
-//  - No comparison with other lawyers or firms, no success-rate or outcome promises.
-//  - Case descriptions must stay de-identified (no names, amounts, places, dates).
+// Bilingual site metadata, UI strings, and static page copy.
+// Compliance rules (enforced automatically by scripts/audit.mjs on every build):
+//  - Lawyer name & full firm name appear on home and every page footer.
+//  - No national-name promotional wording, absolute/superlative claims, comparisons, or outcome promises.
+//  - Experience items stay strictly de-identified.
+//  - Contact form is booking/message only; no AI or online legal advice.
+
+export type Lang = 'zh' | 'en';
+export type CategoryKey = 'cross-border' | 'ecommerce' | 'equity' | 'family' | 'notes';
+export type StaticPageKey = 'home' | 'blog' | 'tags' | 'practice' | 'about' | 'contact' | 'privacy';
 
 export const site = {
   name: { zh: '童越 律师', en: 'Tong Yue, Attorney-at-Law' },
@@ -20,6 +24,14 @@ export const site = {
   firmPhoneHref: 'tel:+8657187006666',
   profileUrl: 'https://www.zjblf.com/index.php/lawyer-info.html?id=238',
   year: 2026,
+} as const;
+
+export const categories: Record<CategoryKey, { zh: string; en: string }> = {
+  'cross-border': { zh: '涉外与侨务', en: 'Cross-border & Diaspora' },
+  ecommerce: { zh: '跨境电商', en: 'Cross-border E-commerce' },
+  equity: { zh: '股权架构', en: 'Equity Structuring' },
+  family: { zh: '婚姻家事与继承', en: 'Family & Inheritance' },
+  notes: { zh: '执业随笔', en: 'Practice Notes' },
 };
 
 export const t = {
@@ -30,9 +42,18 @@ export const t = {
     skip: '跳到正文',
     menu: '菜单',
     close: '关闭',
-    nav: { home: '首页', practice: '业务领域', about: '关于我', contact: '咨询预约' },
+    navLabel: '主导航',
+    nav: {
+      home: '首页',
+      blog: '文章',
+      practice: '业务领域',
+      about: '关于我',
+      contact: '咨询预约',
+    },
     titles: {
-      home: '童越 律师｜浙江金道律师事务所',
+      home: '童越 律师｜个人博客与执业笔记',
+      blog: '文章归档｜童越 律师',
+      tags: '分类与标签｜童越 律师',
       practice: '业务领域｜童越 律师',
       about: '关于我｜童越 律师',
       contact: '咨询预约｜童越 律师',
@@ -40,49 +61,84 @@ export const t = {
       notFound: '页面未找到｜童越 律师',
     },
     descriptions: {
-      home: '童越，浙江金道律师事务所律师，主要办理涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承事务，可提供中英文双语沟通。',
-      practice: '童越律师的业务领域：涉外民商事与侨务法律事务、跨境电商、股权架构、婚姻家事与继承。',
+      home: '童越，浙江金道律师事务所律师。本博客记录涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承领域的实务笔记与中英文观察。',
+      blog: '童越律师的中英文个人博客文章归档，涵盖涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承。',
+      tags: '按分类和标签浏览童越律师的博客文章。',
+      practice: '童越律师的主要业务领域：涉外民商事与侨务法律事务、跨境电商、股权架构、婚姻家事与继承。',
       about: '童越律师的教育背景、社会职务、执业理念与已脱敏的代表性服务经验。',
       contact: '通过留言预约与童越律师沟通。提交留言不构成委托关系，本站不提供在线法律意见。',
       privacy: '本站法律声明与隐私政策。',
     },
-
     home: {
-      kicker: '浙江金道律师事务所 · 律师',
+      kicker: '浙江金道律师事务所 · 律师个人博客',
       title: '童越 律师',
-      lead: '主要办理涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承事务，为企业、个人及旅居海外的当事人提供中英文双语法律服务。',
-      ctaPrimary: '预约咨询',
-      ctaSecondary: '查看业务领域',
+      lead: '浙江金道律师事务所律师，英国女王大学国际商法硕士。在这里用中文和英文记录涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承领域的实务观察与流程梳理。',
+      ctaPrimary: '阅读全部文章',
+      ctaSecondary: '关于我',
+      ctaContact: '咨询预约',
       facts: [
         { k: '执业机构', v: '浙江金道律师事务所' },
-        { k: '教育背景', v: '英国女王大学 国际商法硕士' },
+        { k: '写作方向', v: '涉外侨务 · 跨境电商 · 股权 · 家事' },
         { k: '工作语言', v: '中文 · English' },
       ],
-      practiceTitle: '业务领域',
-      practiceIntro: '以下为主要执业方向。具体能否承办，以利益冲突审查及双方签署的委托合同为准。',
-      practiceMore: '了解详情',
-      processTitle: '咨询流程',
-      processIntro: '为保护您的权益，也为了让沟通更有效，咨询按以下步骤进行。',
-      process: [
-        { h: '提交留言', p: '通过本站表单、电话或邮件简要说明事务类型和希望联系的时间。' },
-        { h: '律师本人联系', p: '童越律师本人在工作时间内与您联系，确认是否可以安排咨询及咨询方式。' },
-        { h: '利益冲突审查', p: '律所依规进行利益冲突审查，审查通过后方可进一步了解案情。' },
-        { h: '签署委托合同', p: '双方签署书面委托合同后，委托关系方成立，律师据此提供法律服务。' },
-      ],
-      noticeTitle: '请注意',
-      notice: '本站内容仅为一般性介绍，不构成法律意见。提交留言不构成委托关系；本站不设 AI 或自动问答，不在线提供法律意见。',
-      ctaBandTitle: '有事务需要沟通？',
-      ctaBandText: '请先留言预约，律师本人将与您联系确认咨询安排。',
+      latestTitle: '近期文章',
+      latestIntro: '所有文章均为一般性法律信息分享与实务梳理，不构成针对具体个案的法律意见。',
+      viewAll: '查看全部文章',
+      topicsTitle: '专栏与业务方向',
+      topicsIntro: '博客写作围绕以下主要执业方向展开。具体事务能否承办，以利益冲突审查及书面委托合同为准。',
+      topicPracticeLink: '查看业务详情',
+      noticeTitle: '阅读与咨询提示',
+      notice: '本站文章及介绍仅为一般性信息参考，不构成法律意见。浏览本站或提交留言均不构成委托关系；本站不设 AI 或自动问答，不在线提供法律意见。',
+      ctaBandTitle: '有具体事务需要沟通？',
+      ctaBandText: '文章无法替代针对个案的核查。如需讨论具体情况，请先留言预约，律师本人将在工作时间内回复。',
     },
-
+    blog: {
+      title: '文章',
+      intro: '按时间整理的实务笔记与专题文章。支持站内全文检索与分类筛选，所有文章均提供中英文版本。',
+      searchLabel: '搜索文章',
+      searchPlaceholder: '输入关键词搜索标题与正文…',
+      searchClear: '清空',
+      searchEmpty: '未找到匹配的文章，请尝试其他关键词。',
+      searchLoading: '正在检索…',
+      searchUnavailable: '本地预览未生成检索索引时请先运行 npm run build。',
+      searchCount: '找到 {n} 篇相关文章',
+      allCategories: '全部',
+      tagsLink: '浏览全部标签',
+      rssLabel: 'RSS 订阅',
+      readMore: '阅读全文',
+      readingTime: '约 {n} 分钟阅读',
+      published: '发布于',
+      updated: '更新于',
+      tocTitle: '本文目录',
+      otherVersion: 'Read in English',
+      noOtherVersion: '本文暂未提供英文版',
+      tagsLabel: '标签',
+      prevPost: '上一篇',
+      nextPost: '下一篇',
+      backToBlog: '返回文章列表',
+      disclaimerTitle: '声明',
+      disclaimer: '本文由童越律师（浙江金道律师事务所）撰写，仅供一般性法律信息交流与参考，不构成针对任何特定事务的法律意见，亦不建立律师与读者之间的委托关系。各地司法实践及个案事实存在差异，具体事务请结合完整材料另行评估。',
+      authorBio: '浙江金道律师事务所律师，英国女王大学国际商法硕士，主要办理涉外民商事与侨务、跨境电商、股权架构及婚姻家事与继承事务。',
+      postCount: '共 {n} 篇文章',
+      empty: '暂无文章。',
+    },
+    tags: {
+      title: '分类与标签',
+      intro: '按主题分类或关键词标签查找相关文章。',
+      categoriesTitle: '按分类浏览',
+      tagsTitle: '全部标签',
+      tagHeading: '标签：{tag}',
+      backToTags: '查看全部分类与标签',
+    },
     practice: {
       title: '业务领域',
       intro: '以下业务介绍仅说明常见服务内容，帮助您判断是否适合预约沟通。每一事务的事实和法律问题不同，具体意见须在委托后基于完整材料作出。',
       servicesLabel: '常见服务内容',
       clientsLabel: '适用对象',
+      relatedPosts: '查看相关文章',
       areas: [
         {
-          id: 'cross-border',
+          id: 'cross-border' as CategoryKey,
           name: '涉外民商事与侨务法律事务',
           summary: '处理含涉外因素的民商事事务，协助旅居海外的当事人处理境内权益事项，可用中英文沟通及审阅文书。',
           services: [
@@ -95,7 +151,7 @@ export const t = {
           clients: '有跨境交易的企业；旅居海外、需处理境内事务的个人及家庭。',
         },
         {
-          id: 'ecommerce',
+          id: 'ecommerce' as CategoryKey,
           name: '跨境电商',
           summary: '围绕跨境电商经营中的合同、平台规则、知识产权与纠纷应对，提供日常法律支持。',
           services: [
@@ -108,7 +164,7 @@ export const t = {
           clients: '跨境电商卖家、品牌方、服务商及其创始团队。',
         },
         {
-          id: 'equity',
+          id: 'equity' as CategoryKey,
           name: '股权架构',
           summary: '从公司设立、合伙安排到股权激励与股权变动，协助梳理股东权利义务，减少后续争议。',
           services: [
@@ -121,7 +177,7 @@ export const t = {
           clients: '初创企业、成长期企业及其股东、创始人。',
         },
         {
-          id: 'family',
+          id: 'family' as CategoryKey,
           name: '婚姻家事与继承',
           summary: '处理婚姻、财产与继承事务，兼顾法律安排与家庭关系，包括含涉外因素的家事案件。',
           services: [
@@ -136,7 +192,6 @@ export const t = {
       ],
       footnote: '以上内容不构成对任何具体事务的法律意见，亦不构成对处理结果的承诺。',
     },
-
     about: {
       title: '关于我',
       photoAlt: '童越律师照片',
@@ -144,7 +199,7 @@ export const t = {
       bio: [
         '童越，浙江金道律师事务所律师，毕业于英国女王大学，获国际商法硕士学位。',
         '执业中主要办理涉外民商事与侨务、跨境电商、股权架构以及婚姻家事与继承事务，能够以中文和英文与当事人沟通、审阅法律文件，并协调境内外相关工作。',
-        '童越律师长期参与侨界及海外联谊相关社会工作，熟悉旅居海外当事人处理境内事务时常见的沟通与流程问题。',
+        '童越律师长期参与侨界及海外联谊相关社会工作，熟悉旅居海外当事人处理境内事务时常见的沟通与流程问题。本站作为个人博客，用于沉淀日常办案和研究中的通用实务笔记。',
       ],
       eduTitle: '教育背景',
       edu: ['英国女王大学　国际商法硕士'],
@@ -154,7 +209,7 @@ export const t = {
       values: [
         { h: '清楚说明', p: '用易懂的语言说明法律风险与可选方案，不作结果承诺。' },
         { h: '审慎尽责', p: '在委托范围内认真准备每一份文件、每一次沟通。' },
-        { h: '严格保密', p: '对当事人信息依法依规保密，网站展示的经验均已脱敏。' },
+        { h: '严格保密', p: '对当事人信息依法依规保密，网站文章与经验均已脱敏。' },
       ],
       casesTitle: '代表性服务经验（已脱敏）',
       cases: [
@@ -166,7 +221,6 @@ export const t = {
       casesNote: '以上经验均已隐去当事人身份、金额、地域等可识别信息。每一事务事实不同，过往处理情况不代表、不预示其他事务的结果。',
       profileLink: '律所官网律师页面',
     },
-
     contact: {
       title: '咨询预约',
       intro: '请通过下方表单留言预约，或直接通过电话、邮件联系。律师本人会在工作时间内回复，确认是否可以安排咨询。',
@@ -199,6 +253,7 @@ export const t = {
         error: '暂时无法提交，请改用电话或邮件联系。',
         mailFallback: '用邮件发送',
         invalid: '请完整填写必填项并勾选确认。',
+        mailSubject: '咨询预约留言',
       },
       directTitle: '直接联系',
       phoneLabel: '电话',
@@ -207,21 +262,20 @@ export const t = {
       addressLabel: '律所地址',
       hours: '工作时间：周一至周五 9:00–17:30（节假日除外）',
     },
-
     privacy: {
       title: '法律声明与隐私政策',
       sections: [
         {
           h: '一、网站性质',
           p: [
-            '本站是浙江金道律师事务所童越律师的个人执业介绍网站，用于介绍律师背景、业务领域及联系方式。',
-            '本站内容仅供一般信息参考，不构成法律意见，也不构成对任何事务处理结果的承诺。',
+            '本站是浙江金道律师事务所童越律师的个人博客与执业介绍网站，用于发布一般性法律实务笔记，并介绍律师背景、业务领域及联系方式。',
+            '本站全部文章及页面内容仅供一般信息参考，不构成法律意见，也不构成对任何事务处理结果的承诺。',
           ],
         },
         {
           h: '二、委托关系',
           p: [
-            '浏览本站、发送邮件或提交留言，均不建立律师与当事人之间的委托关系。委托关系仅在律所完成利益冲突审查、双方签署书面委托合同后成立。',
+            '浏览本站、订阅文章、发送邮件或提交留言，均不建立律师与当事人之间的委托关系。委托关系仅在律所完成利益冲突审查、双方签署书面委托合同后成立。',
             '本站不提供在线法律意见，不使用 AI 或自动程序回复任何法律问题。',
           ],
         },
@@ -235,24 +289,25 @@ export const t = {
           ],
         },
         {
-          h: '四、照片与内容',
-          p: ['本站所载律师照片及文字内容由律师本人提供或授权使用；所列服务经验均已脱敏处理。'],
+          h: '四、版权、照片与脱敏说明',
+          p: [
+            '本站原创文章及所载律师照片由律师本人撰写或授权使用，转载请注明出处并保持原意完整；所列服务经验与文章举例均已脱敏处理。',
+          ],
         },
       ],
       updated: '更新日期：2026 年 12 月',
     },
-
     footer: {
       lawyerLabel: '律师',
       firmLabel: '执业机构',
       addressLabel: '律所地址',
       contactLabel: '联系',
-      disclaimer: '本站为律师个人执业介绍网站，内容仅供一般信息参考，不构成法律意见。访问本站或提交留言均不建立委托关系。本站不提供 AI 或在线法律咨询。',
+      rss: 'RSS 订阅',
+      disclaimer: '本站为律师个人博客与执业介绍网站，所载文章与内容仅供一般信息参考，不构成法律意见。访问本站或提交留言均不建立委托关系。本站不提供 AI 或在线法律咨询。',
       verify: '律师执业信息可通过司法行政机关官方渠道查询核实。',
       privacy: '法律声明与隐私政策',
       rights: '童越 律师',
     },
-
     notFound: {
       title: '页面未找到',
       text: '您访问的页面不存在或已移动。',
@@ -267,9 +322,18 @@ export const t = {
     skip: 'Skip to content',
     menu: 'Menu',
     close: 'Close',
-    nav: { home: 'Home', practice: 'Practice Areas', about: 'About', contact: 'Book a Consultation' },
+    navLabel: 'Main',
+    nav: {
+      home: 'Home',
+      blog: 'Writing',
+      practice: 'Practice',
+      about: 'About',
+      contact: 'Consultation',
+    },
     titles: {
-      home: 'Tong Yue, Attorney-at-Law | Zhejiang Jindao Law Firm',
+      home: 'Tong Yue, Attorney-at-Law | Personal Blog & Practice Notes',
+      blog: 'Writing Archive | Tong Yue',
+      tags: 'Categories & Tags | Tong Yue',
       practice: 'Practice Areas | Tong Yue',
       about: 'About | Tong Yue',
       contact: 'Book a Consultation | Tong Yue',
@@ -277,49 +341,84 @@ export const t = {
       notFound: 'Page Not Found | Tong Yue',
     },
     descriptions: {
-      home: 'Tong Yue is a lawyer at Zhejiang Jindao Law Firm, handling cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance matters, in Mandarin and English.',
+      home: 'Personal bilingual blog of Tong Yue, lawyer at Zhejiang Jindao Law Firm. Practical notes on cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
+      blog: 'Bilingual writing archive of Tong Yue covering cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
+      tags: 'Browse articles by Tong Yue by category and tag.',
       practice: 'Practice areas of Tong Yue: cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, family and inheritance.',
       about: 'Education, community roles, professional approach and de-identified representative experience of Tong Yue.',
       contact: 'Leave a message to book a consultation with Tong Yue. Submitting a message does not create a lawyer-client relationship; no legal advice is given online.',
       privacy: 'Legal notice and privacy policy of this website.',
     },
-
     home: {
-      kicker: 'Lawyer · Zhejiang Jindao Law Firm',
+      kicker: 'Personal Blog · Lawyer at Zhejiang Jindao Law Firm',
       title: 'Tong Yue',
-      lead: 'Handling cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance matters, for businesses, individuals and clients living abroad, in Mandarin and English.',
-      ctaPrimary: 'Book a Consultation',
-      ctaSecondary: 'View Practice Areas',
+      lead: 'Lawyer at Zhejiang Jindao Law Firm and LL.M. in International Commercial Law (Queen’s University, UK). Writing in Mandarin and English on practical procedures and observations across cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
+      ctaPrimary: 'Read All Articles',
+      ctaSecondary: 'About Me',
+      ctaContact: 'Book a Consultation',
       facts: [
         { k: 'Law Firm', v: 'Zhejiang Jindao Law Firm' },
-        { k: 'Education', v: 'LL.M. in International Commercial Law, Queen’s University (UK)' },
+        { k: 'Writing Focus', v: 'Cross-border · E-commerce · Equity · Family' },
         { k: 'Languages', v: 'Mandarin · English' },
       ],
-      practiceTitle: 'Practice Areas',
-      practiceIntro: 'These are the main areas of practice. Whether a matter can be accepted depends on a conflict-of-interest check and a signed engagement agreement.',
-      practiceMore: 'Learn more',
-      processTitle: 'How Consultations Work',
-      processIntro: 'To protect your interests and make our conversation useful, consultations follow these steps.',
-      process: [
-        { h: 'Leave a message', p: 'Use the form, phone or email to briefly describe the type of matter and when you would like to be contacted.' },
-        { h: 'The lawyer contacts you', p: 'Tong Yue personally contacts you during business hours to confirm whether and how a consultation can be arranged.' },
-        { h: 'Conflict check', p: 'The firm carries out a conflict-of-interest check before the details of your matter are discussed.' },
-        { h: 'Engagement agreement', p: 'A lawyer-client relationship is formed only after a written engagement agreement is signed by both parties.' },
-      ],
-      noticeTitle: 'Please note',
-      notice: 'Content on this site is general information only and is not legal advice. Submitting a message does not create a lawyer-client relationship. This site has no AI or automated Q&A and provides no legal advice online.',
-      ctaBandTitle: 'Have a matter to discuss?',
-      ctaBandText: 'Please leave a message first. The lawyer will personally contact you to arrange a consultation.',
+      latestTitle: 'Recent Writing',
+      latestIntro: 'All articles are general legal information and practical notes, and do not constitute legal advice for any specific matter.',
+      viewAll: 'View all articles',
+      topicsTitle: 'Topics & Practice Focus',
+      topicsIntro: 'Writing here follows four main areas of practice. Whether a matter can be accepted depends on a conflict-of-interest check and a signed engagement agreement.',
+      topicPracticeLink: 'Practice details',
+      noticeTitle: 'Reading & Consultation Notice',
+      notice: 'Articles and descriptions on this site are general information only and are not legal advice. Visiting this site or submitting a message does not create a lawyer-client relationship. This site has no AI or automated Q&A and provides no legal advice online.',
+      ctaBandTitle: 'Have a specific matter to discuss?',
+      ctaBandText: 'General articles cannot replace reviewing your actual facts. Please leave a message first; the lawyer will personally reply during business hours.',
     },
-
+    blog: {
+      title: 'Writing',
+      intro: 'Practical notes and topic essays arranged chronologically. Supports full-text search and category filtering, published in both Mandarin and English.',
+      searchLabel: 'Search articles',
+      searchPlaceholder: 'Search titles and article text…',
+      searchClear: 'Clear',
+      searchEmpty: 'No matching articles found. Try a different keyword.',
+      searchLoading: 'Searching…',
+      searchUnavailable: 'Run npm run build to generate the search index for local preview.',
+      searchCount: '{n} matching article(s)',
+      allCategories: 'All',
+      tagsLink: 'Browse all tags',
+      rssLabel: 'RSS Feed',
+      readMore: 'Read article',
+      readingTime: '{n} min read',
+      published: 'Published',
+      updated: 'Updated',
+      tocTitle: 'On this page',
+      otherVersion: '阅读中文版',
+      noOtherVersion: 'No Mandarin version available yet',
+      tagsLabel: 'Tags',
+      prevPost: 'Previous',
+      nextPost: 'Next',
+      backToBlog: 'Back to all articles',
+      disclaimerTitle: 'Disclaimer',
+      disclaimer: 'Written by Tong Yue (Zhejiang Jindao Law Firm) for general legal information and reference only. This article does not constitute legal advice for any specific matter and does not create a lawyer-client relationship. Judicial practice and individual facts vary; specific matters require review of complete materials.',
+      authorBio: 'Lawyer at Zhejiang Jindao Law Firm with an LL.M. in International Commercial Law (Queen’s University, UK), focusing on cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
+      postCount: '{n} article(s)',
+      empty: 'No articles yet.',
+    },
+    tags: {
+      title: 'Categories & Tags',
+      intro: 'Browse articles by topic category or keyword tag.',
+      categoriesTitle: 'Categories',
+      tagsTitle: 'All Tags',
+      tagHeading: 'Tag: {tag}',
+      backToTags: 'All categories & tags',
+    },
     practice: {
       title: 'Practice Areas',
       intro: 'The descriptions below outline common services to help you decide whether to book a consultation. Every matter differs in facts and law; specific advice can only be given after engagement and on the basis of complete materials.',
       servicesLabel: 'Typical services',
       clientsLabel: 'Who this is for',
+      relatedPosts: 'Related articles',
       areas: [
         {
-          id: 'cross-border',
+          id: 'cross-border' as CategoryKey,
           name: 'Cross-border Civil & Commercial and Diaspora Matters',
           summary: 'Civil and commercial matters with a foreign element, and assistance for clients living abroad with their rights and interests at home. Communication and document review in Mandarin and English.',
           services: [
@@ -332,7 +431,7 @@ export const t = {
           clients: 'Businesses with cross-border transactions; individuals and families living abroad who need to handle matters at home.',
         },
         {
-          id: 'ecommerce',
+          id: 'ecommerce' as CategoryKey,
           name: 'Cross-border E-commerce',
           summary: 'Day-to-day legal support on contracts, platform rules, intellectual property and disputes arising in cross-border e-commerce.',
           services: [
@@ -345,7 +444,7 @@ export const t = {
           clients: 'Cross-border sellers, brand owners, service providers and their founding teams.',
         },
         {
-          id: 'equity',
+          id: 'equity' as CategoryKey,
           name: 'Equity Structuring',
           summary: 'From incorporation and co-founder arrangements to equity incentives and share transfers, clarifying shareholders’ rights and obligations to reduce later disputes.',
           services: [
@@ -358,7 +457,7 @@ export const t = {
           clients: 'Start-ups and growing companies, their shareholders and founders.',
         },
         {
-          id: 'family',
+          id: 'family' as CategoryKey,
           name: 'Family & Inheritance',
           summary: 'Marriage, property and inheritance matters, balancing legal arrangements with family relationships, including matters with a foreign element.',
           services: [
@@ -373,7 +472,6 @@ export const t = {
       ],
       footnote: 'Nothing above constitutes legal advice on any specific matter or a promise of any outcome.',
     },
-
     about: {
       title: 'About',
       photoAlt: 'Photo of lawyer Tong Yue',
@@ -381,7 +479,7 @@ export const t = {
       bio: [
         'Tong Yue is a lawyer at Zhejiang Jindao Law Firm. She holds an LL.M. in International Commercial Law from Queen’s University in the United Kingdom.',
         'Her practice focuses on cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance matters. She communicates with clients and reviews legal documents in both Mandarin and English, and coordinates work at home and abroad.',
-        'She has long been involved in community work with overseas diaspora and returnee associations, and is familiar with the practical communication and procedural issues clients living abroad face when handling matters at home.',
+        'She has long been involved in community work with overseas diaspora and returnee associations, and is familiar with the practical communication and procedural issues clients living abroad face when handling matters at home. This site serves as her personal blog for sharing general practice notes and observations.',
       ],
       eduTitle: 'Education',
       edu: ['LL.M. in International Commercial Law, Queen’s University (UK)'],
@@ -395,7 +493,7 @@ export const t = {
       values: [
         { h: 'Clear explanation', p: 'Explaining legal risks and available options in plain language, without promising outcomes.' },
         { h: 'Diligence', p: 'Careful preparation of every document and every communication within the scope of engagement.' },
-        { h: 'Confidentiality', p: 'Client information is kept confidential as required by law; all experience shown here is de-identified.' },
+        { h: 'Confidentiality', p: 'Client information is kept confidential as required by law; all articles and experience shown here are de-identified.' },
       ],
       casesTitle: 'Representative Experience (De-identified)',
       cases: [
@@ -407,7 +505,6 @@ export const t = {
       casesNote: 'Client identities, amounts, locations and other identifying details have been removed. Every matter has different facts; past results do not represent or predict the outcome of any other matter.',
       profileLink: 'Profile on the firm’s website',
     },
-
     contact: {
       title: 'Book a Consultation',
       intro: 'Please leave a message using the form below, or contact us directly by phone or email. The lawyer will personally reply during business hours to confirm whether a consultation can be arranged.',
@@ -440,6 +537,7 @@ export const t = {
         error: 'The message could not be sent right now. Please contact us by phone or email instead.',
         mailFallback: 'Send by email',
         invalid: 'Please complete all required fields and tick the confirmation box.',
+        mailSubject: 'Consultation booking request',
       },
       directTitle: 'Contact Directly',
       phoneLabel: 'Phone',
@@ -448,21 +546,20 @@ export const t = {
       addressLabel: 'Firm address',
       hours: 'Business hours: Monday–Friday, 9:00–17:30 Beijing time (excluding public holidays)',
     },
-
     privacy: {
       title: 'Legal Notice & Privacy Policy',
       sections: [
         {
           h: '1. About this website',
           p: [
-            'This is the personal professional website of Tong Yue, a lawyer at Zhejiang Jindao Law Firm, introducing her background, practice areas and contact details.',
-            'Content on this site is general information only. It is not legal advice and is not a promise of the outcome of any matter.',
+            'This is the personal blog and professional website of Tong Yue, a lawyer at Zhejiang Jindao Law Firm, publishing general legal practice notes and introducing her background, practice areas and contact details.',
+            'All articles and pages on this site are general information only. They are not legal advice and are not a promise of the outcome of any matter.',
           ],
         },
         {
           h: '2. Lawyer-client relationship',
           p: [
-            'Browsing this site, sending an email or submitting a message does not create a lawyer-client relationship. Such a relationship is formed only after the firm completes a conflict-of-interest check and both parties sign a written engagement agreement.',
+            'Browsing this site, subscribing to articles, sending an email or submitting a message does not create a lawyer-client relationship. Such a relationship is formed only after the firm completes a conflict-of-interest check and both parties sign a written engagement agreement.',
             'This site provides no legal advice online and uses no AI or automated program to answer legal questions.',
           ],
         },
@@ -476,28 +573,29 @@ export const t = {
           ],
         },
         {
-          h: '4. Photos and content',
-          p: ['The lawyer’s photo and text on this site are provided or authorised by the lawyer; all experience described has been de-identified.'],
+          h: '4. Copyright, photos and de-identification',
+          p: [
+            'Original articles and the lawyer’s photo on this site are written or authorised by the lawyer. Please credit the source and keep the context intact if citing; all experience and examples have been de-identified.',
+          ],
         },
       ],
       updated: 'Last updated: December 2026',
     },
-
     footer: {
       lawyerLabel: 'Lawyer',
       firmLabel: 'Law firm',
       addressLabel: 'Firm address',
       contactLabel: 'Contact',
-      disclaimer: 'This is a lawyer’s personal professional website. Its content is general information only and is not legal advice. Visiting this site or submitting a message does not create a lawyer-client relationship. No AI or online legal consultation is provided.',
+      rss: 'RSS Feed',
+      disclaimer: 'This is a lawyer’s personal blog and professional website. All articles and content are general information only and are not legal advice. Visiting this site or submitting a message does not create a lawyer-client relationship. No AI or online legal consultation is provided.',
       verify: 'Lawyer licensing information can be verified through official judicial administration channels.',
       privacy: 'Legal Notice & Privacy Policy',
       rights: 'Tong Yue',
     },
-
     notFound: {
       title: 'Page not found',
       text: 'The page you are looking for does not exist or has moved.',
       back: 'Back to home',
     },
   },
-};
+} as const;

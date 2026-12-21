@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, type Lang } from '../data/site';
+import { getPostsByLang, pathFor, withBase } from '../utils/blog';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const H = t[lang].home;
+const P = t[lang].practice;
+const A = t[lang].about;
+const posts = await getPostsByLang(lang);
+const latest = posts.slice(0, 5);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<BaseLayout
+  lang={lang}
+  title={t[lang].titles.home}
+  description={t[lang].descriptions.home}
+  activeNav="home"
+  pageClass="home"
+  ogType="profile"
+  canonicalPath={pathFor(lang, 'home')}
+  zhAlternatePath={pathFor('zh', 'home')}
+  enAlternatePath={pathFor('en', 'home')}
+>
+  <section class="masthead">
+    <div class="wrap masthead-grid">
+      <div class="masthead-text">
+        <p class="kicker">{H.kicker}</p>
+        <h1>{H.title}</h1>
+        <p class="lead">{H.lead}</p>
+        <div class="actions">
+          <a class="btn" href={pathFor(lang, 'blog')}>{H.ctaPrimary}</a>
+          <a class="btn btn-ghost" href={pathFor(lang, 'about')}>{H.ctaSecondary}</a>
+          <a class="btn btn-ghost" href={pathFor(lang, 'contact')}>{H.ctaContact}</a>
+        </div>
+      </div>
+      <div class="masthead-photo">
+        <img
+          class="portrait"
+          src={withBase('/assets/portrait.jpg')}
+          width="375"
+          height="563"
+          alt={A.photoAlt}
+          decoding="async"
+        />
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="facts">
+        {H.facts.map((f) => (
+          <div>
+            <dt>{f.k}</dt>
+            <dd>{f.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{H.latestTitle}</h2>
+        <a class="section-more" href={pathFor(lang, 'blog')}>{H.viewAll} <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="section-intro">{H.latestIntro}</p>
+      {latest.length > 0 ? (
+        <ul class="post-list">
+          {latest.map((post) => <PostCard post={post} lang={lang} />)}
+        </ul>
+      ) : (
+        <p class="fineprint">{t[lang].blog.empty}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{H.topicsTitle}</h2>
+        <a class="section-more" href={pathFor(lang, 'practice')}>{H.topicPracticeLink} <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="section-intro">{H.topicsIntro}</p>
+      <ul class="cards">
+        {P.areas.map((area, i) => (
+          <li>
+            <a class="card" href={`${pathFor(lang, 'practice')}#${area.id}`}>
+              <span class="card-num">{pad(i + 1)}</span>
+              <h3>{area.name}</h3>
+              <p>{area.summary}</p>
+              <span class="card-more">{H.topicPracticeLink} <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <aside class="notice" aria-labelledby="home-notice">
+        <h2 id="home-notice">{H.noticeTitle}</h2>
+        <p>{H.notice}</p>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>

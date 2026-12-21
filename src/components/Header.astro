@@ -1,0 +1,52 @@
+---
+import { site, t, type Lang, type StaticPageKey } from '../data/site';
+import { otherLang, pathFor } from '../utils/blog';
+
+export interface Props {
+  lang: Lang;
+  activeNav?: StaticPageKey;
+  switchLangHref: string;
+}
+
+const { lang, activeNav, switchLangHref } = Astro.props;
+const L = t[lang];
+const o = otherLang(lang);
+const otherHtmlLang = o === 'zh' ? 'zh-CN' : 'en';
+const navItems: StaticPageKey[] = ['home', 'blog', 'about', 'practice', 'contact'];
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={pathFor(lang, 'home')}>
+      <span class="brand-name">{site.name[lang]}</span>
+      <span class="brand-firm">{site.firm[lang]}</span>
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-open={L.menu}
+      data-close={L.close}
+    >
+      {L.menu}
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label={L.navLabel}>
+      <ul>
+        {navItems.map((key) => (
+          <li>
+            <a
+              href={pathFor(lang, key)}
+              aria-current={activeNav === key ? 'page' : undefined}
+              class={key === 'contact' ? 'nav-cta' : undefined}
+            >
+              {L.nav[key]}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="lang-switch" href={switchLangHref} hreflang={otherHtmlLang} lang={otherHtmlLang}>
+        {L.otherLang}
+      </a>
+    </nav>
+  </div>
+</header>

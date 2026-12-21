@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { t, type Lang } from '../data/site';
+import { collectCategories, getPostsByLang, pathFor, rssPath, withBase } from '../utils/blog';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const B = t[lang].blog;
+const posts = await getPostsByLang(lang);
+const cats = collectCategories(posts, lang);
+---
+<BaseLayout
+  lang={lang}
+  title={t[lang].titles.blog}
+  description={t[lang].descriptions.blog}
+  activeNav="blog"
+  pageClass="blog"
+  canonicalPath={pathFor(lang, 'blog')}
+  zhAlternatePath={pathFor('zh', 'blog')}
+  enAlternatePath={pathFor('en', 'blog')}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{B.title}</h1>
+      <p class="lead">{B.intro}</p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <div
+        id="blog-tools"
+        class="blog-tools"
+        data-lang={lang}
+        data-pagefind-url={withBase('/pagefind/pagefind.js')}
+        data-msg-loading={B.searchLoading}
+        data-msg-empty={B.searchEmpty}
+        data-msg-count={B.searchCount}
+      >
+        <div class="search-bar">
+          <label class="sr-only" for="blog-search-input">{B.searchLabel}</label>
+          <input
+            id="blog-search-input"
+            type="search"
+            placeholder={B.searchPlaceholder}
+            autocomplete="off"
+          />
+          <button id="blog-search-clear" class="btn btn-ghost search-clear" type="button" hidden>
+            {B.searchClear}
+          </button>
+        </div>
+
+        <div class="cat-bar">
+          <div class="cat-filters" role="group" aria-label={B.title}>
+            <button type="button" class="cat-btn active" data-cat-btn="all" aria-pressed="true">
+              {B.allCategories} ({posts.length})
+            </button>
+            {cats.map((c) => (
+              <button type="button" class="cat-btn" data-cat-btn={c.key} aria-pressed="false">
+                {c.label} ({c.count})
+              </button>
+            ))}
+          </div>
+          <div class="blog-aux">
+            <a href={pathFor(lang, 'tags')}>{B.tagsLink}</a>
+            <a href={rssPath(lang)}>{B.rssLabel}</a>
+          </div>
+        </div>
+      </div>
+
+      <p id="blog-search-status" class="search-status" role="status" aria-live="polite" hidden></p>
+      <ul id="blog-search-results" class="search-results" hidden></ul>
+
+      {posts.length > 0 ? (
+        <ul id="post-list" class="post-list">
+          {posts.map((post) => <PostCard post={post} lang={lang} />)}
+        </ul>
+      ) : (
+        <p class="fineprint">{B.empty}</p>
+      )}
+      <p id="blog-cat-empty" class="fineprint" hidden>{B.empty}</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, type Lang } from '../data/site';
+import { pathFor } from '../utils/blog';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const P = t[lang].privacy;
+---
+<BaseLayout
+  lang={lang}
+  title={t[lang].titles.privacy}
+  description={t[lang].descriptions.privacy}
+  pageClass="privacy"
+  canonicalPath={pathFor(lang, 'privacy')}
+  zhAlternatePath={pathFor('zh', 'privacy')}
+  enAlternatePath={pathFor('en', 'privacy')}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{P.title}</h1>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap prose">
+      {P.sections.map((s) => (
+        <>
+          <h2>{s.h}</h2>
+          {s.p.map((p) => <p>{p}</p>)}
+        </>
+      ))}
+      <p class="fineprint">{P.updated}</p>
+    </div>
+  </section>
+</BaseLayout>
