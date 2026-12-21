@@ -235,9 +235,9 @@ function renderShell({ lang, title, description, canonicalUrl, zhUrl, enUrl, swi
   <meta property="og:locale" content="${C.ogLocale}" />
   <meta name="theme-color" content="#1f3a5a" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261221-4" />
   <noscript><link rel="stylesheet" href="/assets/noscript.css" /></noscript>
-  <script defer src="/assets/main.js"></script>
+  <script defer src="/assets/main.js?v=20261221-4"></script>
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body class="page-${escHtml(pageClass)}">

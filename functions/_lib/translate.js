@@ -34,6 +34,8 @@ function extractJsonObject(text) {
   }
 }
 
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function callSiliconFlow(env, messages, timeoutMs = 55000) {
   const apiKey = env?.SILICONFLOW_API_KEY;
   if (!apiKey) {
@@ -42,55 +44,70 @@ async function callSiliconFlow(env, messages, timeoutMs = 55000) {
   const url = env?.SILICONFLOW_API_URL || DEFAULT_API_URL;
   const model = env?.SILICONFLOW_MODEL || DEFAULT_MODEL;
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.2,
-        response_format: { type: 'json_object' },
-        messages,
-      }),
-      signal: controller.signal,
-    });
+  const delays = [0, 2500, 5000];
+  let lastErr = null;
 
-    const text = await res.text();
-    if (!res.ok) {
-      let detail = '';
-      try {
-        const parsed = JSON.parse(text);
-        detail = parsed?.message || parsed?.error?.message || '';
-      } catch {
-        detail = text.slice(0, 160);
+  for (let attempt = 0; attempt < delays.length; attempt++) {
+    if (delays[attempt] > 0) await wait(delays[attempt]);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.2,
+          response_format: { type: 'json_object' },
+          messages,
+        }),
+        signal: controller.signal,
+      });
+
+      const text = await res.text();
+      if (!res.ok) {
+        if ((res.status === 429 || res.status >= 500) && attempt < delays.length - 1) {
+          lastErr = new Error(`HTTP ${res.status}`);
+          continue;
+        }
+        let detail = '';
+        try {
+          const parsed = JSON.parse(text);
+          detail = parsed?.message || parsed?.error?.message || '';
+        } catch {
+          detail = text.slice(0, 160);
+        }
+        if (res.status === 402) {
+          throw new Error('硅基流动账户余额不足 (HTTP 402)，充值后可点击「重新翻译」生成英文版');
+        }
+        if (res.status === 401) {
+          throw new Error('硅基流动 API 密钥无效或已过期 (HTTP 401)');
+        }
+        if (res.status === 429) {
+          throw new Error(`硅基流动接口频率受限 (HTTP 429${detail ? ': ' + detail : ''})，请稍后点击「重新翻译」`);
+        }
+        throw new Error(`硅基流动翻译请求失败 (HTTP ${res.status}${detail ? ': ' + detail : ''})`);
       }
-      if (res.status === 402) {
-        throw new Error('硅基流动账户余额不足 (HTTP 402)，充值后可点击「重新翻译」生成英文版');
+
+      const data = JSON.parse(text);
+      const content = data?.choices?.[0]?.message?.content;
+      if (!content) throw new Error('翻译模型未返回有效文本');
+      return extractJsonObject(content);
+    } catch (err) {
+      if (err?.name === 'AbortError') {
+        lastErr = new Error('翻译请求超时，请稍后重试');
+      } else {
+        lastErr = err;
       }
-      if (res.status === 401) {
-        throw new Error('硅基流动 API 密钥无效或已过期 (HTTP 401)');
-      }
-      if (res.status === 429) {
-        throw new Error('硅基流动接口频率受限 (HTTP 429)，请稍后点击「重新翻译」');
-      }
-      throw new Error(`硅基流动翻译请求失败 (HTTP ${res.status}${detail ? ': ' + detail : ''})`);
+      if (attempt >= delays.length - 1) throw lastErr;
+    } finally {
+      clearTimeout(timer);
     }
-
-    const data = JSON.parse(text);
-    const content = data?.choices?.[0]?.message?.content;
-    if (!content) throw new Error('翻译模型未返回有效文本');
-    return extractJsonObject(content);
-  } catch (err) {
-    if (err?.name === 'AbortError') throw new Error('翻译请求超时，请稍后重试');
-    throw err;
-  } finally {
-    clearTimeout(timer);
   }
+  throw lastErr || new Error('翻译失败');
 }
 
 function normalizeTranslated(obj) {

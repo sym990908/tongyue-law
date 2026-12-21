@@ -132,11 +132,16 @@
   }
 
   function refreshChallenge() {
-    chalQuestion.textContent = '刷新题目中…';
-    apiJson('/api/auth').then(function (res) {
-      if (res.data && res.data.authenticated) showStudio();
-      else if (res.data && res.data.challenge) setChallenge(res.data.challenge);
-    });
+    chalQuestion.textContent = '刷新中…';
+    apiJson('/api/auth?_=' + Date.now())
+      .then(function (res) {
+        if (res.data && res.data.authenticated) showStudio();
+        else if (res.data && res.data.challenge) setChallenge(res.data.challenge);
+        else chalQuestion.textContent = '加载失败，请点右侧「换一题」';
+      })
+      .catch(function () {
+        chalQuestion.textContent = '加载失败，请点右侧「换一题」';
+      });
   }
 
   // Client-side Markdown + image + video preview renderer
@@ -391,10 +396,15 @@
   }
 
   // Initial session & challenge fetch
-  apiJson('/api/auth').then(function (res) {
-    if (res.data && res.data.authenticated) showStudio();
-    else showLogin(res.data && res.data.challenge);
-  });
+  apiJson('/api/auth?_=' + Date.now())
+    .then(function (res) {
+      if (res.data && res.data.authenticated) showStudio();
+      else if (res.data && res.data.challenge) showLogin(res.data.challenge);
+      else chalQuestion.textContent = '加载失败，请点右侧「换一题」';
+    })
+    .catch(function () {
+      chalQuestion.textContent = '加载失败，请点右侧「换一题」';
+    });
 
   chalRefresh.addEventListener('click', refreshChallenge);
 

@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../../utils/blog';
+const assetV = String(Date.now());
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -9,8 +10,8 @@ import { withBase } from '../../utils/blog';
   <meta name="robots" content="noindex, nofollow" />
   <title>个人写作后台｜童越 律师</title>
   <link rel="icon" href={withBase('/assets/favicon.svg')} type="image/svg+xml" />
-  <link rel="stylesheet" href={withBase('/assets/site.css')} />
-  <script defer src={withBase('/assets/admin.js')}></script>
+  <link rel="stylesheet" href={withBase(`/assets/site.css?v=${assetV}`)} />
+  <script defer src={withBase(`/assets/admin.js?v=${assetV}`)}></script>
 </head>
 <body class="page-admin">
   <!-- Login Gate -->

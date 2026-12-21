@@ -12,7 +12,7 @@ const DEFAULT_PASSWORD_HASH = '9e19faf492b414244cb3c73d86af84252939d77bf97968229
 const SESSION_COOKIE = 'ty_session';
 const SESSION_TTL_SECONDS = 7 * 24 * 3600;
 
-const CHALLENGE_TTL_SECONDS = 180; // 3 minutes
+const CHALLENGE_TTL_SECONDS = 600; // 10 minutes
 const IP_SHORT_MAX = 3;
 const IP_SHORT_LOCK_SECONDS = 30 * 60; // 30 minutes
 const IP_DAILY_MAX = 5;
@@ -68,34 +68,28 @@ function randomHex(bytes = 12) {
   return [...arr].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// ---------- Human verification: server-signed one-time math challenge ----------
+// ---------- Human verification: simple stateless signed arithmetic challenge ----------
 export async function createMathChallenge(request, env) {
-  const op = randInt(0, 2);
+  const isAdd = randInt(0, 1) === 0;
   let a, b, answer, question;
-  if (op === 0) {
-    a = randInt(12, 48);
-    b = randInt(11, 47);
+  if (isAdd) {
+    a = randInt(3, 19);
+    b = randInt(2, 15);
     answer = a + b;
     question = `${a} + ${b} = ?`;
-  } else if (op === 1) {
-    a = randInt(32, 85);
-    b = randInt(11, 29);
+  } else {
+    a = randInt(10, 25);
+    b = randInt(2, 9);
     answer = a - b;
     question = `${a} - ${b} = ?`;
-  } else {
-    a = randInt(3, 9);
-    b = randInt(4, 9);
-    answer = a * b;
-    question = `${a} × ${b} = ?`;
   }
 
-  const nonce = randomHex(12);
+  const nonce = randomHex(8);
   const exp = Math.floor(Date.now() / 1000) + CHALLENGE_TTL_SECONDS;
-  const ipH = await clientIpHash(request, env);
-  const sig = await hmacHex(signingSecret(env), `chal.v1.${nonce}.${exp}.${ipH}.${answer}`);
+  const sig = await hmacHex(signingSecret(env), `chal.v2.${nonce}.${exp}.${answer}`);
   return {
     question,
-    token: `v1.${nonce}.${exp}.${sig}`,
+    token: `v2.${nonce}.${exp}.${sig}`,
     expiresIn: CHALLENGE_TTL_SECONDS,
   };
 }
@@ -104,24 +98,16 @@ export async function verifyMathChallenge(request, env, token, rawAnswer) {
   const ansStr = String(rawAnswer ?? '').trim();
   if (!/^-?\d{1,4}$/.test(ansStr)) return { ok: false, reason: 'invalid_answer' };
   const parts = String(token || '').split('.');
-  if (parts.length !== 4 || parts[0] !== 'v1') return { ok: false, reason: 'invalid_token' };
+  if (parts.length !== 4 || parts[0] !== 'v2') return { ok: false, reason: 'invalid_token' };
 
   const [, nonce, expStr, sig] = parts;
-  if (!/^[a-f0-9]{16,32}$/.test(nonce)) return { ok: false, reason: 'invalid_token' };
+  if (!/^[a-f0-9]{12,32}$/.test(nonce)) return { ok: false, reason: 'invalid_token' };
   const exp = parseInt(expStr, 10);
   const now = Math.floor(Date.now() / 1000);
   if (!Number.isFinite(exp) || exp < now) return { ok: false, reason: 'expired' };
 
-  const ipH = await clientIpHash(request, env);
-  const expected = await hmacHex(signingSecret(env), `chal.v1.${nonce}.${exp}.${ipH}.${parseInt(ansStr, 10)}`);
+  const expected = await hmacHex(signingSecret(env), `chal.v2.${nonce}.${exp}.${parseInt(ansStr, 10)}`);
   if (!timingSafeEqualHex(sig, expected)) return { ok: false, reason: 'wrong_answer' };
-
-  // Enforce single-use via KV (prevents replaying a solved challenge)
-  if (env?.MESSAGES) {
-    const usedKey = `chal_used:${nonce}`;
-    if (await env.MESSAGES.get(usedKey)) return { ok: false, reason: 'replayed' };
-    await env.MESSAGES.put(usedKey, '1', { expirationTtl: CHALLENGE_TTL_SECONDS + 120 });
-  }
   return { ok: true };
 }
 
