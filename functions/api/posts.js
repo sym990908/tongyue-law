@@ -1,10 +1,12 @@
 // GET /api/posts           — public published posts (or all posts incl. drafts when ?admin=1 + authed)
-// POST /api/posts          — create or update a bilingual Markdown post in KV (owner only)
+// POST /api/posts          — create or update a post in KV (owner only);
+//                            when publishing Chinese with autoTranslate enabled, triggers background DeepSeek-V3.2 translation via waitUntil!
 // DELETE /api/posts?slug=  — delete an online post or hide a built-in post (owner only)
 import { isAuthorized, json } from '../_lib/auth.js';
 import { auditPostCompliance } from '../_lib/compliance.js';
 import { BUILTIN_POSTS } from '../_lib/builtin-posts.js';
 import { CATEGORY_KEYS, getKvPost, getMergedPosts, hasLangContent, normalizeSlug } from '../_lib/store.js';
+import { translateZhToEn } from '../_lib/translate.js';
 
 function cleanTags(raw) {
   if (Array.isArray(raw)) {
@@ -27,6 +29,27 @@ function cleanLangSection(raw) {
     tags: cleanTags(raw?.tags),
     body: String(raw?.body ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 200000),
   };
+}
+
+async function runBackgroundTranslation(env, slug, zh) {
+  try {
+    const { en, complianceIssues } = await translateZhToEn(zh, env);
+    const latest = await getKvPost(env, slug);
+    if (!latest || latest.deleted) return;
+    // Preserve any manual English edits made while background translation was running? Only overwrite if still marked translating.
+    if (latest.translationStatus !== 'translating') return;
+    latest.en = en;
+    latest.translationStatus = complianceIssues.length ? 'review' : 'done';
+    latest.translationError = complianceIssues.length ? `译文含待确认用词：${complianceIssues.join('；')}` : '';
+    latest.translatedAt = new Date().toISOString();
+    await env.MESSAGES.put(`post:${slug}`, JSON.stringify(latest));
+  } catch (err) {
+    const latest = await getKvPost(env, slug);
+    if (!latest || latest.deleted) return;
+    latest.translationStatus = 'error';
+    latest.translationError = err?.message || '自动翻译失败';
+    await env.MESSAGES.put(`post:${slug}`, JSON.stringify(latest));
+  }
 }
 
 export async function onRequestGet({ request, env }) {
@@ -70,7 +93,7 @@ export async function onRequestGet({ request, env }) {
   return json({ ok: true, items: publicItems });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!(await isAuthorized(request, env))) return json({ ok: false, code: 'unauthorized' }, 401);
   if (!env.MESSAGES) return json({ ok: false, code: 'storage_unavailable' }, 503);
 
@@ -90,9 +113,14 @@ export async function onRequestPost({ request, env }) {
   const zh = cleanLangSection(raw?.zh);
   const en = cleanLangSection(raw?.en);
 
-  if (!hasLangContent({ zh }, 'zh') && !hasLangContent({ en }, 'en')) {
+  const hasZh = hasLangContent({ zh }, 'zh');
+  const hasEn = hasLangContent({ en }, 'en');
+
+  if (!hasZh && !hasEn) {
     return json({ ok: false, code: 'invalid', message: '请至少完整填写中文或英文版本的标题和正文。' }, 422);
   }
+
+  const shouldAutoTranslate = !draft && hasZh && (raw?.autoTranslate === true || (raw?.autoTranslate !== false && !hasEn));
 
   const existing = await getKvPost(env, slug);
   const post = {
@@ -103,6 +131,8 @@ export async function onRequestPost({ request, env }) {
     draft,
     zh,
     en,
+    translationStatus: shouldAutoTranslate ? 'translating' : hasEn ? 'done' : 'idle',
+    translationError: '',
     savedAt: new Date().toISOString(),
   };
 
@@ -121,7 +151,7 @@ export async function onRequestPost({ request, env }) {
 
   await env.MESSAGES.put(`post:${slug}`, JSON.stringify(post));
 
-  // If renaming an existing post, optionally clean up old slug
+  // If renaming an existing post, clean up old slug
   const prevSlug = normalizeSlug(raw?.previousSlug);
   if (prevSlug && prevSlug !== slug) {
     const isBuiltin = BUILTIN_POSTS.some((p) => p.slug === prevSlug);
@@ -132,7 +162,18 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
-  return json({ ok: true, post: { ...post, source: 'online' }, warnings: issues });
+  if (shouldAutoTranslate) {
+    const job = runBackgroundTranslation(env, slug, zh);
+    if (typeof waitUntil === 'function') waitUntil(job);
+    else await job;
+  }
+
+  return json({
+    ok: true,
+    post: { ...post, source: 'online' },
+    translating: shouldAutoTranslate,
+    warnings: issues,
+  });
 }
 
 export async function onRequestDelete({ request, env }) {

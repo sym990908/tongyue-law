@@ -1,4 +1,4 @@
-// Single-owner Markdown blog studio & consultation messages manager.
+// Single-owner Markdown blog studio (with math CAPTCHA + DeepSeek-V3.2 auto-translation) & messages manager.
 (function () {
   'use strict';
 
@@ -27,6 +27,9 @@
   var studioView = document.getElementById('studio-view');
   var loginForm = document.getElementById('login-form');
   var loginPwd = document.getElementById('login-password');
+  var loginChalAnswer = document.getElementById('login-challenge-answer');
+  var chalQuestion = document.getElementById('challenge-question');
+  var chalRefresh = document.getElementById('challenge-refresh');
   var loginBtn = document.getElementById('login-btn');
   var loginStatus = document.getElementById('login-status');
   var logoutBtn = document.getElementById('logout-btn');
@@ -57,6 +60,8 @@
   var edTagsLabel = document.getElementById('ed-tags-label');
   var zhDot = document.getElementById('zh-dot');
   var enDot = document.getElementById('en-dot');
+  var aiTranslateBtn = document.getElementById('ai-translate-btn');
+  var edAutoTranslate = document.getElementById('ed-auto-translate');
   var mdWorkspace = document.getElementById('md-workspace');
   var mdPreview = document.getElementById('md-preview');
   var complianceBox = document.getElementById('compliance-box');
@@ -84,19 +89,19 @@
   var modalHelp = document.getElementById('modal-help');
   var modalCancel = document.getElementById('modal-cancel');
 
-  // Editor state
+  // State
+  var challengeToken = '';
   var allPosts = [];
   var activeLang = 'zh';
   var editingOriginalSlug = '';
   var modalKind = 'link';
+  var pollTimer = null;
   var state = {
     zh: { title: '', description: '', tags: '', body: '' },
     en: { title: '', description: '', tags: '', body: '' },
   };
 
-  function todayIso() {
-    return new Date().toISOString().slice(0, 10);
-  }
+  function todayIso() { return new Date().toISOString().slice(0, 10); }
 
   function escHtml(s) {
     return String(s || '')
@@ -118,7 +123,23 @@
     return '';
   }
 
-  // Client-side Markdown + image + video preview renderer (mirrors server functions/_lib/markdown.js)
+  function setChallenge(chal) {
+    if (chal && chal.token && chal.question) {
+      challengeToken = chal.token;
+      chalQuestion.textContent = chal.question;
+      loginChalAnswer.value = '';
+    }
+  }
+
+  function refreshChallenge() {
+    chalQuestion.textContent = '刷新题目中…';
+    apiJson('/api/auth').then(function (res) {
+      if (res.data && res.data.authenticated) showStudio();
+      else if (res.data && res.data.challenge) setChallenge(res.data.challenge);
+    });
+  }
+
+  // Client-side Markdown + image + video preview renderer
   function renderVideoEmbed(rawUrl, caption) {
     var url = safeUrl(rawUrl);
     if (!url) return '';
@@ -235,7 +256,6 @@
     return out.join('\n');
   }
 
-  // Live compliance checker
   function checkCompliance() {
     saveActiveFieldsToState();
     var issues = [];
@@ -279,10 +299,8 @@
   }
 
   function updateLangDots() {
-    var zhReady = Boolean(state.zh.title.trim() && state.zh.body.trim());
-    var enReady = Boolean(state.en.title.trim() && state.en.body.trim());
-    zhDot.textContent = zhReady ? '●' : '○';
-    enDot.textContent = enReady ? '●' : '○';
+    zhDot.textContent = state.zh.title.trim() && state.zh.body.trim() ? '●' : '○';
+    enDot.textContent = state.en.title.trim() && state.en.body.trim() ? '●' : '○';
   }
 
   function saveActiveFieldsToState() {
@@ -311,7 +329,7 @@
       edTitleLabel.textContent = 'English Title';
       edDescLabel.textContent = 'English Summary (for cards & SEO)';
       edTagsLabel.textContent = 'English Tags (comma-separated)';
-      edTitle.placeholder = 'Enter English article title';
+      edTitle.placeholder = '留空并在发布时勾选自动翻译，或点击上方「✨ AI 立即翻译英文」';
     }
     Array.prototype.slice.call(document.querySelectorAll('[data-ed-lang]')).forEach(function (b) {
       b.classList.toggle('active', b.dataset.edLang === lang);
@@ -325,7 +343,6 @@
     checkCompliance();
   }
 
-  // Insert text at cursor
   function insertAtCursor(before, after, placeholder) {
     var start = edBody.selectionStart || 0;
     var end = edBody.selectionEnd || 0;
@@ -353,14 +370,17 @@
     loadMessages();
   }
 
-  function showLogin() {
+  function showLogin(chal) {
+    stopPolling();
     studioView.hidden = true;
     loginView.hidden = false;
     loginPwd.value = '';
+    loginChalAnswer.value = '';
+    if (chal) setChallenge(chal);
+    else refreshChallenge();
     loginPwd.focus();
   }
 
-  // API helpers
   function apiJson(url, opts) {
     return fetch(url, Object.assign({ credentials: 'same-origin' }, opts || {})).then(function (r) {
       return r.json().catch(function () { return { ok: false }; }).then(function (data) {
@@ -370,22 +390,28 @@
     });
   }
 
-  // Check initial session
+  // Initial session & challenge fetch
   apiJson('/api/auth').then(function (res) {
     if (res.data && res.data.authenticated) showStudio();
-    else showLogin();
+    else showLogin(res.data && res.data.challenge);
   });
 
-  // Login
+  chalRefresh.addEventListener('click', refreshChallenge);
+
+  // Login submit
   loginForm.addEventListener('submit', function (e) {
     e.preventDefault();
     loginBtn.disabled = true;
     loginStatus.className = 'form-status';
-    loginStatus.textContent = '正在验证…';
+    loginStatus.textContent = '正在校验人机验证与密码…';
     apiJson('/api/auth', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password: loginPwd.value }),
+      body: JSON.stringify({
+        password: loginPwd.value,
+        challengeToken: challengeToken,
+        challengeAnswer: loginChalAnswer.value.trim(),
+      }),
     })
       .then(function (res) {
         if (res.data && res.data.ok) {
@@ -393,7 +419,9 @@
           showStudio();
         } else {
           loginStatus.className = 'form-status err';
-          loginStatus.textContent = (res.data && res.data.message) || '登录失败';
+          loginStatus.textContent = (res.data && res.data.message) || '验证失败';
+          if (res.data && res.data.challenge) setChallenge(res.data.challenge);
+          if (res.data && res.data.code === 'invalid_password') loginPwd.value = '';
         }
       })
       .catch(function () {
@@ -404,7 +432,9 @@
   });
 
   logoutBtn.addEventListener('click', function () {
-    apiJson('/api/auth', { method: 'DELETE' }).then(showLogin);
+    apiJson('/api/auth', { method: 'DELETE' }).then(function (res) {
+      showLogin(res.data && res.data.challenge);
+    });
   });
 
   tabBtns.forEach(function (btn) {
@@ -417,7 +447,67 @@
     });
   });
 
-  // Articles panel
+  // Background translation status polling
+  function stopPolling() {
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  }
+
+  function pollTranslationForSlug(slug) {
+    stopPolling();
+    var ticks = 0;
+    pollTimer = setInterval(function () {
+      ticks += 1;
+      if (ticks > 20) { stopPolling(); return; }
+      apiJson('/api/posts?admin=1').then(function (res) {
+        if (!res.data || !res.data.ok) return;
+        allPosts = res.data.items || [];
+        renderArticlesList();
+        var item = allPosts.find(function (p) { return p.slug === slug; });
+        if (!item) { stopPolling(); return; }
+        if (item.translationStatus === 'translating') return;
+        stopPolling();
+        if (editingOriginalSlug === slug && item.en && item.en.title) {
+          state.en = {
+            title: item.en.title || '',
+            description: item.en.description || '',
+            tags: Array.isArray(item.en.tags) ? item.en.tags.join(', ') : '',
+            body: item.en.body || '',
+          };
+          updateLangDots();
+          if (activeLang === 'en') loadFieldsFromState('en');
+        }
+        if (item.translationStatus === 'done') {
+          editorStatus.className = 'form-status ok';
+          editorStatus.textContent = '发布完成！中英文版本均已上线：';
+          appendLiveLinks(editorStatus, item, false);
+        } else if (item.translationStatus === 'error' || item.translationStatus === 'review') {
+          editorStatus.className = 'form-status err';
+          editorStatus.textContent = '中文版已上线，但英文自动翻译提示：' + (item.translationError || '请点击「✨ AI 立即翻译英文」重试');
+        }
+      });
+    }, 4000);
+  }
+
+  function appendLiveLinks(container, post, asDraft) {
+    if (post.zh && post.zh.title) {
+      var aZh = document.createElement('a');
+      aZh.href = '/blog/' + post.slug + '/';
+      aZh.target = '_blank';
+      aZh.rel = 'noopener';
+      aZh.textContent = ' ' + (asDraft ? '预览中文版' : '查看中文版') + ' → ';
+      container.appendChild(aZh);
+    }
+    if (post.en && post.en.title) {
+      var aEn = document.createElement('a');
+      aEn.href = '/en/blog/' + post.slug + '/';
+      aEn.target = '_blank';
+      aEn.rel = 'noopener';
+      aEn.textContent = ' ' + (asDraft ? 'Preview EN' : 'View EN') + ' →';
+      container.appendChild(aEn);
+    }
+  }
+
+  // Articles list panel
   function loadArticles() {
     articlesStatus.className = 'form-status';
     articlesStatus.textContent = '正在载入文章…';
@@ -430,7 +520,35 @@
       allPosts = res.data.items || [];
       articlesStatus.textContent = '';
       renderArticlesList();
+      var translatingItem = allPosts.find(function (p) { return p.translationStatus === 'translating'; });
+      if (translatingItem && !pollTimer) pollTranslationForSlug(translatingItem.slug);
     });
+  }
+
+  function retryTranslatePost(slug, btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '翻译中…';
+    apiJson('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug: slug }),
+    })
+      .then(function (res) {
+        if (res.data && res.data.ok) {
+          articlesStatus.className = 'form-status ok';
+          articlesStatus.textContent = '英文版已由 DeepSeek-V3.2 翻译并更新上线。';
+        } else {
+          articlesStatus.className = 'form-status err';
+          articlesStatus.textContent = (res.data && res.data.message) || '翻译失败。';
+        }
+        loadArticles();
+      })
+      .catch(function () {
+        articlesStatus.className = 'form-status err';
+        articlesStatus.textContent = '网络异常，翻译未能完成。';
+        btnEl.disabled = false;
+        btnEl.textContent = '重试翻译';
+      });
   }
 
   function renderArticlesList() {
@@ -472,10 +590,20 @@
         bZh.textContent = '中';
         meta.appendChild(bZh);
       }
-      if (post.en && post.en.title) {
+      if (post.translationStatus === 'translating') {
+        var bTr = document.createElement('span');
+        bTr.className = 'badge badge-warn';
+        bTr.textContent = 'EN 翻译中…';
+        meta.appendChild(bTr);
+      } else if (post.translationStatus === 'error') {
+        var bErr = document.createElement('span');
+        bErr.className = 'badge badge-err';
+        bErr.textContent = 'EN 翻译失败';
+        meta.appendChild(bErr);
+      } else if (post.en && post.en.title) {
         var bEn = document.createElement('span');
         bEn.className = 'badge';
-        bEn.textContent = 'EN';
+        bEn.textContent = post.translationStatus === 'review' ? 'EN 待复核' : 'EN';
         meta.appendChild(bEn);
       }
       if (post.source === 'builtin') {
@@ -485,6 +613,13 @@
         meta.appendChild(bSrc);
       }
       info.appendChild(meta);
+
+      if (post.translationError) {
+        var errNote = document.createElement('div');
+        errNote.className = 'post-err-note';
+        errNote.textContent = post.translationError;
+        info.appendChild(errNote);
+      }
 
       var acts = document.createElement('div');
       acts.className = 'admin-post-actions';
@@ -506,6 +641,14 @@
         viewEn.rel = 'noopener';
         viewEn.textContent = post.draft ? 'Preview(EN)' : 'View(EN)';
         acts.appendChild(viewEn);
+      }
+      if (post.zh && post.zh.title && (post.translationStatus === 'error' || !post.en || !post.en.title)) {
+        var retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'btn btn-ghost btn-sm';
+        retryBtn.textContent = post.translationStatus === 'error' ? '重试翻译' : 'AI 翻译英文';
+        retryBtn.addEventListener('click', function () { retryTranslatePost(post.slug, retryBtn); });
+        acts.appendChild(retryBtn);
       }
 
       var editBtn = document.createElement('button');
@@ -537,6 +680,7 @@
     edSlug.value = '';
     edCategory.value = 'cross-border';
     edDate.value = todayIso();
+    edAutoTranslate.checked = true;
     state = {
       zh: { title: '', description: '', tags: '', body: '' },
       en: { title: '', description: '', tags: '', body: '' },
@@ -568,6 +712,7 @@
         body: (post.en && post.en.body) || '',
       },
     };
+    edAutoTranslate.checked = !(state.en.title && state.en.body);
     editorStatus.className = 'form-status';
     editorStatus.textContent = '';
     updateLangDots();
@@ -578,7 +723,53 @@
   newArticleBtn.addEventListener('click', openNewEditor);
   backToListBtn.addEventListener('click', function () { switchTab('articles'); });
 
-  // Editor language & view mode toggles
+  // Manual AI translate inside editor
+  aiTranslateBtn.addEventListener('click', function () {
+    saveActiveFieldsToState();
+    if (!state.zh.title.trim() || !state.zh.body.trim()) {
+      editorStatus.className = 'form-status err';
+      editorStatus.textContent = '请先填写中文标题和中文正文，再点击 AI 翻译英文。';
+      return;
+    }
+    aiTranslateBtn.disabled = true;
+    var oldLabel = aiTranslateBtn.textContent;
+    aiTranslateBtn.textContent = 'DeepSeek-V3.2 翻译中…';
+    editorStatus.className = 'form-status';
+    editorStatus.textContent = '正在调用硅基流动 DeepSeek-V3.2 翻译，请稍候（约 10–25 秒）…';
+    apiJson('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ zh: state.zh }),
+    })
+      .then(function (res) {
+        if (res.data && res.data.ok && res.data.en) {
+          var en = res.data.en;
+          state.en = {
+            title: en.title || '',
+            description: en.description || '',
+            tags: Array.isArray(en.tags) ? en.tags.join(', ') : '',
+            body: en.body || '',
+          };
+          edAutoTranslate.checked = false; // already translated, no need to re-run on publish
+          updateLangDots();
+          loadFieldsFromState('en');
+          editorStatus.className = 'form-status ok';
+          editorStatus.textContent = '英文版已生成并填充到 English (EN) 标签页，可核对后发布。';
+        } else {
+          editorStatus.className = 'form-status err';
+          editorStatus.textContent = (res.data && res.data.message) || '翻译失败，请稍后重试。';
+        }
+      })
+      .catch(function () {
+        editorStatus.className = 'form-status err';
+        editorStatus.textContent = '网络超时或异常，未能完成翻译。';
+      })
+      .then(function () {
+        aiTranslateBtn.disabled = false;
+        aiTranslateBtn.textContent = oldLabel;
+      });
+  });
+
   Array.prototype.slice.call(document.querySelectorAll('[data-ed-lang]')).forEach(function (btn) {
     btn.addEventListener('click', function () {
       saveActiveFieldsToState();
@@ -597,11 +788,8 @@
     });
   });
 
-  [edTitle, edDesc, edTags, edBody].forEach(function (el) {
-    el.addEventListener('input', updatePreview);
-  });
+  [edTitle, edDesc, edTags, edBody].forEach(function (el) { el.addEventListener('input', updatePreview); });
 
-  // Markdown formatting toolbar
   Array.prototype.slice.call(document.querySelectorAll('[data-md]')).forEach(function (btn) {
     btn.addEventListener('click', function () {
       var cmd = btn.dataset.md;
@@ -618,7 +806,7 @@
     });
   });
 
-  // Image upload (button, drag-drop, Ctrl+V paste)
+  // Image upload
   function uploadImageFile(file) {
     if (!file) return;
     uploadHint.textContent = '正在上传图片：' + (file.name || 'image') + '…';
@@ -634,9 +822,7 @@
           uploadHint.textContent = '上传失败：' + ((res && res.message) || '请检查图片格式与大小（4 MB 内）');
         }
       })
-      .catch(function () {
-        uploadHint.textContent = '上传失败，请检查网络连接。';
-      });
+      .catch(function () { uploadHint.textContent = '上传失败，请检查网络连接。'; });
   }
 
   btnUploadImg.addEventListener('click', function () { imgFileInput.click(); });
@@ -646,7 +832,6 @@
       imgFileInput.value = '';
     }
   });
-
   edBody.addEventListener('dragover', function (e) { e.preventDefault(); edBody.classList.add('drag-over'); });
   edBody.addEventListener('dragleave', function () { edBody.classList.remove('drag-over'); });
   edBody.addEventListener('drop', function (e) {
@@ -667,7 +852,7 @@
     }
   });
 
-  // Insert URL modal (link / image URL / video URL)
+  // Insert modal
   function openInsertModal(kind) {
     modalKind = kind;
     modalUrl.value = '';
@@ -676,12 +861,12 @@
       modalTitle.textContent = '插入图片链接';
       modalUrlLabel.textContent = '图片网址（https://...）';
       modalTextLabel.textContent = '图片说明（可选）';
-      modalHelp.textContent = '也可直接点击工具栏「上传图片」，或把图片拖拽/粘贴进编辑区自动托管。';
+      modalHelp.textContent = '也可直接点击「上传图片」，或拖拽/粘贴截图自动上传。';
     } else if (kind === 'video') {
       modalTitle.textContent = '插入视频链接';
       modalUrlLabel.textContent = '视频网址（支持 B站 / YouTube / Vimeo / .mp4 或任意视频链接）';
       modalTextLabel.textContent = '视频标题或说明（可选）';
-      modalHelp.textContent = 'B站、YouTube、Vimeo 与 MP4 链接将自动渲染为内嵌播放器；其他平台链接将渲染为美观的视频跳转卡片。';
+      modalHelp.textContent = 'B站、YouTube、Vimeo 与 MP4 链接将自动渲染为内嵌播放器；其他平台链接渲染为跳转卡片。';
     } else {
       modalTitle.textContent = '插入网页链接';
       modalUrlLabel.textContent = '链接网址';
@@ -701,17 +886,13 @@
     var u = modalUrl.value.trim();
     var t = modalText.value.trim();
     if (!u) return;
-    if (modalKind === 'image') {
-      insertAtCursor('\n![' + (t || '图片说明') + '](' + u + ')\n', '', '');
-    } else if (modalKind === 'video') {
-      insertAtCursor('\n@[video' + (t ? ':' + t : '') + '](' + u + ')\n', '', '');
-    } else {
-      insertAtCursor('[' + (t || u) + '](' + u + ')', '', '');
-    }
+    if (modalKind === 'image') insertAtCursor('\n![' + (t || '图片说明') + '](' + u + ')\n', '', '');
+    else if (modalKind === 'video') insertAtCursor('\n@[video' + (t ? ':' + t : '') + '](' + u + ')\n', '', '');
+    else insertAtCursor('[' + (t || u) + '](' + u + ')', '', '');
     insertModal.hidden = true;
   });
 
-  // Save / Publish post
+  // Save / Publish
   function submitPost(asDraft) {
     saveActiveFieldsToState();
     var payload = {
@@ -720,6 +901,7 @@
       category: edCategory.value,
       pubDate: edDate.value || todayIso(),
       draft: Boolean(asDraft),
+      autoTranslate: !asDraft && Boolean(edAutoTranslate.checked),
       zh: state.zh,
       en: state.en,
     };
@@ -741,22 +923,13 @@
           edSlug.value = saved.slug;
           editorHeading.textContent = '编辑文章：' + saved.slug;
           editorStatus.className = 'form-status ok';
-          editorStatus.textContent = asDraft ? '草稿已保存。' : '发布成功！已立即上线：';
-          if (saved.zh && saved.zh.title) {
-            var aZh = document.createElement('a');
-            aZh.href = '/blog/' + saved.slug + '/';
-            aZh.target = '_blank';
-            aZh.rel = 'noopener';
-            aZh.textContent = ' ' + (asDraft ? '预览中文版' : '查看中文版') + ' → ';
-            editorStatus.appendChild(aZh);
-          }
-          if (saved.en && saved.en.title) {
-            var aEn = document.createElement('a');
-            aEn.href = '/en/blog/' + saved.slug + '/';
-            aEn.target = '_blank';
-            aEn.rel = 'noopener';
-            aEn.textContent = ' ' + (asDraft ? 'Preview EN' : 'View EN') + ' →';
-            editorStatus.appendChild(aEn);
+          if (res.data.translating) {
+            editorStatus.textContent = '中文版已发布！DeepSeek-V3.2 正在后台自动翻译英文版，稍后自动更新：';
+            appendLiveLinks(editorStatus, saved, false);
+            pollTranslationForSlug(saved.slug);
+          } else {
+            editorStatus.textContent = asDraft ? '草稿已保存。' : '发布成功！已立即上线：';
+            appendLiveLinks(editorStatus, saved, asDraft);
           }
         } else {
           editorStatus.className = 'form-status err';

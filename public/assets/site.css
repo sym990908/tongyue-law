@@ -298,6 +298,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-2); 
 .badge { display: inline-block; font-size: .75rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
 .badge-ok { background: #eef6f0; border-color: #b7dec2; color: var(--ok); }
 .badge-warn { background: #fdf3dc; border-color: #e5c687; color: #7c4d00; }
+.badge-err { background: #faeeee; border-color: #e7c2c2; color: var(--err); }
+.challenge-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.challenge-box { flex: 1; font-family: var(--mono); font-size: 1.08rem; font-weight: 600; letter-spacing: .06em; padding: 8px 14px; background: var(--alt); border: 1px dashed var(--bronze); border-radius: var(--radius); color: var(--ink); text-align: center; user-select: none; }
+.editor-footer-left { display: flex; flex-direction: column; gap: 4px; }
+.auto-translate-opt { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--ink); cursor: pointer; }
+.post-err-note { font-size: .82rem; color: var(--err); margin-top: 4px; }
 .admin-post-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 .editor-meta-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }

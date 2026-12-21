@@ -24,9 +24,18 @@ import { withBase } from '../../utils/blog';
           <label for="login-password">管理密码</label>
           <input id="login-password" type="password" autocomplete="current-password" required placeholder="请输入管理密码" />
         </div>
+        <div class="field">
+          <label for="login-challenge-answer">人机验证（请计算结果）</label>
+          <div class="challenge-row">
+            <span id="challenge-question" class="challenge-box" aria-live="polite">加载题目中…</span>
+            <button id="challenge-refresh" type="button" class="btn btn-ghost btn-sm" title="换一题">换一题</button>
+          </div>
+          <input id="login-challenge-answer" type="text" inputmode="numeric" pattern="-?[0-9]+" autocomplete="off" required placeholder="输入计算结果（纯数字）" />
+        </div>
         <button id="login-btn" class="btn btn-block" type="submit">登录进入后台</button>
         <div id="login-status" class="form-status" role="status" aria-live="polite"></div>
       </form>
+      <p class="fineprint">安全策略：连续失败 3 次锁定 30 分钟，24 小时累计 5 次锁定 24 小时，异常高频探测将自动全局保护。</p>
       <p class="fineprint"><a href={withBase('/')}>← 返回博客首页</a></p>
     </div>
   </section>
@@ -90,6 +99,7 @@ import { withBase } from '../../utils/blog';
             <div class="lang-tabs" role="tablist" aria-label="文章语言版本">
               <button type="button" class="tab-btn active" data-ed-lang="zh">中文版 (ZH) <span id="zh-dot"></span></button>
               <button type="button" class="tab-btn" data-ed-lang="en">English (EN) <span id="en-dot"></span></button>
+              <button type="button" id="ai-translate-btn" class="btn btn-ghost btn-sm" title="调用硅基流动 DeepSeek-V3.2 将当前中文翻译填充至英文版">✨ AI 立即翻译英文</button>
             </div>
             <div class="view-tabs" role="group" aria-label="编辑视图">
               <button type="button" class="tb-btn active" data-ed-mode="split">分栏预览</button>
@@ -150,7 +160,13 @@ import { withBase } from '../../utils/blog';
           <div id="compliance-box" class="compliance-bar ok">合规词检查：通过（未检测到宣传禁用词）</div>
 
           <div class="editor-footer">
-            <span id="upload-hint" class="fineprint">支持拖拽/粘贴图片（单张 4 MB 内），视频支持 B站 / YouTube / Vimeo / MP4 及外链卡片。</span>
+            <div class="editor-footer-left">
+              <label class="auto-translate-opt">
+                <input id="ed-auto-translate" type="checkbox" checked />
+                <span>发布时后台自动翻译英文版（DeepSeek-V3.2，覆盖空/旧英文）</span>
+              </label>
+              <span id="upload-hint" class="fineprint">支持拖拽/粘贴图片（4 MB 内），视频支持 B站 / YouTube / Vimeo / MP4 及外链卡片。</span>
+            </div>
             <div class="editor-submit-group">
               <button id="save-draft-btn" type="button" class="btn btn-ghost">保存为草稿</button>
               <button id="publish-btn" type="submit" class="btn">立即发布 / 更新上线</button>
