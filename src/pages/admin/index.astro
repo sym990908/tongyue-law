@@ -1,5 +1,4 @@
 ---
-import '../../styles/global.css';
 import { withBase } from '../../utils/blog';
 ---
 <!doctype html>
@@ -8,25 +7,192 @@ import { withBase } from '../../utils/blog';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>留言管理 / Messages</title>
+  <title>个人写作后台｜童越 律师</title>
   <link rel="icon" href={withBase('/assets/favicon.svg')} type="image/svg+xml" />
+  <link rel="stylesheet" href={withBase('/assets/site.css')} />
   <script defer src={withBase('/assets/admin.js')}></script>
 </head>
 <body class="page-admin">
-  <main id="main" class="section">
-    <div class="wrap">
-      <h1>留言管理 <small>Messages</small></h1>
-      <p class="fineprint">仅供律师本人使用。留言保存 180 天后自动删除。/ For the lawyer only. Messages auto-expire after 180 days.</p>
-      <form id="admin-form" class="form admin-form">
+  <!-- Login Gate -->
+  <section id="login-view" class="admin-wrap">
+    <div class="admin-login-box form">
+      <p class="kicker">浙江金道律师事务所 · 站点拥有者后台</p>
+      <h1>童越 律师 · 博客管理</h1>
+      <p class="fineprint">仅限站点拥有者登录，用于在线撰写与发布双语 Markdown 文章、上传图片及查看咨询留言。</p>
+      <form id="login-form">
         <div class="field">
-          <label for="a-token">访问令牌 / Access token</label>
-          <input id="a-token" type="password" autocomplete="current-password" required />
+          <label for="login-password">管理密码</label>
+          <input id="login-password" type="password" autocomplete="current-password" required placeholder="请输入管理密码" />
         </div>
-        <button class="btn" type="submit">载入 / Load</button>
+        <button id="login-btn" class="btn btn-block" type="submit">登录进入后台</button>
+        <div id="login-status" class="form-status" role="status" aria-live="polite"></div>
       </form>
-      <div id="admin-status" class="form-status" role="status"></div>
-      <div id="admin-list"></div>
+      <p class="fineprint"><a href={withBase('/')}>← 返回博客首页</a></p>
     </div>
-  </main>
+  </section>
+
+  <!-- Authenticated Studio -->
+  <div id="studio-view" hidden>
+    <header class="admin-bar">
+      <div class="admin-wrap admin-bar-inner">
+        <span class="admin-brand">童越 律师 · 写作与管理后台</span>
+        <div class="admin-tabs">
+          <button type="button" class="tab-btn active" data-tab="articles">文章管理</button>
+          <button type="button" class="tab-btn" data-tab="editor">撰写 / 编辑</button>
+          <button type="button" class="tab-btn" data-tab="messages">咨询留言 <span id="msg-count-badge"></span></button>
+          <a class="btn btn-ghost btn-sm" href={withBase('/')} target="_blank" rel="noopener">查看站点 ↗</a>
+          <button id="logout-btn" type="button" class="btn btn-ghost btn-sm">退出登录</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-wrap admin-main">
+      <!-- Panel 1: Articles List -->
+      <section id="panel-articles">
+        <div class="admin-head">
+          <h2>文章管理</h2>
+          <button id="new-article-btn" type="button" class="btn">+ 写新文章</button>
+        </div>
+        <div id="articles-status" class="form-status" role="status"></div>
+        <div id="articles-list" class="admin-post-list"></div>
+      </section>
+
+      <!-- Panel 2: Markdown Editor -->
+      <section id="panel-editor" hidden>
+        <div class="admin-head">
+          <h2 id="editor-heading">撰写新文章</h2>
+          <button id="back-to-list-btn" type="button" class="btn btn-ghost btn-sm">← 返回文章列表</button>
+        </div>
+
+        <form id="post-form" novalidate>
+          <div class="editor-meta-grid">
+            <div class="field">
+              <label for="ed-slug">文章网址标识 (Slug)</label>
+              <input id="ed-slug" type="text" placeholder="留空自动生成，如 cross-border-tips" maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="ed-category">分类</label>
+              <select id="ed-category">
+                <option value="cross-border">涉外与侨务 / Cross-border &amp; Diaspora</option>
+                <option value="ecommerce">跨境电商 / Cross-border E-commerce</option>
+                <option value="equity">股权架构 / Equity Structuring</option>
+                <option value="family">婚姻家事与继承 / Family &amp; Inheritance</option>
+                <option value="notes">执业随笔 / Practice Notes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ed-date">发布日期</label>
+              <input id="ed-date" type="date" />
+            </div>
+          </div>
+
+          <div class="editor-lang-bar">
+            <div class="lang-tabs" role="tablist" aria-label="文章语言版本">
+              <button type="button" class="tab-btn active" data-ed-lang="zh">中文版 (ZH) <span id="zh-dot"></span></button>
+              <button type="button" class="tab-btn" data-ed-lang="en">English (EN) <span id="en-dot"></span></button>
+            </div>
+            <div class="view-tabs" role="group" aria-label="编辑视图">
+              <button type="button" class="tb-btn active" data-ed-mode="split">分栏预览</button>
+              <button type="button" class="tb-btn" data-ed-mode="write">纯写作</button>
+              <button type="button" class="tb-btn" data-ed-mode="preview">纯预览</button>
+            </div>
+          </div>
+
+          <div class="editor-fields">
+            <div class="editor-fields-grid">
+              <div class="field span-2">
+                <label for="ed-title" id="ed-title-label">中文标题</label>
+                <input id="ed-title" type="text" maxlength="160" placeholder="输入文章标题" />
+              </div>
+              <div class="field">
+                <label for="ed-desc" id="ed-desc-label">中文摘要（用于列表与搜索引擎）</label>
+                <input id="ed-desc" type="text" maxlength="400" placeholder="一两句话概括本文要点" />
+              </div>
+              <div class="field">
+                <label for="ed-tags" id="ed-tags-label">中文标签（逗号分隔）</label>
+                <input id="ed-tags" type="text" placeholder="例如：涉外诉讼, 公证认证" />
+              </div>
+            </div>
+          </div>
+
+          <div class="md-toolbar" role="toolbar" aria-label="Markdown 格式工具栏">
+            <button type="button" class="tb-btn" data-md="h2" title="二级标题">H2</button>
+            <button type="button" class="tb-btn" data-md="h3" title="三级标题">H3</button>
+            <button type="button" class="tb-btn" data-md="bold" title="加粗"><strong>B</strong></button>
+            <button type="button" class="tb-btn" data-md="italic" title="斜体"><em>I</em></button>
+            <button type="button" class="tb-btn" data-md="quote" title="引用">引用</button>
+            <button type="button" class="tb-btn" data-md="ul" title="无序列表">• 列表</button>
+            <button type="button" class="tb-btn" data-md="ol" title="有序列表">1. 编号</button>
+            <button type="button" class="tb-btn" data-md="link" title="插入链接">链接</button>
+            <button type="button" class="tb-btn" data-md="code" title="代码块">代码</button>
+            <button type="button" class="tb-btn" data-md="hr" title="分割线">—</button>
+            <span class="tb-sep" aria-hidden="true"></span>
+            <button type="button" class="tb-btn" id="btn-upload-img" title="本地上传图片（也支持拖拽或 Ctrl+V 粘贴）">上传图片</button>
+            <button type="button" class="tb-btn" id="btn-img-url" title="插入外部图片链接">图片链接</button>
+            <button type="button" class="tb-btn" id="btn-video-url" title="插入 B站 / YouTube / Vimeo / MP4 视频链接">插入视频</button>
+            <input id="img-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden />
+          </div>
+
+          <div id="md-workspace" class="md-workspace mode-split">
+            <div class="md-input-pane">
+              <textarea
+                id="ed-body"
+                class="md-textarea"
+                placeholder="在这里使用 Markdown 撰写正文……&#10;&#10;支持：&#10;- 直接拖拽图片或 Ctrl+V 粘贴截图自动上传&#10;- 插入 B站 / YouTube / Vimeo / MP4 视频链接：@[video:说明](https://...)"
+              ></textarea>
+            </div>
+            <div class="md-preview-pane">
+              <div class="md-preview-label">实时预览 / Live Preview</div>
+              <div id="md-preview" class="prose"></div>
+            </div>
+          </div>
+
+          <div id="compliance-box" class="compliance-bar ok">合规词检查：通过（未检测到宣传禁用词）</div>
+
+          <div class="editor-footer">
+            <span id="upload-hint" class="fineprint">支持拖拽/粘贴图片（单张 4 MB 内），视频支持 B站 / YouTube / Vimeo / MP4 及外链卡片。</span>
+            <div class="editor-submit-group">
+              <button id="save-draft-btn" type="button" class="btn btn-ghost">保存为草稿</button>
+              <button id="publish-btn" type="submit" class="btn">立即发布 / 更新上线</button>
+            </div>
+          </div>
+          <div id="editor-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Panel 3: Consultation Messages -->
+      <section id="panel-messages" hidden>
+        <div class="admin-head">
+          <h2>咨询预约留言</h2>
+          <button id="refresh-msgs-btn" type="button" class="btn btn-ghost btn-sm">刷新</button>
+        </div>
+        <p class="fineprint">留言保存 180 天后自动删除。提醒：仅通过律师本人联系并签署委托合同后方成立委托关系。</p>
+        <div id="messages-status" class="form-status" role="status"></div>
+        <div id="messages-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for inserting image URL / video URL / link -->
+  <div id="insert-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">插入链接</h3>
+      <form id="modal-form">
+        <div class="field">
+          <label for="modal-url" id="modal-url-label">网址 URL</label>
+          <input id="modal-url" type="url" required placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label for="modal-text" id="modal-text-label">文字说明（可选）</label>
+          <input id="modal-text" type="text" placeholder="说明或标题" />
+        </div>
+        <p id="modal-help" class="fineprint"></p>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="btn btn-ghost btn-sm">取消</button>
+          <button type="submit" class="btn btn-sm">插入到正文</button>
+        </div>
+      </form>
+    </div>
+  </div>
 </body>
 </html>

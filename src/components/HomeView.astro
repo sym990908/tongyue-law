@@ -71,11 +71,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
       <p class="section-intro">{H.latestIntro}</p>
       {latest.length > 0 ? (
-        <ul class="post-list">
+        <ul id="home-post-list" class="post-list">
           {latest.map((post) => <PostCard post={post} lang={lang} />)}
         </ul>
       ) : (
-        <p class="fineprint">{t[lang].blog.empty}</p>
+        <ul id="home-post-list" class="post-list"></ul>
       )}
     </div>
   </section>

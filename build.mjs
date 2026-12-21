@@ -1,4 +1,4 @@
-// Compatibility build runner: executes `astro build` + `pagefind --site dist`.
+// Compatibility build runner: syncs built-in posts manifest, executes `astro build` + `pagefind --site dist`.
 // Keeps `node build.mjs` working for both Cloudflare Pages and GitHub Actions.
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -19,5 +19,6 @@ function run(cmd, args) {
   if (res.status !== 0) process.exit(res.status ?? 1);
 }
 
+run(process.execPath, [join(ROOT, 'scripts', 'gen-builtin.mjs')]);
 run(bin('astro'), ['build']);
 run(bin('pagefind'), ['--site', 'dist']);

@@ -1,0 +1,152 @@
+// GET /api/posts           — public published posts (or all posts incl. drafts when ?admin=1 + authed)
+// POST /api/posts          — create or update a bilingual Markdown post in KV (owner only)
+// DELETE /api/posts?slug=  — delete an online post or hide a built-in post (owner only)
+import { isAuthorized, json } from '../_lib/auth.js';
+import { auditPostCompliance } from '../_lib/compliance.js';
+import { BUILTIN_POSTS } from '../_lib/builtin-posts.js';
+import { CATEGORY_KEYS, getKvPost, getMergedPosts, hasLangContent, normalizeSlug } from '../_lib/store.js';
+
+function cleanTags(raw) {
+  if (Array.isArray(raw)) {
+    return [...new Set(raw.map((s) => String(s || '').trim()).filter(Boolean))].slice(0, 10);
+  }
+  return [
+    ...new Set(
+      String(raw || '')
+        .split(/[,，、\n]/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+    ),
+  ].slice(0, 10);
+}
+
+function cleanLangSection(raw) {
+  return {
+    title: String(raw?.title ?? '').trim().slice(0, 160),
+    description: String(raw?.description ?? '').trim().slice(0, 400),
+    tags: cleanTags(raw?.tags),
+    body: String(raw?.body ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 200000),
+  };
+}
+
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url);
+  const wantsAdmin = url.searchParams.get('admin') === '1';
+
+  if (wantsAdmin) {
+    if (!(await isAuthorized(request, env))) return json({ ok: false, code: 'unauthorized' }, 401);
+    const posts = await getMergedPosts(env, { includeDrafts: true });
+    return json({ ok: true, items: posts });
+  }
+
+  const lang = url.searchParams.get('lang') === 'en' ? 'en' : url.searchParams.get('lang') === 'zh' ? 'zh' : null;
+  const posts = await getMergedPosts(env, { includeDrafts: false });
+  const filtered = lang ? posts.filter((p) => hasLangContent(p, lang)) : posts;
+
+  const publicItems = filtered.map((p) => ({
+    slug: p.slug,
+    category: p.category,
+    pubDate: p.pubDate,
+    updatedDate: p.updatedDate || '',
+    source: p.source,
+    zh: hasLangContent(p, 'zh')
+      ? {
+          title: p.zh.title,
+          description: p.zh.description,
+          tags: p.zh.tags,
+          excerptText: p.zh.body.slice(0, 4000),
+        }
+      : null,
+    en: hasLangContent(p, 'en')
+      ? {
+          title: p.en.title,
+          description: p.en.description,
+          tags: p.en.tags,
+          excerptText: p.en.body.slice(0, 4000),
+        }
+      : null,
+  }));
+
+  return json({ ok: true, items: publicItems });
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!(await isAuthorized(request, env))) return json({ ok: false, code: 'unauthorized' }, 401);
+  if (!env.MESSAGES) return json({ ok: false, code: 'storage_unavailable' }, 503);
+
+  let raw = null;
+  try {
+    raw = await request.json();
+  } catch {
+    return json({ ok: false, code: 'bad_request' }, 400);
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const slug = normalizeSlug(raw?.slug) || `post-${today}-${crypto.randomUUID().slice(0, 6)}`;
+  const category = CATEGORY_KEYS.includes(raw?.category) ? raw.category : 'notes';
+  const pubDate = /^\d{4}-\d{2}-\d{2}$/.test(String(raw?.pubDate || '')) ? String(raw.pubDate) : today;
+  const draft = Boolean(raw?.draft);
+
+  const zh = cleanLangSection(raw?.zh);
+  const en = cleanLangSection(raw?.en);
+
+  if (!hasLangContent({ zh }, 'zh') && !hasLangContent({ en }, 'en')) {
+    return json({ ok: false, code: 'invalid', message: '请至少完整填写中文或英文版本的标题和正文。' }, 422);
+  }
+
+  const existing = await getKvPost(env, slug);
+  const post = {
+    slug,
+    category,
+    pubDate,
+    updatedDate: existing && !existing.deleted ? today : '',
+    draft,
+    zh,
+    en,
+    savedAt: new Date().toISOString(),
+  };
+
+  const issues = auditPostCompliance(post);
+  if (!draft && issues.length > 0) {
+    return json(
+      {
+        ok: false,
+        code: 'compliance',
+        message: '内容触发律师合规检查，请修改后再发布（可先保存为草稿）。',
+        issues,
+      },
+      422
+    );
+  }
+
+  await env.MESSAGES.put(`post:${slug}`, JSON.stringify(post));
+
+  // If renaming an existing post, optionally clean up old slug
+  const prevSlug = normalizeSlug(raw?.previousSlug);
+  if (prevSlug && prevSlug !== slug) {
+    const isBuiltin = BUILTIN_POSTS.some((p) => p.slug === prevSlug);
+    if (isBuiltin) {
+      await env.MESSAGES.put(`post:${prevSlug}`, JSON.stringify({ slug: prevSlug, deleted: true }));
+    } else {
+      await env.MESSAGES.delete(`post:${prevSlug}`);
+    }
+  }
+
+  return json({ ok: true, post: { ...post, source: 'online' }, warnings: issues });
+}
+
+export async function onRequestDelete({ request, env }) {
+  if (!(await isAuthorized(request, env))) return json({ ok: false, code: 'unauthorized' }, 401);
+  if (!env.MESSAGES) return json({ ok: false, code: 'storage_unavailable' }, 503);
+
+  const slug = normalizeSlug(new URL(request.url).searchParams.get('slug'));
+  if (!slug) return json({ ok: false, code: 'bad_slug' }, 400);
+
+  const isBuiltin = BUILTIN_POSTS.some((p) => p.slug === slug);
+  if (isBuiltin) {
+    await env.MESSAGES.put(`post:${slug}`, JSON.stringify({ slug, deleted: true }));
+  } else {
+    await env.MESSAGES.delete(`post:${slug}`);
+  }
+  return json({ ok: true, slug });
+}

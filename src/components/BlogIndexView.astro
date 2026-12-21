@@ -37,6 +37,7 @@ const cats = collectCategories(posts, lang);
         class="blog-tools"
         data-lang={lang}
         data-pagefind-url={withBase('/pagefind/pagefind.js')}
+        data-posts-api={withBase('/api/posts')}
         data-msg-loading={B.searchLoading}
         data-msg-empty={B.searchEmpty}
         data-msg-count={B.searchCount}
@@ -55,7 +56,7 @@ const cats = collectCategories(posts, lang);
         </div>
 
         <div class="cat-bar">
-          <div class="cat-filters" role="group" aria-label={B.title}>
+          <div id="cat-filters" class="cat-filters" role="group" aria-label={B.title}>
             <button type="button" class="cat-btn active" data-cat-btn="all" aria-pressed="true">
               {B.allCategories} ({posts.length})
             </button>

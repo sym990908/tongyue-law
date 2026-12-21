@@ -1,4 +1,4 @@
-// Progressive enhancement: mobile nav, contact form, blog category filter, and Pagefind search.
+// Progressive enhancement: mobile nav, contact form, blog category filter, and Pagefind + live KV search.
 (function () {
   'use strict';
 
@@ -13,7 +13,7 @@
     });
   }
 
-  // 2. Blog category filter & Pagefind client-side full-text search
+  // 2. Blog category filter & hybrid search (Pagefind static index + live KV /api/posts)
   var blogTool = document.getElementById('blog-tools');
   if (blogTool) {
     var listEl = document.getElementById('post-list');
@@ -26,6 +26,7 @@
     var emptyCatEl = document.getElementById('blog-cat-empty');
     var lang = blogTool.dataset.lang || 'zh';
     var pagefindUrl = blogTool.dataset.pagefindUrl || '/pagefind/pagefind.js';
+    var postsApi = blogTool.dataset.postsApi || '/api/posts';
     var basePrefix = pagefindUrl.replace(/\/pagefind\/pagefind\.js$/, '');
 
     function applyCategory(cat) {
@@ -59,7 +60,6 @@
       applyCategory(initCat);
     }
 
-    // Pagefind lazy loader
     var pfPromise = null;
     function loadPagefind() {
       if (!pfPromise) {
@@ -72,11 +72,50 @@
       return pfPromise;
     }
 
+    var livePostsPromise = null;
+    function loadLivePosts() {
+      if (!livePostsPromise) {
+        livePostsPromise = fetch(postsApi + '?lang=' + encodeURIComponent(lang))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (res) { return res && res.ok && Array.isArray(res.items) ? res.items : null; })
+          .catch(function () { return null; });
+      }
+      return livePostsPromise;
+    }
+
     function resetSearch() {
       if (resultsBox) { resultsBox.textContent = ''; resultsBox.hidden = true; }
       if (statusBox) { statusBox.textContent = ''; statusBox.hidden = true; }
       if (listEl) listEl.hidden = false;
       if (clearBtn) clearBtn.hidden = true;
+    }
+
+    function renderHits(hits) {
+      if (!resultsBox || !statusBox) return;
+      resultsBox.textContent = '';
+      if (!hits.length) {
+        resultsBox.hidden = true;
+        statusBox.hidden = false;
+        statusBox.textContent = blogTool.dataset.msgEmpty || '';
+        return;
+      }
+      statusBox.hidden = false;
+      statusBox.textContent = (blogTool.dataset.msgCount || '{n}').replace('{n}', String(hits.length));
+      resultsBox.hidden = false;
+      hits.forEach(function (hit) {
+        var li = document.createElement('li');
+        li.className = 'search-hit';
+        var a = document.createElement('a');
+        a.href = hit.url;
+        var h3 = document.createElement('h3');
+        h3.textContent = hit.title;
+        var p = document.createElement('p');
+        p.textContent = hit.excerpt;
+        a.appendChild(h3);
+        a.appendChild(p);
+        li.appendChild(a);
+        resultsBox.appendChild(li);
+      });
     }
 
     var timer = null;
@@ -89,56 +128,58 @@
         statusBox.hidden = false;
         statusBox.textContent = blogTool.dataset.msgLoading || '…';
       }
-      loadPagefind().then(function (pf) {
-        if (!pf) {
-          // Fallback: simple client-side substring search over DOM cards
-          var qLower = q.toLowerCase();
-          var matched = items.filter(function (li) {
-            return (li.textContent || '').toLowerCase().indexOf(qLower) !== -1;
+
+      Promise.all([loadLivePosts(), loadPagefind()]).then(function (pair) {
+        var livePosts = pair[0];
+        var pf = pair[1];
+        var qLower = q.toLowerCase();
+        var seen = {};
+        var hits = [];
+
+        if (livePosts) {
+          livePosts.forEach(function (p) {
+            var sec = p[lang];
+            if (!sec) return;
+            var hay = [sec.title, sec.description, (sec.tags || []).join(' '), sec.excerptText || ''].join('\n').toLowerCase();
+            if (hay.indexOf(qLower) !== -1) {
+              var url = (lang === 'zh' ? '' : '/en') + '/blog/' + p.slug + '/';
+              seen[url] = true;
+              hits.push({ url: url, title: sec.title, excerpt: sec.description || '' });
+            }
           });
-          if (resultsBox) resultsBox.hidden = true;
-          if (listEl) listEl.hidden = false;
-          items.forEach(function (li) { li.hidden = matched.indexOf(li) === -1; });
-          if (statusBox) {
-            statusBox.hidden = false;
-            statusBox.textContent = matched.length
-              ? (blogTool.dataset.msgCount || '{n}').replace('{n}', String(matched.length))
-              : (blogTool.dataset.msgEmpty || '');
-          }
+          renderHits(hits);
           return;
         }
-        return pf.search(q, { filters: { lang: lang } }).then(function (res) {
-          if (!resultsBox || !statusBox) return;
-          resultsBox.textContent = '';
-          if (!res || !res.results || !res.results.length) {
-            resultsBox.hidden = true;
-            statusBox.hidden = false;
-            statusBox.textContent = blogTool.dataset.msgEmpty || '';
-            return;
-          }
-          statusBox.hidden = false;
-          statusBox.textContent = (blogTool.dataset.msgCount || '{n}').replace('{n}', String(res.results.length));
-          resultsBox.hidden = false;
-          return Promise.all(res.results.slice(0, 15).map(function (r) { return r.data(); })).then(function (docs) {
-            docs.forEach(function (doc) {
-              var li = document.createElement('li');
-              li.className = 'search-hit';
-              var a = document.createElement('a');
-              a.href = basePrefix && doc.url.indexOf(basePrefix + '/') !== 0 ? basePrefix + doc.url : doc.url;
-              var h3 = document.createElement('h3');
-              h3.textContent = (doc.meta && doc.meta.title) || doc.url;
-              var p = document.createElement('p');
-              // Pagefind excerpt only contains <mark> tags; sanitize defensively
-              var tmp = document.createElement('div');
-              tmp.innerHTML = doc.excerpt || '';
-              p.textContent = tmp.textContent || '';
-              a.appendChild(h3);
-              a.appendChild(p);
-              li.appendChild(a);
-              resultsBox.appendChild(li);
+
+        if (pf) {
+          return pf.search(q, { filters: { lang: lang } }).then(function (res) {
+            if (!res || !res.results || !res.results.length) { renderHits([]); return; }
+            return Promise.all(res.results.slice(0, 15).map(function (r) { return r.data(); })).then(function (docs) {
+              docs.forEach(function (doc) {
+                var u = basePrefix && doc.url.indexOf(basePrefix + '/') !== 0 ? basePrefix + doc.url : doc.url;
+                if (seen[u]) return;
+                seen[u] = true;
+                var tmp = document.createElement('div');
+                tmp.innerHTML = doc.excerpt || '';
+                hits.push({ url: u, title: (doc.meta && doc.meta.title) || u, excerpt: tmp.textContent || '' });
+              });
+              renderHits(hits);
             });
           });
+        }
+
+        var matched = items.filter(function (li) {
+          return (li.textContent || '').toLowerCase().indexOf(qLower) !== -1;
         });
+        if (resultsBox) resultsBox.hidden = true;
+        if (listEl) listEl.hidden = false;
+        items.forEach(function (li) { li.hidden = matched.indexOf(li) === -1; });
+        if (statusBox) {
+          statusBox.hidden = false;
+          statusBox.textContent = matched.length
+            ? (blogTool.dataset.msgCount || '{n}').replace('{n}', String(matched.length))
+            : (blogTool.dataset.msgEmpty || '');
+        }
       });
     }
 
@@ -148,7 +189,7 @@
         var val = searchInput.value;
         timer = setTimeout(function () { runSearch(val); }, 180);
       });
-      searchInput.addEventListener('focus', function () { loadPagefind(); }, { once: true });
+      searchInput.addEventListener('focus', function () { loadLivePosts(); loadPagefind(); }, { once: true });
     }
     if (clearBtn && searchInput) {
       clearBtn.addEventListener('click', function () {
