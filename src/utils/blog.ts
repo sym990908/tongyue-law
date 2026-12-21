@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { categories, type CategoryKey, type Lang, type StaticPageKey } from '../data/site';
+import { categories, seriesMeta, type CategoryKey, type Lang, type SeriesKey, type StaticPageKey } from '../data/site';
 
 export type BlogEntry = CollectionEntry<'blog'>;
 
@@ -152,4 +152,43 @@ export function collectCategories(posts: BlogEntry[], lang: Lang): Array<{ key: 
   return (Object.keys(categories) as CategoryKey[])
     .filter((k) => (counts.get(k) || 0) > 0)
     .map((key) => ({ key, label: categories[key][lang], count: counts.get(key) || 0 }));
+}
+
+export function seriesName(key: SeriesKey, lang: Lang): string {
+  return seriesMeta[key][lang].name;
+}
+
+export async function getSeriesPosts(lang: Lang, seriesKey: SeriesKey): Promise<BlogEntry[]> {
+  const posts = await getPostsByLang(lang);
+  return posts
+    .filter((p) => p.data.series === seriesKey)
+    .sort((a, b) => (a.data.seriesOrder || 999) - (b.data.seriesOrder || 999));
+}
+
+export function collectSeries(
+  posts: BlogEntry[],
+  lang: Lang
+): Array<{ key: SeriesKey; name: string; desc: string; count: number; firstPostPath: string }> {
+  const groups = new Map<SeriesKey, BlogEntry[]>();
+  for (const post of posts) {
+    const key = post.data.series;
+    if (!key) continue;
+    const list = groups.get(key) || [];
+    list.push(post);
+    groups.set(key, list);
+  }
+  return (Object.keys(seriesMeta) as SeriesKey[])
+    .filter((k) => (groups.get(k) || []).length > 0)
+    .map((key) => {
+      const sorted = (groups.get(key) || []).sort(
+        (a, b) => (a.data.seriesOrder || 999) - (b.data.seriesOrder || 999)
+      );
+      return {
+        key,
+        name: seriesMeta[key][lang].name,
+        desc: seriesMeta[key][lang].desc,
+        count: sorted.length,
+        firstPostPath: postPath(sorted[0]),
+      };
+    });
 }

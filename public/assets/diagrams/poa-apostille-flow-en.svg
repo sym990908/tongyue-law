@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8a6a3f"/>
+    </marker>
+  </defs>
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1d2733">Figure 1: Authentication Routes for Overseas Powers of Attorney &amp; Identity Records</text>
+  <line x1="170" y1="46" x2="690" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <rect x="240" y="64" width="380" height="50" rx="6" fill="#1f3a5a"/>
+  <text x="430" y="86" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">Party Abroad Appointing Local Litigation Counsel</text>
+  <text x="430" y="104" text-anchor="middle" font-size="11" fill="#dbe4ee">Check party type, ID records &amp; place of execution</text>
+
+  <path d="M330,114 L330,136 L150,136 L150,156" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M430,114 L430,156" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M530,114 L530,136 L710,136 L710,156" fill="none" stroke="#8a6a3f" stroke-width="1.5" marker-end="url(#arrB)"/>
+
+  <rect x="24" y="160" width="252" height="122" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <rect x="24" y="160" width="252" height="30" rx="6" fill="#ebf0f5"/>
+  <text x="150" y="180" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f3a5a">Route A · Hague Contracting Party</text>
+  <text x="38" y="209" font-size="11" fill="#1d2733">1. Sign POA before Notary Public</text>
+  <text x="38" y="229" font-size="11" fill="#1d2733">2. Obtain Apostille from competent</text>
+  <text x="52" y="245" font-size="10.5" fill="#56606b">authority (no embassy step)</text>
+  <text x="38" y="267" font-size="10.2" fill="#8a6a3f">e.g. UK, US, AU, CA, most EU states</text>
+
+  <rect x="304" y="160" width="252" height="122" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <rect x="304" y="160" width="252" height="30" rx="6" fill="#ebf0f5"/>
+  <text x="430" y="180" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f3a5a">Route B · Non-Contracting State</text>
+  <text x="318" y="209" font-size="11" fill="#1d2733">1. Local notarisation of POA / ID</text>
+  <text x="318" y="229" font-size="11" fill="#1d2733">2. Foreign affairs authentication</text>
+  <text x="318" y="249" font-size="11" fill="#1d2733">3. Consular legalisation at mission</text>
+  <text x="318" y="269" font-size="10.2" fill="#8a6a3f">Longer lead time; start early</text>
+
+  <rect x="584" y="160" width="252" height="122" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <rect x="584" y="160" width="252" height="30" rx="6" fill="#f7efe3"/>
+  <text x="710" y="180" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8a6a3f">Route C · Online Video Witnessing</text>
+  <text x="598" y="209" font-size="11" fill="#1d2733">Where court verification applies</text>
+  <text x="598" y="229" font-size="11" fill="#1d2733">Remote ID check &amp; recorded signing</text>
+  <text x="598" y="249" font-size="11" fill="#1d2733">Confirm with trial court in advance</text>
+  <text x="598" y="269" font-size="10.2" fill="#56606b">Practice varies by court &amp; case type</text>
+
+  <path d="M150,282 L150,302 L430,302 L430,316" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M430,282 L430,316" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M710,282 L710,302 L430,302" fill="none" stroke="#8a6a3f" stroke-width="1.5"/>
+
+  <rect x="120" y="320" width="620" height="48" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <text x="430" y="341" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">Courier Originals + Certified Mandarin Translation + Scope &amp; Name Check</text>
+  <text x="430" y="359" text-anchor="middle" font-size="10.8" fill="#56606b">Submit to court for filing or defence (both underlying records and Apostille normally require translation)</text>
+</svg>

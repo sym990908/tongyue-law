@@ -14,7 +14,7 @@ const H = t[lang].home;
 const P = t[lang].practice;
 const A = t[lang].about;
 const posts = await getPostsByLang(lang);
-const latest = posts.slice(0, 5);
+const latest = posts.slice(0, 6);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <BaseLayout

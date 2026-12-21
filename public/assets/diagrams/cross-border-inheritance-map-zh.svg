@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+    <marker id="a5b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8a6a3f"/>
+    </marker>
+  </defs>
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2733">图 5　跨境法定继承“动产与不动产区别制”法律适用图</text>
+  <line x1="210" y1="46" x2="650" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <rect x="255" y="64" width="350" height="50" rx="6" fill="#1f3a5a"/>
+  <text x="430" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">被继承人遗产（涉及境内外多项资产）</text>
+  <text x="430" y="104" text-anchor="middle" font-size="11" fill="#dbe4ee">《涉外民事关系法律适用法》第 31 条</text>
+
+  <path d="M350,114 L350,136 L220,136 L220,158" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a5)"/>
+  <path d="M510,114 L510,136 L640,136 L640,158" fill="none" stroke="#8a6a3f" stroke-width="1.5" marker-end="url(#a5b)"/>
+
+  <!-- Movables -->
+  <rect x="44" y="162" width="352" height="114" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <rect x="44" y="162" width="352" height="32" rx="6" fill="#ebf0f5"/>
+  <text x="220" y="183" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f3a5a">动产遗产（存款、股票、基金、股权等）</text>
+  <text x="64" y="216" font-size="12" fill="#1d2733">适用法律：被继承人死亡时<tspan font-weight="600" fill="#1f3a5a">经常居所地法律</tspan></text>
+  <text x="64" y="239" font-size="11" fill="#56606b">关注要点：先确认死亡时经常居所地证明材料；</text>
+  <text x="64" y="258" font-size="11" fill="#56606b">部分法域对遗产税与遗嘱认证（Probate）有独立要求</text>
+
+  <!-- Immovables -->
+  <rect x="464" y="162" width="352" height="114" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <rect x="464" y="162" width="352" height="32" rx="6" fill="#f7efe3"/>
+  <text x="640" y="183" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a6a3f">不动产遗产（境内房产、境外物业等）</text>
+  <text x="484" y="216" font-size="12" fill="#1d2733">适用法律：<tspan font-weight="600" fill="#8a6a3f">不动产所在地法律</tspan></text>
+  <text x="484" y="239" font-size="11" fill="#56606b">关注要点：即使生前长期居住海外，境内房产继承</text>
+  <text x="484" y="258" font-size="11" fill="#56606b">仍须适用境内法律并办理公证或诉讼确权过户</text>
+
+  <path d="M220,276 L220,298 L430,298 L430,312" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a5)"/>
+  <path d="M640,276 L640,298 L430,298" fill="none" stroke="#8a6a3f" stroke-width="1.5"/>
+
+  <rect x="115" y="316" width="630" height="52" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <text x="430" y="338" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f3a5a">实务衔接建议：按资产所在地分别立遗嘱（Situs Wills）并写明“不相互撤销”条款</text>
+  <text x="430" y="357" text-anchor="middle" font-size="10.8" fill="#56606b">避免后一份遗嘱中的通用撤销语句意外覆盖另一法域已生效的财产安排</text>
+</svg>

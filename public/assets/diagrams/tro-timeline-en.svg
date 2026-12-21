@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 365" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+    <marker id="a3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8a6a3f"/>
+    </marker>
+  </defs>
+  <rect width="860" height="365" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1d2733">Figure 3: Typical U.S. Schedule A TRO Timeline &amp; Response Forks</text>
+  <line x1="170" y1="46" x2="690" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <line x1="80" y1="112" x2="780" y2="112" stroke="#1f3a5a" stroke-width="3"/>
+
+  <circle cx="110" cy="112" r="10" fill="#1f3a5a"/>
+  <text x="110" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f3a5a">Day 0</text>
+  <rect x="28" y="136" width="164" height="78" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.2"/>
+  <text x="110" y="158" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2733">Ex Parte Sealed Filing</text>
+  <text x="110" y="177" text-anchor="middle" font-size="10.5" fill="#56606b">Plaintiff seeks ex parte</text>
+  <text x="110" y="194" text-anchor="middle" font-size="10.5" fill="#56606b">TRO under FRCP Rule 65</text>
+
+  <circle cx="320" cy="112" r="10" fill="#1f3a5a"/>
+  <text x="320" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f3a5a">Days 1–3</text>
+  <rect x="232" y="136" width="176" height="78" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.2"/>
+  <text x="320" y="158" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2733">Account &amp; Fund Freeze</text>
+  <text x="320" y="177" text-anchor="middle" font-size="10.5" fill="#56606b">Platform issues notice &amp; case</text>
+  <text x="320" y="194" text-anchor="middle" font-size="10.5" fill="#56606b">number; preserve all records</text>
+
+  <circle cx="535" cy="112" r="10" fill="#8a6a3f"/>
+  <text x="535" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8a6a3f">~Day 14</text>
+  <rect x="444" y="136" width="182" height="78" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.4"/>
+  <text x="535" y="158" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8a6a3f">PI Hearing Window</text>
+  <text x="535" y="177" text-anchor="middle" font-size="10.5" fill="#56606b">Standard 14-day TRO duration</text>
+  <text x="535" y="194" text-anchor="middle" font-size="10.5" fill="#56606b">(court may extend for good cause)</text>
+
+  <circle cx="750" cy="112" r="10" fill="#1f3a5a"/>
+  <text x="750" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f3a5a">21 Days Post-Service</text>
+  <rect x="662" y="136" width="170" height="78" rx="6" fill="#ebf0f5" stroke="#1f3a5a" stroke-width="1.2"/>
+  <text x="747" y="158" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2733">Answer / Motion Due</text>
+  <text x="747" y="177" text-anchor="middle" font-size="10.5" fill="#56606b">Silence risks entry of default</text>
+  <text x="747" y="194" text-anchor="middle" font-size="10.5" fill="#56606b">and frozen-fund turnover</text>
+
+  <path d="M535,214 L535,240 L165,240 L165,260" fill="none" stroke="#1f3a5a" stroke-width="1.3" marker-end="url(#a3)"/>
+  <path d="M535,214 L535,240 L430,240 L430,260" fill="none" stroke="#8a6a3f" stroke-width="1.3" marker-end="url(#a3b)"/>
+  <path d="M535,214 L535,240 L695,240 L695,260" fill="none" stroke="#1f3a5a" stroke-width="1.3" marker-end="url(#a3)"/>
+
+  <rect x="40" y="264" width="250" height="78" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.2"/>
+  <text x="165" y="287" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f3a5a">Option 1 · Defend via U.S. Counsel</text>
+  <text x="165" y="307" text-anchor="middle" font-size="10.5" fill="#56606b">Non-infringement, prior use or venue</text>
+  <text x="165" y="325" text-anchor="middle" font-size="10.5" fill="#56606b">Move to dissolve freeze or sever claims</text>
+
+  <rect x="305" y="264" width="250" height="78" rx="6" fill="#f7efe3" stroke="#8a6a3f" stroke-width="1.4"/>
+  <text x="430" y="287" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8a6a3f">Option 2 · Negotiated Settlement</text>
+  <text x="430" y="307" text-anchor="middle" font-size="10.5" fill="#56606b">Weigh SKU sales &amp; frozen cash vs fees</text>
+  <text x="430" y="325" text-anchor="middle" font-size="10.5" fill="#56606b">Confirm dismissal order &amp; release date</text>
+
+  <rect x="570" y="264" width="250" height="78" rx="6" fill="#ffffff" stroke="#9b2c2c" stroke-width="1.2"/>
+  <text x="695" y="287" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9b2c2c">Option 3 · Default Risk</text>
+  <text x="695" y="307" text-anchor="middle" font-size="10.5" fill="#56606b">Frozen funds may satisfy judgment</text>
+  <text x="695" y="325" text-anchor="middle" font-size="10.5" fill="#56606b">Store closure &amp; related-account risk</text>
+</svg>

@@ -8,11 +8,13 @@ import {
   formatDate,
   getPairedPost,
   getPostsByLang,
+  getSeriesPosts,
   isoDate,
   otherLang,
   pathFor,
   postPath,
   readingMinutes,
+  seriesName,
   tagPath,
   withBase,
   type BlogEntry,
@@ -34,6 +36,8 @@ const catHref = `${pathFor(lang, 'blog')}?category=${post.data.category}`;
 
 const paired = await getPairedPost(post);
 const allLangPosts = await getPostsByLang(lang);
+const seriesList = post.data.series ? await getSeriesPosts(lang, post.data.series) : [];
+const curSeriesName = post.data.series ? seriesName(post.data.series, lang) : '';
 const idx = allLangPosts.findIndex((p) => p.id === post.id);
 const newerPost = idx > 0 ? allLangPosts[idx - 1] : undefined;
 const olderPost = idx >= 0 && idx < allLangPosts.length - 1 ? allLangPosts[idx + 1] : undefined;
@@ -105,6 +109,28 @@ const pageTitle = `${post.data.title}｜${site.name[lang]}`;
         )}
 
         <div class="article-main">
+          {seriesList.length > 1 && (
+            <nav class="series-box" aria-label={curSeriesName} data-pagefind-ignore>
+              <p class="series-box-title">
+                {B.seriesBoxTitle.replace('{name}', curSeriesName).replace('{total}', String(seriesList.length))}
+              </p>
+              <ol class="series-box-list">
+                {seriesList.map((sp, sIdx) => {
+                  const isCurrent = sp.id === post.id;
+                  const pLabel = B.seriesPart.replace('{n}', String(sp.data.seriesOrder || sIdx + 1));
+                  return (
+                    <li class={isCurrent ? 'current' : undefined}>
+                      {isCurrent ? (
+                        <span aria-current="page"><strong>{pLabel}：</strong>{sp.data.title}</span>
+                      ) : (
+                        <a href={postPath(sp)}><span>{pLabel}：</span>{sp.data.title}</a>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
+          )}
           <div class="prose">
             <Content />
           </div>

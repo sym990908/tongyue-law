@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+  </defs>
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1d2733">Figure 2: Cross-Border Dispute Resolution &amp; Enforcement Matrix</text>
+  <line x1="190" y1="46" x2="670" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <rect x="30" y="64" width="250" height="38" rx="6" fill="#1f3a5a"/>
+  <text x="155" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">1. Where Are Enforceable Assets?</text>
+
+  <rect x="305" y="64" width="250" height="38" rx="6" fill="#2c5079"/>
+  <text x="430" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">2. Select Dispute Forum</text>
+
+  <rect x="580" y="64" width="250" height="38" rx="6" fill="#8a6a3f"/>
+  <text x="705" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">3. Enforcement Basis</text>
+
+  <rect x="30" y="118" width="250" height="72" rx="6" fill="#ffffff" stroke="#ddd7cb"/>
+  <text x="155" y="145" text-anchor="middle" font-size="12" font-weight="600" fill="#1d2733">Assets across multiple jurisdictions</text>
+  <text x="155" y="167" text-anchor="middle" font-size="10.8" fill="#56606b">Neutrality &amp; confidentiality valued</text>
+  <line x1="280" y1="154" x2="303" y2="154" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+  <rect x="305" y="118" width="250" height="72" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <text x="430" y="145" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">Commercial Arbitration</text>
+  <text x="430" y="167" text-anchor="middle" font-size="10.8" fill="#56606b">e.g. HK / Singapore / London / Domestic</text>
+  <line x1="555" y1="154" x2="578" y2="154" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+  <rect x="580" y="118" width="250" height="72" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.4"/>
+  <text x="705" y="145" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a3f">New York Convention</text>
+  <text x="705" y="167" text-anchor="middle" font-size="10.8" fill="#56606b">170+ Contracting States &amp; HK arrangement</text>
+
+  <rect x="30" y="204" width="250" height="72" rx="6" fill="#ffffff" stroke="#ddd7cb"/>
+  <text x="155" y="231" text-anchor="middle" font-size="12" font-weight="600" fill="#1d2733">Assets in Mainland or Hong Kong</text>
+  <text x="155" y="253" text-anchor="middle" font-size="10.8" fill="#56606b">Equity, property or bank accounts</text>
+  <line x1="280" y1="240" x2="303" y2="240" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+  <rect x="305" y="204" width="250" height="72" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <text x="430" y="231" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">Mainland or HK Court Litigation</text>
+  <text x="430" y="253" text-anchor="middle" font-size="10.8" fill="#56606b">CPL (2023) Arts. 276–277 nexus rules</text>
+  <line x1="555" y1="240" x2="578" y2="240" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+  <rect x="580" y="204" width="250" height="72" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.4"/>
+  <text x="705" y="231" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a3f">Reciprocal Judgment Arrangement</text>
+  <text x="705" y="253" text-anchor="middle" font-size="10.8" fill="#56606b">In force Jan 2024; broad civil coverage</text>
+
+  <rect x="30" y="290" width="250" height="72" rx="6" fill="#ffffff" stroke="#ddd7cb"/>
+  <text x="155" y="317" text-anchor="middle" font-size="12" font-weight="600" fill="#1d2733">Litigation in one foreign forum</text>
+  <text x="155" y="339" text-anchor="middle" font-size="10.8" fill="#56606b">Assets located in a different jurisdiction</text>
+  <line x1="280" y1="326" x2="303" y2="326" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+  <rect x="305" y="290" width="250" height="72" rx="6" fill="#ffffff" stroke="#ddd7cb"/>
+  <text x="430" y="317" text-anchor="middle" font-size="12" font-weight="600" fill="#1d2733">Other Foreign Court Litigation</text>
+  <text x="430" y="339" text-anchor="middle" font-size="10.8" fill="#56606b">Verify bilateral treaty or reciprocity</text>
+  <line x1="555" y1="326" x2="578" y2="326" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+  <rect x="580" y="290" width="250" height="72" rx="6" fill="#f7efe3" stroke="#8a6a3f" stroke-dasharray="5,3"/>
+  <text x="705" y="317" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a3f">Treaty / Reciprocity Review</text>
+  <text x="705" y="339" text-anchor="middle" font-size="10.8" fill="#56606b">Higher friction &amp; uncertainty than awards</text>
+</svg>

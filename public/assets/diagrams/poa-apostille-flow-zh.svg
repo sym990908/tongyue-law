@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8a6a3f"/>
+    </marker>
+  </defs>
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2733">图 1　域外形成授权委托书与主体资格文件办理路径</text>
+  <line x1="230" y1="46" x2="630" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Start node -->
+  <rect x="255" y="64" width="350" height="50" rx="6" fill="#1f3a5a"/>
+  <text x="430" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">海外当事人拟委托境内律师参与诉讼</text>
+  <text x="430" y="104" text-anchor="middle" font-size="11" fill="#dbe4ee">判断当事人身份、证件类型与文书签署地</text>
+
+  <!-- Split lines -->
+  <path d="M330,114 L330,136 L150,136 L150,156" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M430,114 L430,156" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M530,114 L530,136 L710,136 L710,156" fill="none" stroke="#8a6a3f" stroke-width="1.5" marker-end="url(#arrB)"/>
+
+  <!-- Path A: Apostille -->
+  <rect x="28" y="160" width="244" height="122" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <rect x="28" y="160" width="244" height="30" rx="6" fill="#ebf0f5"/>
+  <text x="150" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">路径 A · 海牙公约缔约国</text>
+  <text x="44" y="209" font-size="11.5" fill="#1d2733">1. 当地公证员面前签署 POA</text>
+  <text x="44" y="229" font-size="11.5" fill="#1d2733">2. 主管机关签发附加证明书</text>
+  <text x="58" y="245" font-size="10.5" fill="#56606b">（Apostille，免使领馆认证）</text>
+  <text x="44" y="267" font-size="10.5" fill="#8a6a3f">常见地区：英/美/澳/加/多数欧洲</text>
+
+  <!-- Path B: Consular -->
+  <rect x="308" y="160" width="244" height="122" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <rect x="308" y="160" width="244" height="30" rx="6" fill="#ebf0f5"/>
+  <text x="430" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">路径 B · 非海牙公约缔约国</text>
+  <text x="324" y="209" font-size="11.5" fill="#1d2733">1. 当地公证机构出具公证书</text>
+  <text x="324" y="229" font-size="11.5" fill="#1d2733">2. 当地外交或指定部门认证</text>
+  <text x="324" y="249" font-size="11.5" fill="#1d2733">3. 驻当地使领馆办理领事认证</text>
+  <text x="324" y="269" font-size="10.5" fill="#8a6a3f">周期通常较长，宜提前启动</text>
+
+  <!-- Path C: Video witnessing -->
+  <rect x="588" y="160" width="244" height="122" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <rect x="588" y="160" width="244" height="30" rx="6" fill="#f7efe3"/>
+  <text x="710" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a3f">路径 C · 线上视频见证</text>
+  <text x="604" y="209" font-size="11.5" fill="#1d2733">适用：符合法院核验条件情形</text>
+  <text x="604" y="229" font-size="11.5" fill="#1d2733">流程：在线核验身份并录像签署</text>
+  <text x="604" y="249" font-size="11.5" fill="#1d2733">前提：须事先与受理法院确认</text>
+  <text x="604" y="269" font-size="10.5" fill="#56606b">（实务口径因法院及案由而异）</text>
+
+  <!-- Merge lines -->
+  <path d="M150,282 L150,302 L430,302 L430,316" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M430,282 L430,316" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M710,282 L710,302 L430,302" fill="none" stroke="#8a6a3f" stroke-width="1.5"/>
+
+  <!-- End node -->
+  <rect x="145" y="320" width="570" height="48" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <text x="430" y="341" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f3a5a">邮寄原件 + 资质翻译机构中文译本 + 核对授权范围与姓名一致性</text>
+  <text x="430" y="359" text-anchor="middle" font-size="11" fill="#56606b">递交受理法院立案或办理应诉代理手续（外文文件与附加证明书通常均须翻译）</text>
+</svg>

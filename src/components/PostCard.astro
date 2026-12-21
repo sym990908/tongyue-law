@@ -7,6 +7,7 @@ import {
   pathFor,
   postPath,
   readingMinutes,
+  seriesName,
   tagPath,
   type BlogEntry,
 } from '../utils/blog';
@@ -21,10 +22,19 @@ const B = t[lang].blog;
 const mins = readingMinutes(post.body, lang);
 const catName = categoryLabel(post.data.category, lang);
 const catHref = `${pathFor(lang, 'blog')}?category=${post.data.category}`;
+const seriesLabel = post.data.series ? seriesName(post.data.series, lang) : '';
+const partLabel = post.data.series && post.data.seriesOrder
+  ? B.seriesPart.replace('{n}', String(post.data.seriesOrder))
+  : '';
 ---
-<li class="post-card" data-category={post.data.category}>
+<li class="post-card" data-category={post.data.category} data-series={post.data.series || undefined}>
   <div class="post-meta">
     <a class="post-cat" href={catHref}>{catName}</a>
+    {seriesLabel && (
+      <span class="series-badge">
+        {seriesLabel}{partLabel ? ` · ${partLabel}` : ''}
+      </span>
+    )}
     <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate, lang)}</time>
     <span aria-hidden="true">·</span>
     <span>{B.readingTime.replace('{n}', String(mins))}</span>

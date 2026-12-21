@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { t, type Lang } from '../data/site';
-import { collectCategories, getPostsByLang, pathFor, rssPath, withBase } from '../utils/blog';
+import { collectCategories, collectSeries, getPostsByLang, pathFor, rssPath, withBase } from '../utils/blog';
 
 export interface Props {
   lang: Lang;
@@ -12,6 +12,7 @@ const { lang } = Astro.props;
 const B = t[lang].blog;
 const posts = await getPostsByLang(lang);
 const cats = collectCategories(posts, lang);
+const seriesList = collectSeries(posts, lang);
 ---
 <BaseLayout
   lang={lang}
@@ -32,6 +33,26 @@ const cats = collectCategories(posts, lang);
 
   <section class="section section-tight">
     <div class="wrap">
+      {seriesList.length > 0 && (
+        <div class="series-shelf" aria-labelledby="series-shelf-title">
+          <div class="section-head">
+            <h2 id="series-shelf-title">{B.seriesTitle}</h2>
+          </div>
+          <p class="section-intro series-intro">{B.seriesIntro}</p>
+          <ul class="series-grid">
+            {seriesList.map((s) => (
+              <li>
+                <a class="series-card" href={s.firstPostPath}>
+                  <span class="series-card-count">{B.seriesCount.replace('{n}', String(s.count))}</span>
+                  <h3>{s.name}</h3>
+                  <p>{s.desc}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div
         id="blog-tools"
         class="blog-tools"

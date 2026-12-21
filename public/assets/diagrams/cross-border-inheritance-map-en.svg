@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+    <marker id="a5b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8a6a3f"/>
+    </marker>
+  </defs>
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1d2733">Figure 5: Split Choice-of-Law Rule in Cross-Border Intestate Succession</text>
+  <line x1="170" y1="46" x2="690" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <rect x="240" y="64" width="380" height="50" rx="6" fill="#1f3a5a"/>
+  <text x="430" y="86" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">Cross-Border Estate (Multiple Asset Types)</text>
+  <text x="430" y="104" text-anchor="middle" font-size="10.8" fill="#dbe4ee">Law on Application of Laws to Foreign-Related Civil Relations, Art. 31</text>
+
+  <path d="M350,114 L350,136 L220,136 L220,158" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a5)"/>
+  <path d="M510,114 L510,136 L640,136 L640,158" fill="none" stroke="#8a6a3f" stroke-width="1.5" marker-end="url(#a5b)"/>
+
+  <rect x="44" y="162" width="352" height="114" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <rect x="44" y="162" width="352" height="32" rx="6" fill="#ebf0f5"/>
+  <text x="220" y="183" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">Movable Assets (Cash, Shares, Equity)</text>
+  <text x="64" y="216" font-size="11.5" fill="#1d2733">Governing law: <tspan font-weight="600" fill="#1f3a5a">Last habitual residence</tspan> at death</text>
+  <text x="64" y="239" font-size="10.5" fill="#56606b">Key step: substantiate habitual residence records;</text>
+  <text x="64" y="258" font-size="10.5" fill="#56606b">some forums require separate probate or estate-tax filings</text>
+
+  <rect x="464" y="162" width="352" height="114" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <rect x="464" y="162" width="352" height="32" rx="6" fill="#f7efe3"/>
+  <text x="640" y="183" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a3f">Immovable Assets (Real Estate)</text>
+  <text x="484" y="216" font-size="11.5" fill="#1d2733">Governing law: <tspan font-weight="600" fill="#8a6a3f">Lex situs (location of property)</tspan></text>
+  <text x="484" y="239" font-size="10.5" fill="#56606b">Key step: even if the deceased lived abroad, domestic</text>
+  <text x="484" y="258" font-size="10.5" fill="#56606b">property follows local law &amp; notarisation/court transfer</text>
+
+  <path d="M220,276 L220,298 L430,298 L430,312" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a5)"/>
+  <path d="M640,276 L640,298 L430,298" fill="none" stroke="#8a6a3f" stroke-width="1.5"/>
+
+  <rect x="105" y="316" width="650" height="52" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <text x="430" y="338" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">Planning Takeaway: Use Situs Wills With Explicit Non-Revocation Clauses</text>
+  <text x="430" y="357" text-anchor="middle" font-size="10.5" fill="#56606b">Prevents a boilerplate revocation sentence in a later will from accidentally cancelling arrangements in another jurisdiction</text>
+</svg>

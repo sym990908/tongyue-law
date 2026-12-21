@@ -132,6 +132,13 @@ const COPY = {
   },
 };
 
+const SERIES = {
+  'cross-border-litigation': { zh: '涉外民商事与侨务实务系列', en: 'Cross-border Civil & Diaspora Practice Series' },
+  'cross-border-ecommerce': { zh: '跨境电商合规与争议解决系列', en: 'Cross-border E-commerce Compliance & Disputes Series' },
+  'startup-equity': { zh: '公司股权架构与治理实务系列', en: 'Corporate Equity & Governance Series' },
+  'cross-border-family': { zh: '涉外婚姻家事与跨境继承系列', en: 'Cross-border Family & Inheritance Series' },
+};
+
 const routePrefix = (lang) => (lang === 'zh' ? '' : '/en');
 const postHref = (lang, slug) => `${routePrefix(lang)}/blog/${slug}/`;
 const tagHref = (lang, tag) => `${routePrefix(lang)}/tags/${encodeURIComponent(tagSlug(tag))}/`;
@@ -152,9 +159,16 @@ export function renderPostCardHtml(post, lang) {
         .join('')}</ul>`
     : '<span></span>';
 
-  return `<li class="post-card" data-category="${escHtml(post.category)}">
+  const sLabel = post.series && SERIES[post.series] ? SERIES[post.series][lang] : '';
+  const pLabel = post.series && post.seriesOrder ? (lang === 'zh' ? `第 ${post.seriesOrder} 篇` : `Part ${post.seriesOrder}`) : '';
+  const seriesBadge = sLabel
+    ? `<span class="series-badge">${escHtml(sLabel)}${pLabel ? ` · ${escHtml(pLabel)}` : ''}</span>`
+    : '';
+
+  return `<li class="post-card" data-category="${escHtml(post.category)}"${post.series ? ` data-series="${escHtml(post.series)}"` : ''}>
   <div class="post-meta">
     <a class="post-cat" href="${catUrl}">${escHtml(catLabel)}</a>
+    ${seriesBadge}
     <time datetime="${escHtml(String(post.pubDate || '').slice(0, 10))}">${escHtml(formatDate(post.pubDate, lang))}</time>
     <span aria-hidden="true">·</span>
     <span>${escHtml(C.readingTime.replace('{n}', String(mins)))}</span>
@@ -235,9 +249,9 @@ function renderShell({ lang, title, description, canonicalUrl, zhUrl, enUrl, swi
   <meta property="og:locale" content="${C.ogLocale}" />
   <meta name="theme-color" content="#1f3a5a" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261221-4" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261221-5" />
   <noscript><link rel="stylesheet" href="/assets/noscript.css" /></noscript>
-  <script defer src="/assets/main.js?v=20261221-4"></script>
+  <script defer src="/assets/main.js?v=20261221-5"></script>
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body class="page-${escHtml(pageClass)}">

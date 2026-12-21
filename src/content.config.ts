@@ -3,6 +3,13 @@ import { glob } from 'astro/loaders';
 
 export const CATEGORY_KEYS = ['cross-border', 'ecommerce', 'equity', 'family', 'notes'] as const;
 
+export const SERIES_KEYS = [
+  'cross-border-litigation',
+  'cross-border-ecommerce',
+  'startup-equity',
+  'cross-border-family',
+] as const;
+
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
@@ -11,6 +18,8 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     category: z.enum(CATEGORY_KEYS),
+    series: z.enum(SERIES_KEYS).optional(),
+    seriesOrder: z.number().int().positive().optional(),
     tags: z.array(z.string()).default([]),
     translationKey: z.string().min(2),
     draft: z.boolean().default(false),

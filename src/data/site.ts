@@ -7,6 +7,11 @@
 
 export type Lang = 'zh' | 'en';
 export type CategoryKey = 'cross-border' | 'ecommerce' | 'equity' | 'family' | 'notes';
+export type SeriesKey =
+  | 'cross-border-litigation'
+  | 'cross-border-ecommerce'
+  | 'startup-equity'
+  | 'cross-border-family';
 export type StaticPageKey = 'home' | 'blog' | 'tags' | 'practice' | 'about' | 'contact' | 'privacy';
 
 export const site = {
@@ -32,6 +37,49 @@ export const categories: Record<CategoryKey, { zh: string; en: string }> = {
   equity: { zh: '股权架构', en: 'Equity Structuring' },
   family: { zh: '婚姻家事与继承', en: 'Family & Inheritance' },
   notes: { zh: '执业随笔', en: 'Practice Notes' },
+};
+
+export const seriesMeta: Record<SeriesKey, { zh: { name: string; desc: string }; en: { name: string; desc: string } }> = {
+  'cross-border-litigation': {
+    zh: {
+      name: '涉外民商事与侨务实务系列',
+      desc: '从授权委托公证认证、域外送达举证与时效，到跨境管辖及仲裁裁决/判决执行。',
+    },
+    en: {
+      name: 'Cross-border Civil & Diaspora Practice Series',
+      desc: 'From POA notarisation and apostille, cross-border service, evidence and limitation, to jurisdiction and enforcement.',
+    },
+  },
+  'cross-border-ecommerce': {
+    zh: {
+      name: '跨境电商合规与争议解决系列',
+      desc: '拆解境外 TRO 冻结应对、知识产权地域性与平台投诉，以及供应链与代运营合同风控。',
+    },
+    en: {
+      name: 'Cross-border E-commerce Compliance & Disputes Series',
+      desc: 'Covering Schedule A TRO freezes, IP territoriality and platform complaints, and supply-chain or agency contracts.',
+    },
+  },
+  'startup-equity': {
+    zh: {
+      name: '公司股权架构与治理实务系列',
+      desc: '结合新修订《公司法》，梳理合伙协议、出资责任、有限合伙持股平台与僵局化解机制。',
+    },
+    en: {
+      name: 'Corporate Equity & Governance Series',
+      desc: 'Practical analysis of co-founder agreements, capital-contribution liability, LP ESOP vehicles, and deadlock resolution.',
+    },
+  },
+  'cross-border-family': {
+    zh: {
+      name: '涉外婚姻家事与跨境继承系列',
+      desc: '围绕涉外离婚管辖、财产协议与股权隔离，以及动产/不动产分割适用与跨境遗嘱规划。',
+    },
+    en: {
+      name: 'Cross-border Family & Inheritance Series',
+      desc: 'International divorce jurisdiction, marital property and equity ring-fencing, split-law succession, and multi-jurisdictional wills.',
+    },
+  },
 };
 
 export const t = {
@@ -121,6 +169,11 @@ export const t = {
       authorBio: '浙江金道律师事务所律师，英国女王大学国际商法硕士，主要办理涉外民商事与侨务、跨境电商、股权架构及婚姻家事与继承事务。',
       postCount: '共 {n} 篇文章',
       empty: '暂无文章。',
+      seriesTitle: '专题系列',
+      seriesIntro: '按专题系统梳理实务问题，便于按上中下顺序连续阅读。',
+      seriesPart: '第 {n} 篇',
+      seriesBoxTitle: '所属专题：{name}（共 {total} 篇）',
+      seriesCount: '{n} 篇专题长文',
     },
     tags: {
       title: '分类与标签',
@@ -401,6 +454,11 @@ export const t = {
       authorBio: 'Lawyer at Zhejiang Jindao Law Firm with an LL.M. in International Commercial Law (Queen’s University, UK), focusing on cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
       postCount: '{n} article(s)',
       empty: 'No articles yet.',
+      seriesTitle: 'Article Series',
+      seriesIntro: 'Multi-part practical guides organised by topic for sequential reading.',
+      seriesPart: 'Part {n}',
+      seriesBoxTitle: 'Series: {name} ({total} parts)',
+      seriesCount: '{n}-part series',
     },
     tags: {
       title: 'Categories & Tags',

@@ -49,6 +49,8 @@ for (const lang of ['zh', 'en']) {
     const cur = bySlug.get(slug) || {
       slug,
       category: data.category || 'notes',
+      series: data.series || '',
+      seriesOrder: data.seriesOrder ? Number(data.seriesOrder) : null,
       pubDate: String(data.pubDate || '').slice(0, 10),
       updatedDate: data.updatedDate ? String(data.updatedDate).slice(0, 10) : '',
       draft: Boolean(data.draft),
@@ -56,6 +58,8 @@ for (const lang of ['zh', 'en']) {
       en: { title: '', description: '', tags: [], body: '' },
     };
     if (data.category) cur.category = data.category;
+    if (data.series) cur.series = data.series;
+    if (data.seriesOrder) cur.seriesOrder = Number(data.seriesOrder);
     if (data.pubDate) cur.pubDate = String(data.pubDate).slice(0, 10);
     if (data.updatedDate) cur.updatedDate = String(data.updatedDate).slice(0, 10);
     cur[lang] = {

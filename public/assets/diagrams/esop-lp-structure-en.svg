@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+    <marker id="a4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8a6a3f"/>
+    </marker>
+  </defs>
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1d2733">Figure 4: Limited Partnership ESOP Holding Platform Structure</text>
+  <line x1="180" y1="46" x2="680" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <rect x="44" y="72" width="196" height="68" rx="6" fill="#1f3a5a"/>
+  <text x="142" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">Founder / Controller</text>
+  <text x="142" y="121" text-anchor="middle" font-size="10.8" fill="#dbe4ee">Acts as General Partner (GP)</text>
+
+  <rect x="332" y="72" width="196" height="68" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <text x="430" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a6a3f">Core Employees</text>
+  <text x="430" y="121" text-anchor="middle" font-size="10.8" fill="#56606b">Hold Limited Partner (LP) units</text>
+
+  <rect x="620" y="72" width="196" height="68" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <text x="718" y="100" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d2733">External Investors</text>
+  <text x="718" y="121" text-anchor="middle" font-size="10.8" fill="#56606b">Direct shareholders in OpCo</text>
+
+  <path d="M182,140 L182,166 L310,166 L310,186" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a4)"/>
+  <text x="236" y="160" text-anchor="middle" font-size="10" fill="#1f3a5a">Management &amp; voting power</text>
+
+  <path d="M430,140 L430,186" fill="none" stroke="#8a6a3f" stroke-width="1.5" marker-end="url(#a4b)"/>
+  <text x="442" y="168" font-size="10" fill="#8a6a3f">Economic / dividend rights</text>
+
+  <rect x="230" y="190" width="310" height="66" rx="6" fill="#ebf0f5" stroke="#1f3a5a" stroke-width="1.6"/>
+  <text x="385" y="217" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f3a5a">ESOP Holding Entity (Limited Partnership)</text>
+  <text x="385" y="238" text-anchor="middle" font-size="10.5" fill="#56606b">One cap-table line · shields OpCo from staff exits</text>
+
+  <path d="M110,140 L110,312 L245,312" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a4)"/>
+  <text x="122" y="280" font-size="10.2" fill="#1f3a5a">Direct founder</text>
+  <text x="122" y="294" font-size="10.2" fill="#56606b">equity stake</text>
+
+  <path d="M385,256 L385,286" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a4)"/>
+  <text x="398" y="275" font-size="10.2" fill="#56606b">Typical pool: 10%–20%</text>
+
+  <path d="M718,140 L718,312 L615,312" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a4)"/>
+  <text x="646" y="280" font-size="10.2" fill="#56606b">Direct investor</text>
+  <text x="646" y="294" font-size="10.2" fill="#56606b">equity stake</text>
+
+  <rect x="250" y="290" width="360" height="68" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="2"/>
+  <text x="430" y="318" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f3a5a">Operating Company (LLC)</text>
+  <text x="430" y="340" text-anchor="middle" font-size="10.8" fill="#56606b">Clean cap table · streamlined financing &amp; corporate governance</text>
+</svg>

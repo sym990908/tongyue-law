@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+  </defs>
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2733">图 2　涉外商事争议解决与跨境执行路径对比图</text>
+  <line x1="230" y1="46" x2="630" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Column headers -->
+  <rect x="30" y="64" width="250" height="38" rx="6" fill="#1f3a5a"/>
+  <text x="155" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">一、判断债务人可供执行财产所在地</text>
+
+  <rect x="305" y="64" width="250" height="38" rx="6" fill="#2c5079"/>
+  <text x="430" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">二、选择匹配管辖与争议解决机制</text>
+
+  <rect x="580" y="64" width="250" height="38" rx="6" fill="#8a6a3f"/>
+  <text x="705" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">三、跨境承认与执行依据</text>
+
+  <!-- Row 1: Arbitration -->
+  <rect x="30" y="118" width="250" height="72" rx="6" fill="#ffffff" stroke="#ddd7cb"/>
+  <text x="155" y="145" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d2733">财产分散于多国 / 境外</text>
+  <text x="155" y="167" text-anchor="middle" font-size="11" fill="#56606b">签约双方希望中立程序与保密审理</text>
+
+  <line x1="280" y1="154" x2="303" y2="154" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+
+  <rect x="305" y="118" width="250" height="72" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <text x="430" y="145" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f3a5a">国际商事仲裁</text>
+  <text x="430" y="167" text-anchor="middle" font-size="11" fill="#56606b">如 HK / 新加坡 / 伦敦 / 境内仲裁委</text>
+
+  <line x1="555" y1="154" x2="578" y2="154" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+
+  <rect x="580" y="118" width="250" height="72" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.4"/>
+  <text x="705" y="145" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a6a3f">《纽约公约》跨境执行</text>
+  <text x="705" y="167" text-anchor="middle" font-size="11" fill="#56606b">涵盖 170+ 缔约法域 · 内地与香港互助</text>
+
+  <!-- Row 2: HK/Mainland Court -->
+  <rect x="30" y="204" width="250" height="72" rx="6" fill="#ffffff" stroke="#ddd7cb"/>
+  <text x="155" y="231" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d2733">财产位于内地或香港特区</text>
+  <text x="155" y="253" text-anchor="middle" font-size="11" fill="#56606b">涉及股权、不动产、银行账户等</text>
+
+  <line x1="280" y1="240" x2="303" y2="240" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+
+  <rect x="305" y="204" width="250" height="72" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <text x="430" y="231" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f3a5a">约定内地或香港法院诉讼</text>
+  <text x="430" y="253" text-anchor="middle" font-size="11" fill="#56606b">须符合2023《民诉法》第276–277条</text>
+
+  <line x1="555" y1="240" x2="578" y2="240" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+
+  <rect x="580" y="204" width="250" height="72" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.4"/>
+  <text x="705" y="231" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a6a3f">内地与香港民商事判决互认安排</text>
+  <text x="705" y="253" text-anchor="middle" font-size="11" fill="#56606b">2024年1月生效 · 范围覆盖金钱与非金钱</text>
+
+  <!-- Row 3: Other Foreign Court -->
+  <rect x="30" y="290" width="250" height="72" rx="6" fill="#ffffff" stroke="#ddd7cb"/>
+  <text x="155" y="317" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d2733">仅于单一境外法院起诉</text>
+  <text x="155" y="339" text-anchor="middle" font-size="11" fill="#56606b">但债务人核心资产位于另一法域</text>
+
+  <line x1="280" y1="326" x2="303" y2="326" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+
+  <rect x="305" y="290" width="250" height="72" rx="6" fill="#ffffff" stroke="#ddd7cb"/>
+  <text x="430" y="317" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d2733">境外其他法域法院诉讼</text>
+  <text x="430" y="339" text-anchor="middle" font-size="11" fill="#56606b">须提前核查是否存在双边条约/互惠</text>
+
+  <line x1="555" y1="326" x2="578" y2="326" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#a2)"/>
+
+  <rect x="580" y="290" width="250" height="72" rx="6" fill="#f7efe3" stroke="#8a6a3f" stroke-dasharray="5,3"/>
+  <text x="705" y="317" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a6a3f">条约或互惠原则审查</text>
+  <text x="705" y="339" text-anchor="middle" font-size="11" fill="#56606b">难度与不确定性通常高于仲裁裁决</text>
+</svg>
