@@ -137,6 +137,8 @@ const SERIES = {
   'cross-border-ecommerce': { zh: '跨境电商合规与争议解决系列', en: 'Cross-border E-commerce Compliance & Disputes Series' },
   'startup-equity': { zh: '公司股权架构与治理实务系列', en: 'Corporate Equity & Governance Series' },
   'cross-border-family': { zh: '涉外婚姻家事与跨境继承系列', en: 'Cross-border Family & Inheritance Series' },
+  'commercial-contracts': { zh: '商事合同与交易风控系列', en: 'Commercial Contracts & Trade Risk Series' },
+  'outbound-investment': { zh: '企业出海与跨境项目风控系列', en: 'Outbound Projects & Overseas Investment Series' },
 };
 
 const routePrefix = (lang) => (lang === 'zh' ? '' : '/en');
@@ -249,9 +251,9 @@ function renderShell({ lang, title, description, canonicalUrl, zhUrl, enUrl, swi
   <meta property="og:locale" content="${C.ogLocale}" />
   <meta name="theme-color" content="#1f3a5a" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261221-5" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261221-6" />
   <noscript><link rel="stylesheet" href="/assets/noscript.css" /></noscript>
-  <script defer src="/assets/main.js?v=20261221-5"></script>
+  <script defer src="/assets/main.js?v=20261221-6"></script>
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body class="page-${escHtml(pageClass)}">

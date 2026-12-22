@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="e1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+    <marker id="e1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8a6a3f"/>
+    </marker>
+  </defs>
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2733">图 8　跨境品牌出海常见“品牌 / 供应链 / 销售主体”隔离架构</text>
+  <line x1="200" y1="46" x2="660" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Holding -->
+  <rect x="285" y="64" width="290" height="58" rx="6" fill="#1f3a5a"/>
+  <text x="430" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">境内外控股 / 知识产权持有主体</text>
+  <text x="430" y="108" text-anchor="middle" font-size="10.8" fill="#dbe4ee">集中持有目的国商标、外观专利、域名与核心代码</text>
+
+  <path d="M340,122 L340,148 L155,148 L155,170" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#e1)"/>
+  <path d="M430,122 L430,170" fill="none" stroke="#8a6a3f" stroke-width="1.5" marker-end="url(#e1b)"/>
+  <path d="M520,122 L520,148 L705,148 L705,170" fill="none" stroke="#1f3a5a" stroke-width="1.5" marker-end="url(#e1)"/>
+
+  <rect x="34" y="174" width="242" height="110" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <rect x="34" y="174" width="242" height="30" rx="6" fill="#ebf0f5"/>
+  <text x="155" y="194" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">境内研发与供应链主体</text>
+  <text x="48" y="224" font-size="10.8" fill="#1d2733">· 统筹采购、打样、报关与退税</text>
+  <text x="48" y="244" font-size="10.8" fill="#1d2733">· 签 OEM/ODM 及模具归属协议</text>
+  <text x="48" y="264" font-size="10.5" fill="#56606b">· 与销售公司签书面购销定价</text>
+
+  <rect x="309" y="174" width="242" height="110" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <rect x="309" y="174" width="242" height="30" rx="6" fill="#f7efe3"/>
+  <text x="430" y="194" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a3f">境外 / 香港贸易与资金池</text>
+  <text x="323" y="224" font-size="10.8" fill="#1d2733">· 签书面商标许可与服务结算</text>
+  <text x="323" y="244" font-size="10.8" fill="#1d2733">· 归集海外采购与合规物流费用</text>
+  <text x="323" y="264" font-size="10.5" fill="#56606b">· 关注 ODI / 37号文与转让定价</text>
+
+  <rect x="584" y="174" width="242" height="110" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <rect x="584" y="174" width="242" height="30" rx="6" fill="#ebf0f5"/>
+  <text x="705" y="194" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">独立店铺运营主体（按市场隔离）</text>
+  <text x="598" y="224" font-size="10.8" fill="#1d2733">· 独立账套、收款账户与 VAT/税号</text>
+  <text x="598" y="244" font-size="10.8" fill="#1d2733">· 降低单一站点冻结连累品牌主体</text>
+  <text x="598" y="264" font-size="10.5" fill="#56606b">· 严禁混用资料或无偿挂靠代持</text>
+
+  <rect x="34" y="308" width="792" height="58" rx="6" fill="#ebf0f5" stroke="#c9d6e4"/>
+  <text x="430" y="332" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">风控关键：风险隔离的前提是“实体独立、合同真实、资金合规闭环”</text>
+  <text x="430" y="352" text-anchor="middle" font-size="10.8" fill="#56606b">若多个主体共用同一邮箱、银行卡或任意无对价划款，不仅可能触发平台关联封号，亦存在外汇、税务与债权穿透风险</text>
+</svg>

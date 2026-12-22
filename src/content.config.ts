@@ -8,6 +8,8 @@ export const SERIES_KEYS = [
   'cross-border-ecommerce',
   'startup-equity',
   'cross-border-family',
+  'commercial-contracts',
+  'outbound-investment',
 ] as const;
 
 const blog = defineCollection({

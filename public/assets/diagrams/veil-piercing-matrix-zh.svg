@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="v1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+  </defs>
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2733">图 7　债务公司“空壳化”时向股东及实际控制人追责的四条路径</text>
+  <line x1="200" y1="46" x2="660" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <rect x="275" y="62" width="310" height="48" rx="6" fill="#1f3a5a"/>
+  <text x="430" y="83" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">债务公司无可供执行财产</text>
+  <text x="430" y="100" text-anchor="middle" font-size="10.8" fill="#dbe4ee">进入诉中/执中追加股东或实控人审查</text>
+
+  <path d="M340,110 L340,132 L120,132 L120,152" fill="none" stroke="#1f3a5a" stroke-width="1.4" marker-end="url(#v1)"/>
+  <path d="M400,110 L400,132 L326,132 L326,152" fill="none" stroke="#1f3a5a" stroke-width="1.4" marker-end="url(#v1)"/>
+  <path d="M460,110 L460,132 L534,132 L534,152" fill="none" stroke="#1f3a5a" stroke-width="1.4" marker-end="url(#v1)"/>
+  <path d="M520,110 L520,132 L740,132 L740,152" fill="none" stroke="#1f3a5a" stroke-width="1.4" marker-end="url(#v1)"/>
+
+  <!-- Col 1 -->
+  <rect x="26" y="156" width="188" height="148" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <rect x="26" y="156" width="188" height="32" rx="6" fill="#ebf0f5"/>
+  <text x="120" y="177" text-anchor="middle" font-size="11.8" font-weight="600" fill="#1f3a5a">路径 1 · 加速到期与未缴出资</text>
+  <text x="38" y="207" font-size="10.8" fill="#1d2733">法条：新《公司法》第54条</text>
+  <text x="38" y="227" font-size="10.8" fill="#56606b">要件：公司不能清偿到期债</text>
+  <text x="38" y="244" font-size="10.8" fill="#56606b">务，未届期股东提前缴足</text>
+  <text x="38" y="268" font-size="10.5" fill="#8a6a3f">责任边界：以未实缴出资本</text>
+  <text x="38" y="284" font-size="10.5" fill="#8a6a3f">息为限承担补充赔偿</text>
+
+  <!-- Col 2 -->
+  <rect x="232" y="156" width="188" height="148" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <rect x="232" y="156" width="188" height="32" rx="6" fill="#ebf0f5"/>
+  <text x="326" y="177" text-anchor="middle" font-size="11.8" font-weight="600" fill="#1f3a5a">路径 2 · 一人公司财产混同</text>
+  <text x="244" y="207" font-size="10.8" fill="#1d2733">法条：新《公司法》第23条第3款</text>
+  <text x="244" y="227" font-size="10.8" fill="#56606b">优势：举证责任倒置！须股</text>
+  <text x="244" y="244" font-size="10.8" fill="#56606b">东自证财产独立于公司</text>
+  <text x="244" y="268" font-size="10.5" fill="#8a6a3f">责任边界：不能自证时承担</text>
+  <text x="244" y="284" font-size="10.5" fill="#8a6a3f">连带清偿责任</text>
+
+  <!-- Col 3 -->
+  <rect x="440" y="156" width="188" height="148" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <rect x="440" y="156" width="188" height="32" rx="6" fill="#f7efe3"/>
+  <text x="534" y="177" text-anchor="middle" font-size="11.8" font-weight="600" fill="#8a6a3f">路径 3 · 横向 / 纵向人格否认</text>
+  <text x="452" y="207" font-size="10.8" fill="#1d2733">法条：新《公司法》第23条第1–2款</text>
+  <text x="452" y="227" font-size="10.8" fill="#56606b">要点：关联公司人员、业务</text>
+  <text x="452" y="244" font-size="10.8" fill="#56606b">及财务高度混同或过度支配</text>
+  <text x="452" y="268" font-size="10.5" fill="#8a6a3f">责任边界：穿透关联企业或</text>
+  <text x="452" y="284" font-size="10.5" fill="#8a6a3f">实控人承担连带责任</text>
+
+  <!-- Col 4 -->
+  <rect x="646" y="156" width="188" height="148" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <rect x="646" y="156" width="188" height="32" rx="6" fill="#ebf0f5"/>
+  <text x="740" y="177" text-anchor="middle" font-size="11.8" font-weight="600" fill="#1f3a5a">路径 4 · 瑕疵转让与违法减资</text>
+  <text x="658" y="207" font-size="10.8" fill="#1d2733">法条：新《公司法》第88/226条</text>
+  <text x="658" y="227" font-size="10.8" fill="#56606b">场景：未届期转股逃债、未</text>
+  <text x="658" y="244" font-size="10.8" fill="#56606b">通知债权人即减资退股</text>
+  <text x="658" y="268" font-size="10.5" fill="#8a6a3f">责任边界：转让人补充责任</text>
+  <text x="658" y="284" font-size="10.5" fill="#8a6a3f">及减资股东返还恢复义务</text>
+
+  <!-- Bottom note -->
+  <rect x="26" y="322" width="808" height="46" rx="6" fill="#ebf0f5"/>
+  <text x="430" y="343" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f3a5a">实务衔接提醒：执行阶段追加被执行人受“变更追加规定”法定情形严格限制</text>
+  <text x="430" y="360" text-anchor="middle" font-size="10.5" fill="#56606b">涉及人格否认（混同）或横向穿透的，通常须通过另行起诉或在一审诉中一并列为被告解决，而非仅靠执行异议程序</text>
+</svg>

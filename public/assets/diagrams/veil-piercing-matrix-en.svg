@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="v1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f3a5a"/>
+    </marker>
+  </defs>
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1d2733">Figure 7: Four Statutory Pathways Beyond an Insolvent Corporate Shell</text>
+  <line x1="170" y1="46" x2="690" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <rect x="255" y="62" width="350" height="48" rx="6" fill="#1f3a5a"/>
+  <text x="430" y="83" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">Debtor Company Holds No Enforceable Assets</text>
+  <text x="430" y="100" text-anchor="middle" font-size="10.5" fill="#dbe4ee">Evaluate shareholder &amp; actual-controller claims</text>
+
+  <path d="M340,110 L340,132 L120,132 L120,152" fill="none" stroke="#1f3a5a" stroke-width="1.4" marker-end="url(#v1)"/>
+  <path d="M400,110 L400,132 L326,132 L326,152" fill="none" stroke="#1f3a5a" stroke-width="1.4" marker-end="url(#v1)"/>
+  <path d="M460,110 L460,132 L534,132 L534,152" fill="none" stroke="#1f3a5a" stroke-width="1.4" marker-end="url(#v1)"/>
+  <path d="M520,110 L520,132 L740,132 L740,152" fill="none" stroke="#1f3a5a" stroke-width="1.4" marker-end="url(#v1)"/>
+
+  <rect x="26" y="156" width="188" height="148" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <rect x="26" y="156" width="188" height="32" rx="6" fill="#ebf0f5"/>
+  <text x="120" y="177" text-anchor="middle" font-size="11" font-weight="600" fill="#1f3a5a">1. Accelerated Capital</text>
+  <text x="38" y="207" font-size="10.2" fill="#1d2733">Company Law (2023) Art. 54</text>
+  <text x="38" y="227" font-size="10.2" fill="#56606b">Debtor unable to pay due</text>
+  <text x="38" y="243" font-size="10.2" fill="#56606b">debts; call unpaid shares</text>
+  <text x="38" y="268" font-size="10" fill="#8a6a3f">Cap: unpaid subscribed</text>
+  <text x="38" y="283" font-size="10" fill="#8a6a3f">capital &amp; accrued interest</text>
+
+  <rect x="232" y="156" width="188" height="148" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <rect x="232" y="156" width="188" height="32" rx="6" fill="#ebf0f5"/>
+  <text x="326" y="177" text-anchor="middle" font-size="11" font-weight="600" fill="#1f3a5a">2. Single-Owner Reversal</text>
+  <text x="244" y="207" font-size="10.2" fill="#1d2733">Company Law Art. 23(3)</text>
+  <text x="244" y="227" font-size="10.2" fill="#56606b">Burden shifts: sole owner</text>
+  <text x="244" y="243" font-size="10.2" fill="#56606b">must prove asset separation</text>
+  <text x="244" y="268" font-size="10" fill="#8a6a3f">Exposure: joint &amp; several</text>
+  <text x="244" y="283" font-size="10" fill="#8a6a3f">liability if unproven</text>
+
+  <rect x="440" y="156" width="188" height="148" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <rect x="440" y="156" width="188" height="32" rx="6" fill="#f7efe3"/>
+  <text x="534" y="177" text-anchor="middle" font-size="11" font-weight="600" fill="#8a6a3f">3. Veil Piercing / Lateral</text>
+  <text x="452" y="207" font-size="10.2" fill="#1d2733">Company Law Art. 23(1)–(2)</text>
+  <text x="452" y="227" font-size="10.2" fill="#56606b">Commingled staff, business</text>
+  <text x="452" y="243" font-size="10.2" fill="#56606b">&amp; funds across affiliates</text>
+  <text x="452" y="268" font-size="10" fill="#8a6a3f">Exposure: sister companies</text>
+  <text x="452" y="283" font-size="10" fill="#8a6a3f">or controller jointly liable</text>
+
+  <rect x="646" y="156" width="188" height="148" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.4"/>
+  <rect x="646" y="156" width="188" height="32" rx="6" fill="#ebf0f5"/>
+  <text x="740" y="177" text-anchor="middle" font-size="11" font-weight="600" fill="#1f3a5a">4. Transfer &amp; Reduction</text>
+  <text x="658" y="207" font-size="10.2" fill="#1d2733">Company Law Arts. 88 &amp; 226</text>
+  <text x="658" y="227" font-size="10.2" fill="#56606b">Unpaid share transfers or</text>
+  <text x="658" y="243" font-size="10.2" fill="#56606b">unnotified capital cuts</text>
+  <text x="658" y="268" font-size="10" fill="#8a6a3f">Exposure: secondary pay</text>
+  <text x="658" y="283" font-size="10" fill="#8a6a3f">or return of withdrawn sums</text>
+
+  <rect x="26" y="322" width="808" height="46" rx="6" fill="#ebf0f5"/>
+  <text x="430" y="343" text-anchor="middle" font-size="11" font-weight="600" fill="#1f3a5a">Procedural Distinction: Post-Judgment Joinder in Execution Is Strictly Limited</text>
+  <text x="430" y="360" text-anchor="middle" font-size="10.2" fill="#56606b">Lateral veil-piercing and commingling claims ordinarily require joinder at trial or a separate lawsuit rather than execution motions alone</text>
+</svg>

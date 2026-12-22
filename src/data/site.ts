@@ -11,7 +11,9 @@ export type SeriesKey =
   | 'cross-border-litigation'
   | 'cross-border-ecommerce'
   | 'startup-equity'
-  | 'cross-border-family';
+  | 'cross-border-family'
+  | 'commercial-contracts'
+  | 'outbound-investment';
 export type StaticPageKey = 'home' | 'blog' | 'tags' | 'practice' | 'about' | 'contact' | 'privacy';
 
 export const site = {
@@ -73,11 +75,31 @@ export const seriesMeta: Record<SeriesKey, { zh: { name: string; desc: string };
   'cross-border-family': {
     zh: {
       name: '涉外婚姻家事与跨境继承系列',
-      desc: '围绕涉外离婚管辖、财产协议与股权隔离，以及动产/不动产分割适用与跨境遗嘱规划。',
+      desc: '围绕涉外离婚管辖、财产协议与股权隔离，子女抚养、动产/不动产区别制继承与多地财富传承。',
     },
     en: {
       name: 'Cross-border Family & Inheritance Series',
-      desc: 'International divorce jurisdiction, marital property and equity ring-fencing, split-law succession, and multi-jurisdictional wills.',
+      desc: 'International divorce jurisdiction, equity ring-fencing, cross-border custody, split-law succession, and multi-jurisdictional planning.',
+    },
+  },
+  'commercial-contracts': {
+    zh: {
+      name: '商事合同与交易风控系列',
+      desc: '深度剖析买卖合同解除与违约赔偿、商办租赁清退追租，以及国际货物买卖 CISG 与 Incoterms 2020。',
+    },
+    en: {
+      name: 'Commercial Contracts & Trade Risk Series',
+      desc: 'Sale contract termination and damages, commercial lease arrears, and international sale of goods under CISG and Incoterms 2020.',
+    },
+  },
+  'outbound-investment': {
+    zh: {
+      name: '企业出海与跨境项目风控系列',
+      desc: '聚焦海外低注册资本项目公司尽调与保函增信、境外建厂许可与索赔，以及合资公司退出安排。',
+    },
+    en: {
+      name: 'Outbound Projects & Overseas Investment Series',
+      desc: 'Low-capital project SPV due diligence and credit enhancement, overseas EPC permits and delay claims, and local JV governance and exit.',
     },
   },
 };
