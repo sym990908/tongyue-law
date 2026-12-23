@@ -22,6 +22,10 @@ export const SITE = {
   profileUrl: 'https://www.zjblf.com/index.php/lawyer-info.html?id=238',
   alumniOf: { zh: '英国女王大学', en: "Queen's University Belfast" },
   degree: { zh: '国际商法硕士', en: 'LL.M. in International Commercial Law' },
+  knowsAbout: {
+    zh: ['涉外民商事与侨务法律事务', '跨境电商法律事务', '股权架构与公司治理', '婚姻家事与继承'],
+    en: ['Cross-border Civil, Commercial & Diaspora Matters', 'Cross-border E-commerce Law', 'Equity Structuring & Corporate Governance', 'Family & Inheritance'],
+  },
 };
 
 const PERSON_ID = `${PRIMARY_ORIGIN}/#person`;
@@ -67,6 +71,7 @@ export function personNode(lang) {
     },
     worksFor: { '@id': FIRM_ID },
     knowsLanguage: ['zh', 'en'],
+    knowsAbout: SITE.knowsAbout[lang],
     sameAs: [SITE.profileUrl],
   };
 }
@@ -79,18 +84,23 @@ export function firmNode(lang) {
     url: 'https://www.zjblf.com/',
     telephone: '+86-571-8700-6666',
     address: postalAddress(lang),
-    areaServed: SITE.locality[lang],
+    areaServed: {
+      '@type': 'City',
+      name: SITE.locality[lang],
+    },
   };
 }
 
-export function websiteNode(lang) {
+export function websiteNode() {
   return {
     '@type': 'WebSite',
     '@id': SITE_ID,
-    name: SITE.name[lang],
-    url: `${PRIMARY_ORIGIN}${lang === 'zh' ? '/' : '/en/'}`,
-    inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+    name: SITE.name.zh,
+    alternateName: SITE.name.en,
+    url: `${PRIMARY_ORIGIN}/`,
+    inLanguage: ['zh-CN', 'en'],
     publisher: { '@id': PERSON_ID },
+    about: { '@id': PERSON_ID },
   };
 }
 
@@ -106,9 +116,9 @@ export function breadcrumbNode(crumbs) {
   };
 }
 
-export function articleJsonLd({ lang, title, description, canonicalUrl, pubDate, updatedDate, tags, category, crumbs }) {
+export function articleJsonLd({ lang, title, description, canonicalUrl, pubDate, updatedDate, tags, category, wordCount, readingMinutes, crumbs }) {
   const graph = [
-    websiteNode(lang),
+    websiteNode(),
     personNode(lang),
     firmNode(lang),
     {
@@ -120,13 +130,20 @@ export function articleJsonLd({ lang, title, description, canonicalUrl, pubDate,
       datePublished: `${String(pubDate || '').slice(0, 10)}T00:00:00.000Z`,
       dateModified: `${String(updatedDate || pubDate || '').slice(0, 10)}T00:00:00.000Z`,
       url: canonicalUrl,
-      mainEntityOfPage: canonicalUrl,
-      image: `${PRIMARY_ORIGIN}/assets/og-cover.png`,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      image: {
+        '@type': 'ImageObject',
+        url: `${PRIMARY_ORIGIN}/assets/og-cover.png`,
+        width: 1200,
+        height: 630,
+      },
       author: { '@id': PERSON_ID },
       publisher: { '@id': PERSON_ID },
       isPartOf: { '@id': SITE_ID },
       ...(category ? { articleSection: category } : {}),
       ...(Array.isArray(tags) && tags.length ? { keywords: tags.join(', ') } : {}),
+      ...(wordCount ? { wordCount } : {}),
+      ...(readingMinutes ? { timeRequired: `PT${Math.max(1, readingMinutes)}M` } : {}),
     },
   ];
   if (crumbs?.length) graph.push(breadcrumbNode(crumbs));
@@ -135,7 +152,7 @@ export function articleJsonLd({ lang, title, description, canonicalUrl, pubDate,
 
 export function collectionJsonLd({ lang, title, description, canonicalUrl, crumbs }) {
   const graph = [
-    websiteNode(lang),
+    websiteNode(),
     personNode(lang),
     firmNode(lang),
     {
@@ -153,14 +170,58 @@ export function collectionJsonLd({ lang, title, description, canonicalUrl, crumb
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
-export function stripMarkdown(body) {
-  return String(body || '')
+export function countWords(body, lang) {
+  const plain = String(body || '')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/`[^`]*`/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/^#{1,6}\s+/gm, '')
-    .replace(/[*_~>#-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/[#>*_~\-|]/g, ' ');
+  if (lang === 'zh') {
+    const cjk = (plain.match(/[\u4e00-\u9fff]/g) || []).length;
+    const latin = (plain.replace(/[\u4e00-\u9fff]/g, ' ').match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+    return cjk + latin;
+  }
+  return (plain.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+}
+
+export function stripMarkdown(body) {
+  const lines = String(body || '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/```[\s\S]*?```/g, '\n')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, (_, alt) => (alt ? `[Image: ${alt}]` : ''))
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+    .split('\n');
+
+  const out = [];
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      if (out.length && out[out.length - 1] !== '') out.push('');
+      continue;
+    }
+    if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(line)) continue;
+    if (/^\|?(?:\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?$/.test(line)) continue;
+    if (/^\|/.test(line) && /\|$/.test(line)) {
+      const cells = line
+        .replace(/^\||\|$/g, '')
+        .split('|')
+        .map((c) => c.trim().replace(/\*\*|__|`/g, '').replace(/\*([^*\n]+)\*/g, '$1'))
+        .filter(Boolean);
+      if (cells.length) out.push(`- ${cells.join(' | ')}`);
+      continue;
+    }
+    const cleaned = line
+      .replace(/^>\s?/, '')
+      .replace(/^(#{1,6})\s+/, '### ')
+      .replace(/^[-*]\s+/, '- ')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/__([^_]+)__/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\*([^*\n]+)\*/g, '$1')
+      .replace(/[ \t]+/g, ' ')
+      .trim();
+    if (cleaned) out.push(cleaned);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }

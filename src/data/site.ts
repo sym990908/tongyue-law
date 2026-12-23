@@ -142,7 +142,7 @@ export const t = {
     },
     descriptions: {
       home: '童越，浙江金道律师事务所律师，执业于杭州。办理涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承事务，并以中英文发布实务笔记。',
-      blog: '童越律师的中英文个人博客文章归档，涵盖涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承。',
+      blog: '童越律师的中英文个人博客文章归档，涵盖涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承、商事合同与出海项目风控。',
       tags: '按分类和标签浏览童越律师的博客文章。',
       practice: '童越律师的主要业务领域：涉外民商事与侨务法律事务、跨境电商、股权架构、婚姻家事与继承。执业机构为浙江金道律师事务所，地点杭州。',
       about: '童越律师的教育背景、社会职务、执业理念与已脱敏的代表性服务经验。执业于浙江金道律师事务所，地点杭州。',
@@ -470,7 +470,7 @@ export const t = {
     },
     descriptions: {
       home: 'Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou. Practice notes in Mandarin and English on cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
-      blog: 'Bilingual writing archive of Tong Yue covering cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
+      blog: 'Bilingual writing archive of Tong Yue covering cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, family and inheritance, commercial contracts, and outbound project risk.',
       tags: 'Browse articles by Tong Yue by category and tag.',
       practice: 'Practice areas of Tong Yue: cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, family and inheritance. Zhejiang Jindao Law Firm, Hangzhou.',
       about: 'Education, community roles, professional approach and de-identified representative experience of Tong Yue, lawyer at Zhejiang Jindao Law Firm in Hangzhou.',

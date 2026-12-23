@@ -17,6 +17,7 @@ import {
   seriesName,
   tagPath,
   withBase,
+  wordCount,
   type BlogEntry,
 } from '../utils/blog';
 
@@ -66,6 +67,8 @@ const pageTitle = `${post.data.title}｜${site.name[lang]}`;
     headline: post.data.title,
     tags: post.data.tags,
     category: catName,
+    wordCount: wordCount(post.body, lang),
+    readingMinutes: mins,
   }}
   breadcrumbs={[
     { name: t[lang].nav.home, path: pathFor(lang, 'home') },

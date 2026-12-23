@@ -22,6 +22,8 @@ export interface Props {
   activeNav?: StaticPageKey;
   pageClass?: string;
   noindex?: boolean;
+  robots?: 'index, follow' | 'noindex, follow' | 'noindex, nofollow';
+  omitCanonical?: boolean;
   canonicalPath?: string;
   zhAlternatePath?: string;
   enAlternatePath?: string;
@@ -40,6 +42,8 @@ const {
   activeNav,
   pageClass = 'default',
   noindex = false,
+  robots,
+  omitCanonical = false,
   canonicalPath,
   zhAlternatePath,
   enAlternatePath,
@@ -60,7 +64,8 @@ const enUrl = enAlternatePath ? canonicalAbsoluteUrl(enAlternatePath, Astro.site
 const portraitUrl = portraitAbs(Astro.site);
 const shareImage = ogImageUrl(Astro.site);
 const mirrorBuild = isMirrorBuild();
-const robotsNoindex = noindex || mirrorBuild;
+const robotsDirective =
+  robots || (noindex ? 'noindex, nofollow' : mirrorBuild ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
 const resolvedPageType = pageType || (articleMeta ? 'article' : ogType === 'profile' ? 'profile' : 'website');
 
 const jsonLd = buildJsonLd({
@@ -76,7 +81,7 @@ const jsonLd = buildJsonLd({
 });
 
 const fallbackSwitch = switchLangHref || pathFor(otherLang(lang), activeNav || 'home');
-const assetV = '20261223-2';
+const assetV = '20261223-3';
 ---
 <!doctype html>
 <html lang={htmlLang} data-primary-url={mirrorBuild ? canonicalUrl : undefined}>
@@ -86,9 +91,9 @@ const assetV = '20261223-2';
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="author" content={site.lawyer[lang]} />
-  {robotsNoindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+  <meta name="robots" content={robotsDirective} />
   {mirrorBuild && <meta http-equiv="refresh" content={`0;url=${canonicalUrl}`} />}
-  <link rel="canonical" href={canonicalUrl} />
+  {!omitCanonical && <link rel="canonical" href={canonicalUrl} />}
   {zhUrl && <link rel="alternate" hreflang="zh-CN" href={zhUrl} />}
   {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
   {zhUrl && <link rel="alternate" hreflang="x-default" href={zhUrl} />}
@@ -101,6 +106,7 @@ const assetV = '20261223-2';
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:image" content={shareImage} />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:alt" content={site.name[lang]} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -109,6 +115,8 @@ const assetV = '20261223-2';
   {articleMeta && <meta property="article:published_time" content={articleMeta.pubDate.toISOString()} />}
   {articleMeta?.updatedDate && <meta property="article:modified_time" content={articleMeta.updatedDate.toISOString()} />}
   {articleMeta && <meta property="article:author" content={canonicalAbsoluteUrl(pathFor(lang, 'about'), Astro.site)} />}
+  {articleMeta?.category && <meta property="article:section" content={articleMeta.category} />}
+  {articleMeta?.tags?.map((tg) => <meta property="article:tag" content={tg} />)}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />

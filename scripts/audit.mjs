@@ -144,11 +144,13 @@ for (const rel of CORE_PAGES) {
   }
 }
 
-// Check RSS feeds exist and pass wording audit
+// Check RSS feeds exist, have atom:link/lastBuildDate, and pass wording audit
 for (const rssFile of ['rss.xml', 'en/rss.xml']) {
   const p = join(DIST, rssFile);
   try {
     const xml = await readFile(p, 'utf8');
+    if (!xml.includes('atom:link')) errors.push(`${rssFile}: missing atom:link self reference`);
+    if (!xml.includes('<lastBuildDate>')) errors.push(`${rssFile}: missing lastBuildDate`);
     const plain = xml.replace(/<[^>]+>/g, ' ');
     for (const w of BANNED_ZH) {
       const idx = plain.indexOf(w);
@@ -189,6 +191,7 @@ if (mirrorRobots) {
 } else {
   if (robots && !robots.includes('GPTBot')) errors.push('robots.txt: missing GPTBot allow rule');
   if (robots && !robots.includes('OAI-SearchBot')) errors.push('robots.txt: missing OAI-SearchBot allow rule');
+  if (robots && !robots.includes('Allow: /api/media/')) errors.push('robots.txt: missing Allow: /api/media/ for uploaded article images');
   if (robots && !robots.includes('Disallow: /admin/')) errors.push('robots.txt: missing admin disallow');
 }
 
@@ -196,9 +199,28 @@ const sitemap = await readDist('sitemap.xml');
 if (sitemap && !sitemap.includes('<lastmod>')) errors.push('sitemap.xml: missing lastmod');
 if (sitemap && !sitemap.includes('/faq/')) errors.push('sitemap.xml: missing FAQ URL');
 if (sitemap && !sitemap.includes('hreflang="zh-CN"')) errors.push('sitemap.xml: missing hreflang');
-if (sitemap) {
-  const tagLocs = [...sitemap.matchAll(/<loc>https:\/\/tongyue-law\.pages\.dev\/(?:en\/)?tags\/[^<]+<\/loc>/g)];
-  if (tagLocs.length > 20) errors.push(`sitemap.xml: too many tag URLs (${tagLocs.length}); thin tags should be omitted`);
+if (sitemap && !mirrorRobots) {
+  const allLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  for (const loc of allLocs) {
+    if (!loc.startsWith('https://tongyue-law.pages.dev/')) {
+      errors.push(`sitemap.xml: unexpected origin in ${loc}`);
+      continue;
+    }
+    let relPath = decodeURIComponent(loc.slice('https://tongyue-law.pages.dev/'.length));
+    if (relPath.startsWith('admin/') || relPath === '404.html') {
+      errors.push(`sitemap.xml: disallowed URL ${loc}`);
+      continue;
+    }
+    const targetFile = relPath.endsWith('/') || relPath === '' ? `${relPath}index.html` : relPath;
+    try {
+      const pageHtml = await readFile(join(DIST, targetFile), 'utf8');
+      if (/<meta name="robots" content="[^"]*noindex/i.test(pageHtml)) {
+        errors.push(`sitemap.xml: points to noindex page ${loc}`);
+      }
+    } catch {
+      errors.push(`sitemap.xml: URL missing in dist (${loc} -> ${targetFile})`);
+    }
+  }
 }
 
 try {
@@ -208,12 +230,27 @@ try {
 }
 
 const llms = await readDist('llms.txt');
-if (llms && !llms.includes('童越') ) errors.push('llms.txt: missing lawyer name');
+if (llms && !llms.includes('童越')) errors.push('llms.txt: missing lawyer name');
 if (llms && !llms.includes('Tong Yue')) errors.push('llms.txt: missing English name');
 if (llms && !llms.includes('浙江金道律师事务所')) errors.push('llms.txt: missing firm name');
+if (llms && !llms.includes('FAQ (English)')) errors.push('llms.txt: missing English FAQ section');
 
 const llmsFull = await readDist('llms-full.txt');
 if (llmsFull && llmsFull.length < llms.length) errors.push('llms-full.txt: shorter than llms.txt');
+if (llmsFull && llmsFull.includes('| : | : |')) errors.push('llms-full.txt: contains broken table separator artifacts');
+if (llmsFull && !llmsFull.includes('cross-border')) errors.push('llms-full.txt: hyphens stripped from English text');
+
+for (const [name, content] of [['llms.txt', llms], ['llms-full.txt', llmsFull]]) {
+  if (!content) continue;
+  for (const w of BANNED_ZH) {
+    const idx = content.indexOf(w);
+    if (idx !== -1) errors.push(`${name}: banned wording “${w}” … ${ctx(content, idx)}`);
+  }
+  for (const re of BANNED_EN) {
+    const m = content.match(re);
+    if (m) errors.push(`${name}: banned wording “${m[0]}” … ${ctx(content, m.index)}`);
+  }
+}
 
 try {
   await access(join(DIST, 'assets', 'og-cover.png'));
@@ -229,10 +266,37 @@ if (homeHtml && !homeHtml.includes('https://tongyue-law.pages.dev/')) errors.pus
 if (homeHtml && !homeHtml.includes('https://www.zjblf.com/index.php/lawyer-info.html?id=238')) {
   errors.push('index.html: missing firm profile link');
 }
+if (mirrorRobots && homeHtml && !homeHtml.includes('content="noindex, follow"')) {
+  errors.push('index.html: mirror build should use noindex, follow (not nofollow)');
+}
+
+const enHomeHtml = await readDist('en/index.html');
+if (enHomeHtml && !enHomeHtml.includes('"@id":"https://tongyue-law.pages.dev/#website","name":"童越 律师","alternateName":"Tong Yue, Attorney-at-Law","url":"https://tongyue-law.pages.dev/"')) {
+  errors.push('en/index.html: WebSite @id entity conflicts with zh homepage definition');
+}
+
+const notFoundHtml = await readDist('404.html');
+if (notFoundHtml && !notFoundHtml.includes('content="noindex, nofollow"')) {
+  errors.push('404.html: missing noindex, nofollow');
+}
+if (notFoundHtml && notFoundHtml.includes('rel="canonical"')) {
+  errors.push('404.html: should not emit rel="canonical"');
+}
 
 const aboutHtml = await readDist('about/index.html');
 if (aboutHtml && !aboutHtml.includes('"ProfilePage"')) errors.push('about/index.html: missing ProfilePage JSON-LD');
 if (aboutHtml && !aboutHtml.includes('https://tongyue-law.pages.dev/#person')) errors.push('about/index.html: missing Person @id');
+
+// Verify thin tag pages use noindex, follow rather than noindex, nofollow
+for (const f of htmlFiles) {
+  const rel = relative(DIST, f).replace(/\\/g, '/');
+  if (!/^(en\/)?tags\/[^/]+\/index\.html$/.test(rel)) continue;
+  const th = await readFile(f, 'utf8');
+  if (th.includes('content="noindex, nofollow"')) {
+    errors.push(`${rel}: thin tag page should use noindex, follow instead of nofollow`);
+    break;
+  }
+}
 
 // Check bilingual blog post translationKey parity for published posts
 async function listKeys(lang) {

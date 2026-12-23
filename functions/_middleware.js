@@ -39,7 +39,7 @@ export async function onRequest({ request, env, next }) {
 
   if (route.kind === 'home') {
     const cardsHtml = posts
-      .slice(0, 5)
+      .slice(0, 6)
       .map((p) => renderPostCardHtml(p, route.lang))
       .join('');
     rewriter = rewriter.on('#home-post-list', {

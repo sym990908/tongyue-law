@@ -123,6 +123,22 @@ export async function getPairedPost(entry: BlogEntry): Promise<BlogEntry | undef
   return posts.find((p) => p.data.translationKey === entry.data.translationKey);
 }
 
+export function wordCount(body: string | undefined, lang: Lang): number {
+  if (!body) return 0;
+  const plain = String(body)
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_~\-|]/g, ' ');
+  if (lang === 'zh') {
+    const cjk = (plain.match(/[\u4e00-\u9fff]/g) || []).length;
+    const latinWords = (plain.replace(/[\u4e00-\u9fff]/g, ' ').match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+    return cjk + latinWords;
+  }
+  return (plain.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+}
+
 export function readingMinutes(body: string | undefined, lang: Lang): number {
   if (!body) return 1;
   const plain = body

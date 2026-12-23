@@ -10,7 +10,7 @@ import {
   readingMinutes,
   tagSlug,
 } from './store.js';
-import { PRIMARY_ORIGIN, articleJsonLd, collectionJsonLd } from './seo.js';
+import { PRIMARY_ORIGIN, articleJsonLd, collectionJsonLd, countWords } from './seo.js';
 
 const SITE = {
   name: { zh: '童越 律师', en: 'Tong Yue, Attorney-at-Law' },
@@ -62,6 +62,7 @@ const COPY = {
     ctaText: '文章无法替代针对个案的核查。如需讨论具体情况，请先留言预约，律师本人将在工作时间内回复。',
     ctaBtn: '咨询预约',
     profileLink: '律所官网律师页面',
+    tagsPage: '分类与标签',
     tagHeading: '标签：{tag}',
     postCount: '共 {n} 篇文章',
     backToTags: '查看全部分类与标签',
@@ -115,6 +116,7 @@ const COPY = {
       'General articles cannot replace reviewing your actual facts. Please leave a message first; the lawyer will personally reply during business hours.',
     ctaBtn: 'Book a Consultation',
     profileLink: 'Profile on the firm’s website',
+    tagsPage: 'Categories & Tags',
     tagHeading: 'Tag: {tag}',
     postCount: '{n} article(s)',
     backToTags: 'All categories & tags',
@@ -221,7 +223,23 @@ export function renderTagCloudHtml(posts, lang) {
     .join('');
 }
 
-function renderShell({ lang, title, description, canonicalUrl, zhUrl, enUrl, switchHref, activeNav, pageClass, ogType, jsonLd, bodyHtml, noindex = false }) {
+function renderShell({
+  lang,
+  title,
+  description,
+  canonicalUrl,
+  zhUrl,
+  enUrl,
+  switchHref,
+  activeNav,
+  pageClass,
+  ogType,
+  articleMeta,
+  jsonLd,
+  bodyHtml,
+  noindex = false,
+  robotsDirective,
+}) {
   const C = COPY[lang];
   const navKeys = ['home', 'blog', 'about', 'practice', 'contact'];
   const navLinks = navKeys
@@ -233,9 +251,25 @@ function renderShell({ lang, title, description, canonicalUrl, zhUrl, enUrl, swi
     .join('');
   const shareImage = `${PRIMARY_ORIGIN}/assets/og-cover.png`;
   const F = C.footer;
-  const robots = noindex
-    ? '<meta name="robots" content="noindex, nofollow" />'
-    : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />';
+  const robotsContent =
+    robotsDirective ||
+    (noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+  const robots = `<meta name="robots" content="${robotsContent}" />`;
+  const articleOgTags = articleMeta
+    ? [
+        `<meta property="article:published_time" content="${escHtml(`${String(articleMeta.pubDate || '').slice(0, 10)}T00:00:00.000Z`)}" />`,
+        articleMeta.updatedDate
+          ? `<meta property="article:modified_time" content="${escHtml(`${String(articleMeta.updatedDate).slice(0, 10)}T00:00:00.000Z`)}" />`
+          : '',
+        `<meta property="article:author" content="${escHtml(`${PRIMARY_ORIGIN}${pageHref(lang, 'about')}`)}" />`,
+        articleMeta.category ? `<meta property="article:section" content="${escHtml(articleMeta.category)}" />` : '',
+        ...(Array.isArray(articleMeta.tags)
+          ? articleMeta.tags.map((tg) => `<meta property="article:tag" content="${escHtml(tg)}" />`)
+          : []),
+      ]
+        .filter(Boolean)
+        .join('\n  ')
+    : '';
 
   return `<!doctype html>
 <html lang="${C.htmlLang}">
@@ -259,20 +293,24 @@ function renderShell({ lang, title, description, canonicalUrl, zhUrl, enUrl, swi
   <meta property="og:description" content="${escHtml(description)}" />
   <meta property="og:url" content="${escHtml(canonicalUrl)}" />
   <meta property="og:image" content="${escHtml(shareImage)}" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:alt" content="${escHtml(SITE.name[lang])}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="${C.ogLocale}" />
   <meta property="og:locale:alternate" content="${lang === 'zh' ? 'en_US' : 'zh_CN'}" />
+  ${articleOgTags}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escHtml(title)}" />
   <meta name="twitter:description" content="${escHtml(description)}" />
   <meta name="twitter:image" content="${escHtml(shareImage)}" />
+  <meta name="twitter:image:alt" content="${escHtml(SITE.name[lang])}" />
   <meta name="theme-color" content="#1f3a5a" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261223-2" />
+  <link rel="apple-touch-icon" href="${escHtml(`${PRIMARY_ORIGIN}/assets/portrait.jpg`)}" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261223-3" />
   <noscript><link rel="stylesheet" href="/assets/noscript.css" /></noscript>
-  <script defer src="/assets/main.js?v=20261223-2"></script>
+  <script defer src="/assets/main.js?v=20261223-3"></script>
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body class="page-${escHtml(pageClass)}">
@@ -381,6 +419,8 @@ export function renderArticlePage({ post, lang, allLangPosts, origin }) {
     updatedDate: post.updatedDate,
     tags,
     category: catLabel,
+    wordCount: countWords(sec.body, lang),
+    readingMinutes: mins,
     crumbs: [
       { name: C.nav.home, item: `${PRIMARY_ORIGIN}${pageHref(lang, 'home')}` },
       { name: C.nav.blog, item: `${PRIMARY_ORIGIN}${pageHref(lang, 'blog')}` },
@@ -454,6 +494,12 @@ export function renderArticlePage({ post, lang, allLangPosts, origin }) {
     activeNav: 'blog',
     pageClass: 'article',
     ogType: 'article',
+    articleMeta: {
+      pubDate: post.pubDate,
+      updatedDate: post.updatedDate,
+      category: catLabel,
+      tags,
+    },
     jsonLd,
     bodyHtml,
     noindex: Boolean(post.draft),
@@ -466,7 +512,7 @@ export function renderTagPage({ lang, tagLabel, posts, origin }) {
   const heading = C.tagHeading.replace('{tag}', tagLabel);
   const canonicalUrl = `${PRIMARY_ORIGIN}${tagHref(lang, tagLabel)}`;
   const description = lang === 'zh' ? `童越律师博客中标签为「${tagLabel}」的文章列表。` : `Articles by Tong Yue tagged “${tagLabel}”.`;
-  const crumbHtml = `<nav class="breadcrumb wrap" aria-label="${lang === 'zh' ? '面包屑导航' : 'Breadcrumb'}"><ol><li><a href="${pageHref(lang, 'home')}">${escHtml(C.nav.home)}</a></li><li><a href="${pageHref(lang, 'blog')}">${escHtml(C.nav.blog)}</a></li><li><span aria-current="page">${escHtml(heading)}</span></li></ol></nav>`;
+  const crumbHtml = `<nav class="breadcrumb wrap" aria-label="${lang === 'zh' ? '面包屑导航' : 'Breadcrumb'}"><ol><li><a href="${pageHref(lang, 'home')}">${escHtml(C.nav.home)}</a></li><li><a href="${pageHref(lang, 'tags')}">${escHtml(C.tagsPage)}</a></li><li><span aria-current="page">${escHtml(heading)}</span></li></ol></nav>`;
   const bodyHtml = `${crumbHtml}<section class="page-head">
     <div class="wrap">
       <h1>${escHtml(heading)}</h1>
@@ -486,7 +532,7 @@ export function renderTagPage({ lang, tagLabel, posts, origin }) {
     canonicalUrl,
     crumbs: [
       { name: C.nav.home, item: `${PRIMARY_ORIGIN}${pageHref(lang, 'home')}` },
-      { name: C.nav.blog, item: `${PRIMARY_ORIGIN}${pageHref(lang, 'blog')}` },
+      { name: C.tagsPage, item: `${PRIMARY_ORIGIN}${pageHref(lang, 'tags')}` },
       { name: heading, item: canonicalUrl },
     ],
   });
@@ -502,11 +548,19 @@ export function renderTagPage({ lang, tagLabel, posts, origin }) {
     jsonLd,
     bodyHtml,
     noindex: posts.length < 2,
+    robotsDirective: posts.length < 2 ? 'noindex, follow' : undefined,
   });
 }
 
 export function renderRssXml({ lang, posts, origin }) {
   const C = COPY[lang];
+  const selfUrl = `${PRIMARY_ORIGIN}${lang === 'zh' ? '/rss.xml' : '/en/rss.xml'}`;
+  const lastDate = posts
+    .map((p) => String(p.updatedDate || p.pubDate || '').slice(0, 10))
+    .filter(Boolean)
+    .sort()
+    .at(-1);
+  const lastBuild = lastDate ? new Date(`${lastDate}T00:00:00Z`).toUTCString() : new Date().toUTCString();
   const items = posts
     .map((p) => {
       const sec = p[lang];
@@ -523,12 +577,14 @@ export function renderRssXml({ lang, posts, origin }) {
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escHtml(C.rssTitle)}</title>
     <description>${escHtml(C.rssDesc)}</description>
     <link>${escHtml(`${PRIMARY_ORIGIN}${pageHref(lang, 'home')}`)}</link>
+    <atom:link href="${escHtml(selfUrl)}" rel="self" type="application/rss+xml" />
     <language>${C.htmlLang}</language>
+    <lastBuildDate>${escHtml(lastBuild)}</lastBuildDate>
 ${items}
   </channel>
 </rss>

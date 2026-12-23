@@ -5,11 +5,18 @@ import { canonicalAbsoluteUrl, canonicalOrigin, getPostsByLang, postPath } from 
 
 export async function GET(context: APIContext) {
   const posts = await getPostsByLang('en');
+  const selfUrl = canonicalAbsoluteUrl('/en/rss.xml', context.site);
+  const latest = posts
+    .map((p) => (p.data.updatedDate || p.data.pubDate).toISOString().slice(0, 10))
+    .sort()
+    .at(-1);
+  const lastBuild = latest ? new Date(`${latest}T00:00:00Z`).toUTCString() : new Date().toUTCString();
   return rss({
     title: `${site.name.en} | Personal Blog`,
     description: t.en.descriptions.home,
     site: canonicalOrigin(context.site),
-    customData: `<language>en</language>`,
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
+    customData: `<language>en</language><lastBuildDate>${lastBuild}</lastBuildDate><atom:link href="${selfUrl}" rel="self" type="application/rss+xml" />`,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

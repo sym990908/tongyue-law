@@ -1,5 +1,6 @@
 // Best-effort IndexNow pings for Bing and other participating search engines.
 import { PRIMARY_ORIGIN } from './seo.js';
+import { tagSlug } from './store.js';
 
 export const INDEXNOW_KEY = 'tongyue-law-indexnow-7f3c9a2e1b84';
 const INDEXNOW_HOST = 'tongyue-law.pages.dev';
@@ -18,17 +19,23 @@ export function discoveryUrls() {
     `${PRIMARY_ORIGIN}/en/`,
     `${PRIMARY_ORIGIN}/blog/`,
     `${PRIMARY_ORIGIN}/en/blog/`,
-    `${PRIMARY_ORIGIN}/sitemap.xml`,
-    `${PRIMARY_ORIGIN}/rss.xml`,
-    `${PRIMARY_ORIGIN}/en/rss.xml`,
-    `${PRIMARY_ORIGIN}/llms.txt`,
+    `${PRIMARY_ORIGIN}/tags/`,
+    `${PRIMARY_ORIGIN}/en/tags/`,
   ];
 }
 
-export function postIndexUrls(slug, { zh = true, en = true } = {}) {
+export function postIndexUrls(slug, { zh = true, en = true, zhTags = [], enTags = [] } = {}) {
   const urls = discoveryUrls();
   if (zh) urls.push(`${PRIMARY_ORIGIN}/blog/${slug}/`);
   if (en) urls.push(`${PRIMARY_ORIGIN}/en/blog/${slug}/`);
+  for (const tg of zhTags) {
+    const ts = tagSlug(tg);
+    if (ts) urls.push(`${PRIMARY_ORIGIN}/tags/${encodeURIComponent(ts)}/`);
+  }
+  for (const tg of enTags) {
+    const ts = tagSlug(tg);
+    if (ts) urls.push(`${PRIMARY_ORIGIN}/en/tags/${encodeURIComponent(ts)}/`);
+  }
   return urls;
 }
 
@@ -51,8 +58,9 @@ export async function pingIndexNow(urls) {
   }
 }
 
-export function scheduleIndexNow(request, waitUntil, urls) {
-  if (!isPrimaryHost(request)) return;
+export function scheduleIndexNow(requestOrFlag, waitUntil, urls) {
+  const allowed = typeof requestOrFlag === 'boolean' ? requestOrFlag : isPrimaryHost(requestOrFlag);
+  if (!allowed) return;
   const job = pingIndexNow(urls);
   if (typeof waitUntil === 'function') waitUntil(job);
   return job;

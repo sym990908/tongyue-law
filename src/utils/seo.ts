@@ -18,6 +18,8 @@ export interface ArticleSeo {
   headline: string;
   tags?: string[];
   category?: string;
+  wordCount?: number;
+  readingMinutes?: number;
 }
 
 export interface FaqItem {
@@ -92,18 +94,21 @@ export function firmNode(lang: Lang) {
     url: 'https://www.zjblf.com/',
     telephone: '+86-571-8700-6666',
     address: postalAddress(lang),
-    areaServed: site.locality[lang],
+    areaServed: {
+      '@type': 'City',
+      name: site.locality[lang],
+    },
   };
 }
 
-export function websiteNode(lang: Lang, siteOrigin?: URL) {
+export function websiteNode(siteOrigin?: URL) {
   return {
     '@type': 'WebSite',
     '@id': SITE_ID,
-    name: site.name[lang],
-    alternateName: site.name[otherLang(lang)],
-    url: canonicalAbsoluteUrl(pathFor(lang, 'home'), siteOrigin),
-    inLanguage: [htmlLang(lang), htmlLang(otherLang(lang))],
+    name: site.name.zh,
+    alternateName: site.name.en,
+    url: canonicalAbsoluteUrl(pathFor('zh', 'home'), siteOrigin),
+    inLanguage: ['zh-CN', 'en'],
     publisher: { '@id': PERSON_ID },
     about: { '@id': PERSON_ID },
   };
@@ -151,7 +156,7 @@ export function buildJsonLd(options: {
   const { lang, title, description, canonicalUrl, articleMeta, breadcrumbs, faqItems, siteOrigin } = options;
   const pageType = options.pageType || (articleMeta ? 'article' : 'website');
   const graph: Record<string, unknown>[] = [
-    websiteNode(lang, siteOrigin),
+    websiteNode(siteOrigin),
     personNode(lang, siteOrigin),
     firmNode(lang),
   ];
@@ -164,15 +169,22 @@ export function buildJsonLd(options: {
       description,
       inLanguage: htmlLang(lang),
       datePublished: articleMeta.pubDate.toISOString(),
-      ...(articleMeta.updatedDate ? { dateModified: articleMeta.updatedDate.toISOString() } : { dateModified: articleMeta.pubDate.toISOString() }),
+      dateModified: (articleMeta.updatedDate || articleMeta.pubDate).toISOString(),
       url: canonicalUrl,
-      mainEntityOfPage: canonicalUrl,
-      image: ogImageUrl(siteOrigin),
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      image: {
+        '@type': 'ImageObject',
+        url: ogImageUrl(siteOrigin),
+        width: 1200,
+        height: 630,
+      },
       author: { '@id': PERSON_ID },
       publisher: { '@id': PERSON_ID },
       isPartOf: { '@id': SITE_ID },
       ...(articleMeta.category ? { articleSection: articleMeta.category } : {}),
       ...(articleMeta.tags?.length ? { keywords: articleMeta.tags.join(', ') } : {}),
+      ...(articleMeta.wordCount ? { wordCount: articleMeta.wordCount } : {}),
+      ...(articleMeta.readingMinutes ? { timeRequired: `PT${Math.max(1, articleMeta.readingMinutes)}M` } : {}),
     });
   } else if (pageType === 'faq' && faqItems?.length) {
     graph.push(faqNode(faqItems, canonicalUrl, lang));

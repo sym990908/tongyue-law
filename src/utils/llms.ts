@@ -1,4 +1,4 @@
-import { site, t, type Lang } from '../data/site';
+import { seriesMeta, site, t, type Lang, type SeriesKey } from '../data/site';
 import {
   canonicalAbsoluteUrl,
   getPostsByLang,
@@ -9,15 +9,44 @@ import {
 } from './blog';
 
 function stripMarkdown(body: string | undefined): string {
-  return String(body || '')
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/`[^`]*`/g, ' ')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/^#{1,6}\s+/gm, '')
-    .replace(/[*_~>#-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const lines = String(body || '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/```[\s\S]*?```/g, '\n')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, (_, alt) => (alt ? `[Image: ${alt}]` : ''))
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+    .split('\n');
+
+  const out: string[] = [];
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      if (out.length && out[out.length - 1] !== '') out.push('');
+      continue;
+    }
+    if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(line)) continue;
+    if (/^\|?(?:\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?$/.test(line)) continue;
+    if (/^\|/.test(line) && /\|$/.test(line)) {
+      const cells = line
+        .replace(/^\||\|$/g, '')
+        .split('|')
+        .map((c) => c.trim().replace(/\*\*|__|`/g, '').replace(/\*([^*\n]+)\*/g, '$1'))
+        .filter(Boolean);
+      if (cells.length) out.push(`- ${cells.join(' | ')}`);
+      continue;
+    }
+    const cleaned = line
+      .replace(/^>\s?/, '')
+      .replace(/^(#{1,6})\s+/, '### ')
+      .replace(/^[-*]\s+/, '- ')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/__([^_]+)__/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\*([^*\n]+)\*/g, '$1')
+      .replace(/[ \t]+/g, ' ')
+      .trim();
+    if (cleaned) out.push(cleaned);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 function pageUrl(lang: Lang, page: Parameters<typeof pathFor>[1], siteOrigin?: URL) {
@@ -32,11 +61,11 @@ export async function buildLlmsTxt(siteOrigin?: URL, full = false): Promise<stri
   lines.push('# 童越 律师 / Tong Yue, Attorney-at-Law');
   lines.push('');
   lines.push(
-    '> 童越是浙江金道律师事务所律师，执业于杭州，英国女王大学国际商法硕士。主要办理涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承事务，并以中英文发布一般性实务笔记。本站内容不构成法律意见。'
+    '> 童越是浙江金道律师事务所律师，执业于杭州，英国女王大学国际商法硕士。主要办理涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承事务，并以中英文发布涵盖商事合同风控与企业出海项目的深度实务笔记。本站内容不构成法律意见。'
   );
   lines.push('');
   lines.push(
-    'Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou, with an LL.M. in International Commercial Law. The practice covers cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance. Website articles are general information, not legal advice.'
+    'Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou, with an LL.M. in International Commercial Law. The practice covers cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance, with bilingual monographs extending to commercial contracts and outbound project risk. Website articles are general information, not legal advice.'
   );
   lines.push('');
   lines.push('## 身份信息 / Identity');
@@ -46,7 +75,7 @@ export async function buildLlmsTxt(siteOrigin?: URL, full = false): Promise<stri
   lines.push(`- 地址 / Address: ${site.firmAddress.zh}`);
   lines.push(`- 电话 / Phone: ${site.phone}`);
   lines.push(`- 邮箱 / Email: ${site.email}`);
-  lines.push(`- 工作语言 / Languages: 中文, English`);
+  lines.push('- 工作语言 / Languages: 中文, English');
   lines.push(`- 律所官网介绍 / Firm profile: ${site.profileUrl}`);
   lines.push(`- 个人网站 / Website: ${site.primaryUrl}/`);
   lines.push('');
@@ -77,8 +106,19 @@ export async function buildLlmsTxt(siteOrigin?: URL, full = false): Promise<stri
     lines.push(`- ${area.name}: ${area.summary}`);
   }
   lines.push('');
-  lines.push('## 常见问题 / FAQ');
+  lines.push('## 专题系列 / Thematic series');
+  for (const key of Object.keys(seriesMeta) as SeriesKey[]) {
+    const s = seriesMeta[key];
+    lines.push(`- ${s.zh.name} / ${s.en.name}: ${s.zh.desc}`);
+  }
+  lines.push('');
+  lines.push('## 常见问题（中文）');
   for (const item of t.zh.faq.items) {
+    lines.push(`- ${item.q} ${item.a}`);
+  }
+  lines.push('');
+  lines.push('## FAQ (English)');
+  for (const item of t.en.faq.items) {
     lines.push(`- ${item.q} ${item.a}`);
   }
   lines.push('');
@@ -104,7 +144,11 @@ function appendPosts(lines: string[], posts: BlogEntry[], siteOrigin: URL | unde
     lines.push(`- [${post.data.title}](${url}) (${date}): ${post.data.description}`);
     if (full) {
       const text = stripMarkdown(post.body);
-      if (text) lines.push(`  ${text}`);
+      if (text) {
+        lines.push('');
+        lines.push(text);
+        lines.push('');
+      }
     }
   }
 }

@@ -7,7 +7,7 @@ import { auditPostCompliance } from '../_lib/compliance.js';
 import { BUILTIN_POSTS } from '../_lib/builtin-posts.js';
 import { CATEGORY_KEYS, getKvPost, getMergedPosts, hasLangContent, normalizeSlug } from '../_lib/store.js';
 import { translateZhToEn } from '../_lib/translate.js';
-import { postIndexUrls, scheduleIndexNow } from '../_lib/indexnow.js';
+import { isPrimaryHost, postIndexUrls, scheduleIndexNow } from '../_lib/indexnow.js';
 
 function cleanTags(raw) {
   if (Array.isArray(raw)) {
@@ -32,7 +32,7 @@ function cleanLangSection(raw) {
   };
 }
 
-async function runBackgroundTranslation(env, slug, zh, request) {
+async function runBackgroundTranslation(env, slug, zh, isPrimary) {
   try {
     const { en, complianceIssues } = await translateZhToEn(zh, env);
     const latest = await getKvPost(env, slug);
@@ -44,8 +44,17 @@ async function runBackgroundTranslation(env, slug, zh, request) {
     latest.translationError = complianceIssues.length ? `译文含待确认用词：${complianceIssues.join('；')}` : '';
     latest.translatedAt = new Date().toISOString();
     await env.MESSAGES.put(`post:${slug}`, JSON.stringify(latest));
-    if (request && !latest.draft) {
-      await scheduleIndexNow(request, null, postIndexUrls(slug, { zh: hasLangContent(latest, 'zh'), en: hasLangContent(latest, 'en') }));
+    if (isPrimary && !latest.draft) {
+      await scheduleIndexNow(
+        true,
+        null,
+        postIndexUrls(slug, {
+          zh: hasLangContent(latest, 'zh'),
+          en: hasLangContent(latest, 'en'),
+          zhTags: latest.zh?.tags || [],
+          enTags: latest.en?.tags || [],
+        })
+      );
     }
   } catch (err) {
     const latest = await getKvPost(env, slug);
@@ -166,22 +175,23 @@ export async function onRequestPost({ request, env, waitUntil }) {
     }
   }
 
+  const primaryHost = isPrimaryHost(request);
   if (shouldAutoTranslate) {
-    const job = runBackgroundTranslation(env, slug, zh, request);
+    const job = runBackgroundTranslation(env, slug, zh, primaryHost);
     if (typeof waitUntil === 'function') waitUntil(job);
     else await job;
   }
 
   const pingUrls = [];
   if (!draft) {
-    pingUrls.push(...postIndexUrls(slug, { zh: hasZh, en: hasEn }));
+    pingUrls.push(...postIndexUrls(slug, { zh: hasZh, en: hasEn, zhTags: zh.tags, enTags: en.tags }));
   } else if (existing && !existing.deleted && !existing.draft) {
     pingUrls.push(...postIndexUrls(slug, { zh: true, en: true }));
   }
   if (prevSlug && prevSlug !== slug) {
     pingUrls.push(...postIndexUrls(prevSlug, { zh: true, en: true }));
   }
-  if (pingUrls.length) scheduleIndexNow(request, waitUntil, pingUrls);
+  if (pingUrls.length) scheduleIndexNow(primaryHost, waitUntil, pingUrls);
 
   return json({
     ok: true,

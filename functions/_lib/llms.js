@@ -1,6 +1,22 @@
 import { getLangPosts } from './store.js';
 import { PRIMARY_ORIGIN, SITE, stripMarkdown } from './seo.js';
 
+const PRACTICE_ZH = [
+  ['涉外民商事与侨务法律事务', '面向旅居海外的个人、境外企业及涉外交易主体，协助处理跨境诉讼、授权认证、财产确权、合同与债权执行等事务。'],
+  ['跨境电商法律事务', '围绕跨境店铺运营、知识产权地域性风险、境外临时限制令（TRO）应对、供应链与代运营合同开展梳理与风控支持。'],
+  ['股权架构与公司治理', '协助创业团队与中小企业梳理合伙创业股权协议、员工持股平台、股东会/董事会治理及僵局化解与退出安排。'],
+  ['婚姻家事与继承', '针对涉外婚姻、婚内股权与多地资产隔离、子女抚养探望、跨境遗嘱继承与家庭财富安排提供一般性梳理与实务代理。'],
+];
+
+const SERIES_LIST = [
+  ['涉外民商事与侨务实务系列', 'Cross-border Civil & Diaspora Practice Series', '从授权委托公证认证、域外送达举证与时效，到跨境管辖及仲裁裁决/判决执行。'],
+  ['跨境电商合规与争议解决系列', 'Cross-border E-commerce Compliance & Disputes Series', '拆解境外 TRO 冻结应对、知识产权地域性与平台投诉，以及供应链与代运营合同风控。'],
+  ['公司股权架构与治理实务系列', 'Corporate Equity & Governance Series', '结合新修订《公司法》，梳理合伙协议、出资责任、有限合伙持股平台与僵局化解机制。'],
+  ['涉外婚姻家事与跨境继承系列', 'Cross-border Family & Inheritance Series', '围绕涉外离婚管辖、财产协议与股权隔离，子女抚养、动产/不动产区别制继承与多地财富传承。'],
+  ['商事合同与交易风控系列', 'Commercial Contracts & Trade Risk Series', '深度剖析买卖合同解除与违约赔偿、商办租赁清退追租，以及国际货物买卖 CISG 与 Incoterms 2020。'],
+  ['企业出海与跨境项目风控系列', 'Outbound Projects & Overseas Investment Series', '聚焦海外低注册资本项目公司尽调与保函增信、境外建厂许可与索赔，以及合资公司退出安排。'],
+];
+
 const FAQ_ZH = [
   ['童越律师在哪家律师事务所执业？执业地点在哪里？', '童越是浙江金道律师事务所律师，执业地点为杭州。律所地址为杭州市西湖区文二路391号西湖国际科技大厦A楼9-12楼（总所）。'],
   ['童越律师主要办理哪些事务？', '主要办理涉外民商事与侨务法律事务、跨境电商、股权架构，以及婚姻家事与继承事务。具体事务能否承办，以利益冲突审查及书面委托合同为准。'],
@@ -10,6 +26,17 @@ const FAQ_ZH = [
   ['本站文章是否构成法律意见？', '不构成。本站文章及介绍仅为一般性法律信息分享与实务梳理，不构成针对具体个案的法律意见，也不预示任何事务的处理结果。'],
   ['本站是否提供在线或自动法律咨询？', '不提供。本站不设自动问答，不在线提供法律意见。所有回复均由童越律师本人作出。'],
   ['如何核对律师执业信息？', '律师执业信息可通过司法行政机关官方渠道查询核实。也可查阅浙江金道律师事务所官网的律师介绍页。'],
+];
+
+const FAQ_EN = [
+  ['Which law firm does Tong Yue practise with, and where?', 'Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou. The head-office address is Floors 9-12, Tower A, West Lake International Technology Building, 391 Wen’er Road, Xihu District, Hangzhou, Zhejiang.'],
+  ['What matters does Tong Yue handle?', 'The practice focuses on cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance. Whether a matter can be accepted depends on a conflict-of-interest check and a signed engagement agreement.'],
+  ['Can communication and document review be done in English?', 'Yes. Tong Yue communicates with clients and reviews legal documents in both Mandarin and English, and coordinates work at home and abroad.'],
+  ['How can a client living abroad make contact?', 'Leave a message on the consultation page, or contact by phone at 178 5510 3428 or by email at tongyue@zjblf.com. The lawyer replies personally during business hours. Please do not include ID numbers or detailed facts in the message.'],
+  ['Does submitting a website message create a lawyer-client relationship?', 'No. Browsing this site, sending an email or submitting a message does not create a lawyer-client relationship. Such a relationship is formed only after a conflict-of-interest check and a signed written engagement agreement.'],
+  ['Do the articles on this site constitute legal advice?', 'No. Articles and descriptions on this site are general legal information and practical notes. They are not legal advice for any specific matter and do not predict the outcome of any matter.'],
+  ['Does this site provide online or automated legal consultation?', 'No. This site has no automated Q&A and provides no legal advice online. All replies are made by Tong Yue personally.'],
+  ['How can licensing information be checked?', 'Lawyer licensing information can be verified through official judicial administration channels. The lawyer profile on the Zhejiang Jindao Law Firm website may also be consulted.'],
 ];
 
 function postHref(lang, slug) {
@@ -23,9 +50,9 @@ export async function buildLlmsTxt(env, full = false) {
 
   lines.push('# 童越 律师 / Tong Yue, Attorney-at-Law');
   lines.push('');
-  lines.push('> 童越是浙江金道律师事务所律师，执业于杭州，英国女王大学国际商法硕士。主要办理涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承事务，并以中英文发布一般性实务笔记。本站内容不构成法律意见。');
+  lines.push('> 童越是浙江金道律师事务所律师，执业于杭州，英国女王大学国际商法硕士。主要办理涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承事务，并以中英文发布涵盖商事合同风控与企业出海项目的深度实务笔记。本站内容不构成法律意见。');
   lines.push('');
-  lines.push('Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou, with an LL.M. in International Commercial Law. The practice covers cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance. Website articles are general information, not legal advice.');
+  lines.push('Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou, with an LL.M. in International Commercial Law. The practice covers cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance, with bilingual monographs extending to commercial contracts and outbound project risk. Website articles are general information, not legal advice.');
   lines.push('');
   lines.push('## 身份信息 / Identity');
   lines.push(`- 姓名 / Name: ${SITE.lawyer.zh} / ${SITE.lawyer.en}`);
@@ -55,8 +82,17 @@ export async function buildLlmsTxt(env, full = false) {
   lines.push(`- [English RSS](${PRIMARY_ORIGIN}/en/rss.xml)`);
   lines.push(`- [Sitemap](${PRIMARY_ORIGIN}/sitemap.xml)`);
   lines.push('');
-  lines.push('## 常见问题 / FAQ');
+  lines.push('## 业务领域 / Practice areas');
+  for (const [name, desc] of PRACTICE_ZH) lines.push(`- ${name}: ${desc}`);
+  lines.push('');
+  lines.push('## 专题系列 / Thematic series');
+  for (const [zhName, enName, desc] of SERIES_LIST) lines.push(`- ${zhName} / ${enName}: ${desc}`);
+  lines.push('');
+  lines.push('## 常见问题（中文）');
   for (const [q, a] of FAQ_ZH) lines.push(`- ${q} ${a}`);
+  lines.push('');
+  lines.push('## FAQ (English)');
+  for (const [q, a] of FAQ_EN) lines.push(`- ${q} ${a}`);
   lines.push('');
   lines.push('## 中文文章 / Mandarin articles');
   appendPosts(lines, zhPosts, 'zh', full);
@@ -81,7 +117,11 @@ function appendPosts(lines, posts, lang, full) {
     lines.push(`- [${sec.title}](${url}) (${date}): ${sec.description || ''}`);
     if (full) {
       const text = stripMarkdown(sec.body);
-      if (text) lines.push(`  ${text}`);
+      if (text) {
+        lines.push('');
+        lines.push(text);
+        lines.push('');
+      }
     }
   }
 }

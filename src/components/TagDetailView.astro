@@ -23,11 +23,12 @@ const heading = TG.tagHeading.replace('{tag}', tag);
   pageClass="tag-detail"
   pageType="collection"
   noindex={!isIndexableTag(posts.length)}
+  robots={isIndexableTag(posts.length) ? undefined : 'noindex, follow'}
   canonicalPath={tagPath(lang, tag)}
   switchLangHref={pathFor(otherLang(lang), 'tags')}
   breadcrumbs={[
     { name: t[lang].nav.home, path: pathFor(lang, 'home') },
-    { name: t[lang].blog.title, path: pathFor(lang, 'blog') },
+    { name: TG.title, path: pathFor(lang, 'tags') },
     { name: heading, path: tagPath(lang, tag) },
   ]}
 >

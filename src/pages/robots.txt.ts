@@ -35,13 +35,22 @@ export function GET(context: APIContext) {
 
   const sitemap = canonicalAbsoluteUrl(withBase('/sitemap.xml'), context.site);
   const llms = canonicalAbsoluteUrl(withBase('/llms.txt'), context.site);
+  const allowMedia = `Allow: ${withBase('/api/media/')}`;
   const blocks = [
     'User-agent: *',
     'Allow: /',
+    allowMedia,
     `Disallow: ${withBase('/admin/')}`,
     `Disallow: ${withBase('/api/')}`,
     '',
-    ...AI_AGENTS.flatMap((agent) => [`User-agent: ${agent}`, 'Allow: /', `Disallow: ${withBase('/admin/')}`, `Disallow: ${withBase('/api/')}`, '']),
+    ...AI_AGENTS.flatMap((agent) => [
+      `User-agent: ${agent}`,
+      'Allow: /',
+      allowMedia,
+      `Disallow: ${withBase('/admin/')}`,
+      `Disallow: ${withBase('/api/')}`,
+      '',
+    ]),
     `Sitemap: ${sitemap}`,
     `LLMs-Txt: ${llms}`,
     '',
