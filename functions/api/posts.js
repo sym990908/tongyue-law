@@ -7,6 +7,7 @@ import { auditPostCompliance } from '../_lib/compliance.js';
 import { BUILTIN_POSTS } from '../_lib/builtin-posts.js';
 import { CATEGORY_KEYS, getKvPost, getMergedPosts, hasLangContent, normalizeSlug } from '../_lib/store.js';
 import { translateZhToEn } from '../_lib/translate.js';
+import { postIndexUrls, scheduleIndexNow } from '../_lib/indexnow.js';
 
 function cleanTags(raw) {
   if (Array.isArray(raw)) {
@@ -31,7 +32,7 @@ function cleanLangSection(raw) {
   };
 }
 
-async function runBackgroundTranslation(env, slug, zh) {
+async function runBackgroundTranslation(env, slug, zh, request) {
   try {
     const { en, complianceIssues } = await translateZhToEn(zh, env);
     const latest = await getKvPost(env, slug);
@@ -43,6 +44,9 @@ async function runBackgroundTranslation(env, slug, zh) {
     latest.translationError = complianceIssues.length ? `译文含待确认用词：${complianceIssues.join('；')}` : '';
     latest.translatedAt = new Date().toISOString();
     await env.MESSAGES.put(`post:${slug}`, JSON.stringify(latest));
+    if (request && !latest.draft) {
+      await scheduleIndexNow(request, null, postIndexUrls(slug, { zh: hasLangContent(latest, 'zh'), en: hasLangContent(latest, 'en') }));
+    }
   } catch (err) {
     const latest = await getKvPost(env, slug);
     if (!latest || latest.deleted) return;
@@ -163,10 +167,21 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
 
   if (shouldAutoTranslate) {
-    const job = runBackgroundTranslation(env, slug, zh);
+    const job = runBackgroundTranslation(env, slug, zh, request);
     if (typeof waitUntil === 'function') waitUntil(job);
     else await job;
   }
+
+  const pingUrls = [];
+  if (!draft) {
+    pingUrls.push(...postIndexUrls(slug, { zh: hasZh, en: hasEn }));
+  } else if (existing && !existing.deleted && !existing.draft) {
+    pingUrls.push(...postIndexUrls(slug, { zh: true, en: true }));
+  }
+  if (prevSlug && prevSlug !== slug) {
+    pingUrls.push(...postIndexUrls(prevSlug, { zh: true, en: true }));
+  }
+  if (pingUrls.length) scheduleIndexNow(request, waitUntil, pingUrls);
 
   return json({
     ok: true,
@@ -176,7 +191,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   });
 }
 
-export async function onRequestDelete({ request, env }) {
+export async function onRequestDelete({ request, env, waitUntil }) {
   if (!(await isAuthorized(request, env))) return json({ ok: false, code: 'unauthorized' }, 401);
   if (!env.MESSAGES) return json({ ok: false, code: 'storage_unavailable' }, 503);
 
@@ -189,5 +204,6 @@ export async function onRequestDelete({ request, env }) {
   } else {
     await env.MESSAGES.delete(`post:${slug}`);
   }
+  scheduleIndexNow(request, waitUntil, postIndexUrls(slug, { zh: true, en: true }));
   return json({ ok: true, slug });
 }

@@ -10,6 +10,7 @@ import {
   readingMinutes,
   tagSlug,
 } from './store.js';
+import { PRIMARY_ORIGIN, articleJsonLd, collectionJsonLd } from './seo.js';
 
 const SITE = {
   name: { zh: '童越 律师', en: 'Tong Yue, Attorney-at-Law' },
@@ -24,6 +25,7 @@ const SITE = {
   email: 'tongyue@zjblf.com',
   firmPhone: '+86 571 8700 6666',
   firmPhoneHref: 'tel:+8657187006666',
+  profileUrl: 'https://www.zjblf.com/index.php/lawyer-info.html?id=238',
   year: 2026,
 };
 
@@ -59,6 +61,7 @@ const COPY = {
     ctaTitle: '有具体事务需要沟通？',
     ctaText: '文章无法替代针对个案的核查。如需讨论具体情况，请先留言预约，律师本人将在工作时间内回复。',
     ctaBtn: '咨询预约',
+    profileLink: '律所官网律师页面',
     tagHeading: '标签：{tag}',
     postCount: '共 {n} 篇文章',
     backToTags: '查看全部分类与标签',
@@ -69,6 +72,7 @@ const COPY = {
       emailLabel: '邮箱',
       firmPhoneLabel: '律所总机',
       privacy: '法律声明与隐私政策',
+      faq: '常见问题',
       rss: 'RSS 订阅',
       rights: '童越 律师',
       disclaimer:
@@ -110,6 +114,7 @@ const COPY = {
     ctaText:
       'General articles cannot replace reviewing your actual facts. Please leave a message first; the lawyer will personally reply during business hours.',
     ctaBtn: 'Book a Consultation',
+    profileLink: 'Profile on the firm’s website',
     tagHeading: 'Tag: {tag}',
     postCount: '{n} article(s)',
     backToTags: 'All categories & tags',
@@ -120,6 +125,7 @@ const COPY = {
       emailLabel: 'Email',
       firmPhoneLabel: 'Firm switchboard',
       privacy: 'Legal Notice & Privacy Policy',
+      faq: 'FAQ',
       rss: 'RSS Feed',
       rights: 'Tong Yue',
       disclaimer:
@@ -225,9 +231,11 @@ function renderShell({ lang, title, description, canonicalUrl, zhUrl, enUrl, swi
       return `<li><a href="${pageHref(lang, k)}"${cur}${cls}>${escHtml(C.nav[k])}</a></li>`;
     })
     .join('');
-  const origin = new URL(canonicalUrl).origin;
-  const portraitUrl = `${origin}/assets/portrait.jpg`;
+  const shareImage = `${PRIMARY_ORIGIN}/assets/og-cover.png`;
   const F = C.footer;
+  const robots = noindex
+    ? '<meta name="robots" content="noindex, nofollow" />'
+    : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />';
 
   return `<!doctype html>
 <html lang="${C.htmlLang}">
@@ -236,24 +244,35 @@ function renderShell({ lang, title, description, canonicalUrl, zhUrl, enUrl, swi
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escHtml(title)}</title>
   <meta name="description" content="${escHtml(description)}" />
-  ${noindex ? '<meta name="robots" content="noindex" />' : ''}
+  <meta name="author" content="${escHtml(SITE.lawyer[lang])}" />
+  ${robots}
   <link rel="canonical" href="${escHtml(canonicalUrl)}" />
   ${zhUrl ? `<link rel="alternate" hreflang="zh-CN" href="${escHtml(zhUrl)}" />` : ''}
   ${enUrl ? `<link rel="alternate" hreflang="en" href="${escHtml(enUrl)}" />` : ''}
   ${zhUrl ? `<link rel="alternate" hreflang="x-default" href="${escHtml(zhUrl)}" />` : ''}
   <link rel="alternate" type="application/rss+xml" title="${escHtml(SITE.name.zh)} RSS" href="/rss.xml" />
   <link rel="alternate" type="application/rss+xml" title="${escHtml(SITE.name.en)} RSS" href="/en/rss.xml" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
   <meta property="og:type" content="${ogType || 'website'}" />
+  <meta property="og:site_name" content="${escHtml(SITE.name[lang])}" />
   <meta property="og:title" content="${escHtml(title)}" />
   <meta property="og:description" content="${escHtml(description)}" />
   <meta property="og:url" content="${escHtml(canonicalUrl)}" />
-  <meta property="og:image" content="${escHtml(portraitUrl)}" />
+  <meta property="og:image" content="${escHtml(shareImage)}" />
+  <meta property="og:image:alt" content="${escHtml(SITE.name[lang])}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="${C.ogLocale}" />
+  <meta property="og:locale:alternate" content="${lang === 'zh' ? 'en_US' : 'zh_CN'}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escHtml(title)}" />
+  <meta name="twitter:description" content="${escHtml(description)}" />
+  <meta name="twitter:image" content="${escHtml(shareImage)}" />
   <meta name="theme-color" content="#1f3a5a" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261221-6" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261223-2" />
   <noscript><link rel="stylesheet" href="/assets/noscript.css" /></noscript>
-  <script defer src="/assets/main.js?v=20261221-6"></script>
+  <script defer src="/assets/main.js?v=20261223-2"></script>
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body class="page-${escHtml(pageClass)}">
@@ -292,6 +311,10 @@ function renderShell({ lang, title, description, canonicalUrl, zhUrl, enUrl, swi
         <p>
           <a href="${pageHref(lang, 'privacy')}">${escHtml(F.privacy)}</a>
           <span aria-hidden="true"> · </span>
+          <a href="${SITE.profileUrl}" rel="me noopener noreferrer" target="_blank">${escHtml(C.profileLink)}</a>
+          <span aria-hidden="true"> · </span>
+          <a href="${pageHref(lang, 'faq')}">${escHtml(F.faq)}</a>
+          <span aria-hidden="true"> · </span>
           <a href="${lang === 'zh' ? '/rss.xml' : '/en/rss.xml'}">${escHtml(F.rss)}</a>
           <span aria-hidden="true"> · </span>
           © ${SITE.year} ${escHtml(F.rights)} · ${escHtml(SITE.firm[lang])}
@@ -319,9 +342,9 @@ export function renderArticlePage({ post, lang, allLangPosts, origin }) {
   const older = idx >= 0 && idx < allLangPosts.length - 1 ? allLangPosts[idx + 1] : null;
 
   const curHref = postHref(lang, post.slug);
-  const canonicalUrl = `${origin}${curHref}`;
-  const zhUrl = lang === 'zh' ? canonicalUrl : hasOther ? `${origin}${postHref('zh', post.slug)}` : '';
-  const enUrl = lang === 'en' ? canonicalUrl : hasOther ? `${origin}${postHref('en', post.slug)}` : '';
+  const canonicalUrl = `${PRIMARY_ORIGIN}${curHref}`;
+  const zhUrl = lang === 'zh' ? canonicalUrl : hasOther ? `${PRIMARY_ORIGIN}${postHref('zh', post.slug)}` : '';
+  const enUrl = lang === 'en' ? canonicalUrl : hasOther ? `${PRIMARY_ORIGIN}${postHref('en', post.slug)}` : '';
   const switchHref = hasOther ? postHref(other, post.slug) : pageHref(other, 'blog');
 
   const tocHtml = headings.length
@@ -349,42 +372,30 @@ export function renderArticlePage({ post, lang, allLangPosts, origin }) {
         }</nav>`
       : '';
 
-  const personLd = {
-    '@type': 'Person',
-    name: SITE.lawyer[lang],
-    alternateName: SITE.lawyer[other],
-    jobTitle: lang === 'zh' ? '律师' : 'Lawyer',
-    image: `${origin}/assets/portrait.jpg`,
-    email: `mailto:${SITE.email}`,
-    telephone: '+86-178-5510-3428',
-    worksFor: {
-      '@type': 'LegalService',
-      name: SITE.firm[lang],
-      telephone: '+86-571-8700-6666',
-      address: SITE.firmAddress[lang],
-    },
-    knowsLanguage: ['zh', 'en'],
-  };
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: sec.title,
+  const jsonLd = articleJsonLd({
+    lang,
+    title: sec.title,
     description: sec.description || '',
-    inLanguage: C.htmlLang,
-    datePublished: `${String(post.pubDate || '').slice(0, 10)}T00:00:00.000Z`,
-    ...(post.updatedDate ? { dateModified: `${String(post.updatedDate).slice(0, 10)}T00:00:00.000Z` } : {}),
-    url: canonicalUrl,
-    image: `${origin}/assets/portrait.jpg`,
-    author: personLd,
-    publisher: personLd,
-  };
+    canonicalUrl,
+    pubDate: post.pubDate,
+    updatedDate: post.updatedDate,
+    tags,
+    category: catLabel,
+    crumbs: [
+      { name: C.nav.home, item: `${PRIMARY_ORIGIN}${pageHref(lang, 'home')}` },
+      { name: C.nav.blog, item: `${PRIMARY_ORIGIN}${pageHref(lang, 'blog')}` },
+      { name: sec.title, item: canonicalUrl },
+    ],
+  });
 
-  const bodyHtml = `<article>
+  const crumbHtml = `<nav class="breadcrumb wrap" aria-label="${lang === 'zh' ? '面包屑导航' : 'Breadcrumb'}"><ol><li><a href="${pageHref(lang, 'home')}">${escHtml(C.nav.home)}</a></li><li><a href="${pageHref(lang, 'blog')}">${escHtml(C.nav.blog)}</a></li><li><span aria-current="page">${escHtml(sec.title)}</span></li></ol></nav>`;
+
+  const bodyHtml = `${crumbHtml}<article>
     <header class="article-head">
       <div class="wrap">
         <div class="article-meta">
           <a class="post-cat" href="${catUrl}">${escHtml(catLabel)}</a>
+          <span>${escHtml(SITE.name[lang])}</span>
           ${post.draft ? `<span class="draft-badge">${escHtml(C.draftBadge)}</span>` : ''}
           <span>${escHtml(C.published)} <time datetime="${escHtml(String(post.pubDate || '').slice(0, 10))}">${escHtml(formatDate(post.pubDate, lang))}</time></span>
           ${post.updatedDate ? `<span>· ${escHtml(C.updated)} <time datetime="${escHtml(String(post.updatedDate).slice(0, 10))}">${escHtml(formatDate(post.updatedDate, lang))}</time></span>` : ''}
@@ -413,6 +424,7 @@ export function renderArticlePage({ post, lang, allLangPosts, origin }) {
               <p>${escHtml(C.authorBio)}</p>
               <div class="author-links">
                 <a href="${pageHref(lang, 'about')}">${escHtml(C.nav.about)}</a>
+                <a href="${SITE.profileUrl}" rel="me noopener noreferrer" target="_blank">${escHtml(C.profileLink)}</a>
                 <a href="${pageHref(lang, 'contact')}">${escHtml(C.nav.contact)}</a>
                 <a href="${pageHref(lang, 'blog')}">${escHtml(C.backToBlog)}</a>
               </div>
@@ -452,8 +464,10 @@ export function renderTagPage({ lang, tagLabel, posts, origin }) {
   const C = COPY[lang];
   const other = lang === 'zh' ? 'en' : 'zh';
   const heading = C.tagHeading.replace('{tag}', tagLabel);
-  const canonicalUrl = `${origin}${tagHref(lang, tagLabel)}`;
-  const bodyHtml = `<section class="page-head">
+  const canonicalUrl = `${PRIMARY_ORIGIN}${tagHref(lang, tagLabel)}`;
+  const description = lang === 'zh' ? `童越律师博客中标签为「${tagLabel}」的文章列表。` : `Articles by Tong Yue tagged “${tagLabel}”.`;
+  const crumbHtml = `<nav class="breadcrumb wrap" aria-label="${lang === 'zh' ? '面包屑导航' : 'Breadcrumb'}"><ol><li><a href="${pageHref(lang, 'home')}">${escHtml(C.nav.home)}</a></li><li><a href="${pageHref(lang, 'blog')}">${escHtml(C.nav.blog)}</a></li><li><span aria-current="page">${escHtml(heading)}</span></li></ol></nav>`;
+  const bodyHtml = `${crumbHtml}<section class="page-head">
     <div class="wrap">
       <h1>${escHtml(heading)}</h1>
       <p class="lead">${escHtml(C.postCount.replace('{n}', String(posts.length)))} · <a href="${pageHref(lang, 'tags')}">${escHtml(C.backToTags)}</a></p>
@@ -465,23 +479,29 @@ export function renderTagPage({ lang, tagLabel, posts, origin }) {
     </div>
   </section>`;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: heading,
-    url: canonicalUrl,
-  };
+  const jsonLd = collectionJsonLd({
+    lang,
+    title: heading,
+    description,
+    canonicalUrl,
+    crumbs: [
+      { name: C.nav.home, item: `${PRIMARY_ORIGIN}${pageHref(lang, 'home')}` },
+      { name: C.nav.blog, item: `${PRIMARY_ORIGIN}${pageHref(lang, 'blog')}` },
+      { name: heading, item: canonicalUrl },
+    ],
+  });
 
   return renderShell({
     lang,
     title: `${heading}｜${SITE.name[lang]}`,
-    description: heading,
+    description,
     canonicalUrl,
     switchHref: pageHref(other, 'tags'),
     activeNav: 'blog',
     pageClass: 'tag-detail',
     jsonLd,
     bodyHtml,
+    noindex: posts.length < 2,
   });
 }
 
@@ -490,7 +510,7 @@ export function renderRssXml({ lang, posts, origin }) {
   const items = posts
     .map((p) => {
       const sec = p[lang];
-      const link = `${origin}${postHref(lang, p.slug)}`;
+      const link = `${PRIMARY_ORIGIN}${postHref(lang, p.slug)}`;
       const pubDate = new Date(`${String(p.pubDate || '').slice(0, 10)}T00:00:00Z`).toUTCString();
       return `    <item>
       <title>${escHtml(sec.title)}</title>
@@ -507,7 +527,7 @@ export function renderRssXml({ lang, posts, origin }) {
   <channel>
     <title>${escHtml(C.rssTitle)}</title>
     <description>${escHtml(C.rssDesc)}</description>
-    <link>${escHtml(`${origin}${pageHref(lang, 'home')}`)}</link>
+    <link>${escHtml(`${PRIMARY_ORIGIN}${pageHref(lang, 'home')}`)}</link>
     <language>${C.htmlLang}</language>
 ${items}
   </channel>

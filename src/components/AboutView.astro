@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site, t, type Lang } from '../data/site';
 import { pathFor, withBase } from '../utils/blog';
+import { defaultCrumbs } from '../utils/seo';
 
 export interface Props {
   lang: Lang;
@@ -18,9 +19,11 @@ const A = t[lang].about;
   activeNav="about"
   pageClass="about"
   ogType="profile"
+  pageType="profile"
   canonicalPath={pathFor(lang, 'about')}
   zhAlternatePath={pathFor('zh', 'about')}
   enAlternatePath={pathFor('en', 'about')}
+  breadcrumbs={defaultCrumbs(lang, A.title, pathFor(lang, 'about'))}
 >
   <section class="page-head">
     <div class="wrap">
@@ -58,7 +61,7 @@ const A = t[lang].about;
           </div>
         </div>
         <p class="fineprint">
-          <a href={site.profileUrl} rel="noopener noreferrer" target="_blank">{A.profileLink} ↗</a>
+          <a href={site.profileUrl} rel="me noopener noreferrer" target="_blank">{A.profileLink} ↗</a>
         </p>
       </div>
     </div>

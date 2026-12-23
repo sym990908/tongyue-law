@@ -40,6 +40,7 @@ const CORE_PAGES = [
   'tags/index.html',
   'practice/index.html',
   'about/index.html',
+  'faq/index.html',
   'contact/index.html',
   'privacy/index.html',
 ];
@@ -168,6 +169,63 @@ try {
 } catch {
   errors.push('dist/pagefind/pagefind.js: missing search index (run pagefind after astro build)');
 }
+
+async function readDist(rel) {
+  try {
+    return await readFile(join(DIST, rel), 'utf8');
+  } catch {
+    errors.push(`${rel}: missing`);
+    return '';
+  }
+}
+
+const robots = await readDist('robots.txt');
+if (robots && !robots.includes('Sitemap:')) errors.push('robots.txt: missing Sitemap');
+if (robots && !robots.includes('GPTBot')) errors.push('robots.txt: missing GPTBot allow rule');
+if (robots && !robots.includes('OAI-SearchBot')) errors.push('robots.txt: missing OAI-SearchBot allow rule');
+if (robots && !robots.includes('Disallow: /admin/')) errors.push('robots.txt: missing admin disallow');
+
+const sitemap = await readDist('sitemap.xml');
+if (sitemap && !sitemap.includes('<lastmod>')) errors.push('sitemap.xml: missing lastmod');
+if (sitemap && !sitemap.includes('/faq/')) errors.push('sitemap.xml: missing FAQ URL');
+if (sitemap && !sitemap.includes('hreflang="zh-CN"')) errors.push('sitemap.xml: missing hreflang');
+if (sitemap) {
+  const tagLocs = [...sitemap.matchAll(/<loc>https:\/\/tongyue-law\.pages\.dev\/(?:en\/)?tags\/[^<]+<\/loc>/g)];
+  if (tagLocs.length > 20) errors.push(`sitemap.xml: too many tag URLs (${tagLocs.length}); thin tags should be omitted`);
+}
+
+try {
+  await access(join(DIST, 'tongyue-law-indexnow-7f3c9a2e1b84.txt'));
+} catch {
+  errors.push('IndexNow key file missing');
+}
+
+const llms = await readDist('llms.txt');
+if (llms && !llms.includes('童越') ) errors.push('llms.txt: missing lawyer name');
+if (llms && !llms.includes('Tong Yue')) errors.push('llms.txt: missing English name');
+if (llms && !llms.includes('浙江金道律师事务所')) errors.push('llms.txt: missing firm name');
+
+const llmsFull = await readDist('llms-full.txt');
+if (llmsFull && llmsFull.length < llms.length) errors.push('llms-full.txt: shorter than llms.txt');
+
+try {
+  await access(join(DIST, 'assets', 'og-cover.png'));
+} catch {
+  errors.push('dist/assets/og-cover.png: missing Open Graph image');
+}
+
+const homeHtml = await readDist('index.html');
+if (homeHtml && !homeHtml.includes('application/ld+json')) errors.push('index.html: missing JSON-LD');
+if (homeHtml && !homeHtml.includes('og-cover.png')) errors.push('index.html: missing OG cover image');
+if (homeHtml && !homeHtml.includes('杭州')) errors.push('index.html: missing location Hangzhou');
+if (homeHtml && !homeHtml.includes('https://tongyue-law.pages.dev/')) errors.push('index.html: missing primary canonical host');
+if (homeHtml && !homeHtml.includes('https://www.zjblf.com/index.php/lawyer-info.html?id=238')) {
+  errors.push('index.html: missing firm profile link');
+}
+
+const aboutHtml = await readDist('about/index.html');
+if (aboutHtml && !aboutHtml.includes('"ProfilePage"')) errors.push('about/index.html: missing ProfilePage JSON-LD');
+if (aboutHtml && !aboutHtml.includes('https://tongyue-law.pages.dev/#person')) errors.push('about/index.html: missing Person @id');
 
 // Check bilingual blog post translationKey parity for published posts
 async function listKeys(lang) {

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, t, type Lang } from '../data/site';
 import { pathFor, withBase } from '../utils/blog';
+import { defaultCrumbs } from '../utils/seo';
 
 export interface Props {
   lang: Lang;
@@ -18,9 +19,11 @@ const consentHtml = F.consent.replace('{privacy}', pathFor(lang, 'privacy'));
   description={t[lang].descriptions.contact}
   activeNav="contact"
   pageClass="contact"
+  pageType="contact"
   canonicalPath={pathFor(lang, 'contact')}
   zhAlternatePath={pathFor('zh', 'contact')}
   enAlternatePath={pathFor('en', 'contact')}
+  breadcrumbs={defaultCrumbs(lang, C.title, pathFor(lang, 'contact'))}
 >
   <section class="page-head">
     <div class="wrap">

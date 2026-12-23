@@ -4,7 +4,9 @@
 
 - 主站 / Live (Cloudflare Pages): https://tongyue-law.pages.dev
 - 在线写作与留言后台 / Owner Studio: https://tongyue-law.pages.dev/admin/
-- 镜像 / Mirror (GitHub Pages): https://sym990908.github.io/tongyue-law/
+- 镜像 / Mirror (GitHub Pages): https://sym990908.github.io/tongyue-law/ （canonical 与跳转均指向主站）
+- 检索辅助 / Discovery: `/sitemap.xml` · `/robots.txt` · `/llms.txt` · `/llms-full.txt` · `/faq/`
+- IndexNow 密钥 / IndexNow key: `/tongyue-law-indexnow-7f3c9a2e1b84.txt`
 
 ## 日常在线写博客（推荐）
 

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { t, type Lang } from '../data/site';
 import { collectCategories, collectSeries, getPostsByLang, pathFor, rssPath, withBase } from '../utils/blog';
+import { defaultCrumbs } from '../utils/seo';
 
 export interface Props {
   lang: Lang;
@@ -20,9 +21,11 @@ const seriesList = collectSeries(posts, lang);
   description={t[lang].descriptions.blog}
   activeNav="blog"
   pageClass="blog"
+  pageType="collection"
   canonicalPath={pathFor(lang, 'blog')}
   zhAlternatePath={pathFor('zh', 'blog')}
   enAlternatePath={pathFor('en', 'blog')}
+  breadcrumbs={defaultCrumbs(lang, B.title, pathFor(lang, 'blog'))}
 >
   <section class="page-head">
     <div class="wrap">

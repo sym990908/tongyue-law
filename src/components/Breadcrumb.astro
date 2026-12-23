@@ -1,0 +1,26 @@
+---
+import { t, type Lang } from '../data/site';
+import type { Crumb } from '../utils/seo';
+
+export interface Props {
+  lang: Lang;
+  items: Crumb[];
+}
+
+const { lang, items } = Astro.props;
+---
+{items.length > 1 && (
+  <nav class="breadcrumb wrap" aria-label={lang === 'zh' ? '面包屑导航' : 'Breadcrumb'}>
+    <ol>
+      {items.map((item, index) => (
+        <li>
+          {index === items.length - 1 ? (
+            <span aria-current="page">{item.name}</span>
+          ) : (
+            <a href={item.path}>{item.name}</a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

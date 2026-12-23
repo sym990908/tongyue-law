@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { t, type Lang } from '../data/site';
 import { collectCategories, collectTags, getPostsByLang, pathFor, tagPath } from '../utils/blog';
+import { defaultCrumbs } from '../utils/seo';
 
 export interface Props {
   lang: Lang;
@@ -19,9 +20,11 @@ const tags = collectTags(posts);
   description={t[lang].descriptions.tags}
   activeNav="blog"
   pageClass="tags"
+  pageType="collection"
   canonicalPath={pathFor(lang, 'tags')}
   zhAlternatePath={pathFor('zh', 'tags')}
   enAlternatePath={pathFor('en', 'tags')}
+  breadcrumbs={defaultCrumbs(lang, TG.title, pathFor(lang, 'tags'))}
 >
   <section class="page-head">
     <div class="wrap">

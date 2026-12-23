@@ -1,8 +1,19 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import { site, t, type Lang, type StaticPageKey } from '../data/site';
-import { absoluteUrl, otherLang, pathFor, rssPath, withBase } from '../utils/blog';
+import { canonicalAbsoluteUrl, isMirrorBuild, otherLang, pathFor, rssPath, withBase } from '../utils/blog';
+import {
+  buildJsonLd,
+  htmlLang as htmlLangOf,
+  ogImageUrl,
+  ogLocale as ogLocaleOf,
+  portraitUrl as portraitAbs,
+  type ArticleSeo,
+  type Crumb,
+  type FaqItem,
+} from '../utils/seo';
 
 export interface Props {
   lang: Lang;
@@ -16,11 +27,10 @@ export interface Props {
   enAlternatePath?: string;
   switchLangHref?: string;
   ogType?: 'website' | 'profile' | 'article';
-  articleMeta?: {
-    pubDate: Date;
-    updatedDate?: Date;
-    headline: string;
-  };
+  pageType?: 'website' | 'profile' | 'article' | 'faq' | 'collection' | 'contact';
+  articleMeta?: ArticleSeo;
+  breadcrumbs?: Crumb[];
+  faqItems?: FaqItem[];
 }
 
 const {
@@ -35,87 +45,95 @@ const {
   enAlternatePath,
   switchLangHref,
   ogType = 'website',
+  pageType,
   articleMeta,
+  breadcrumbs,
+  faqItems,
 } = Astro.props;
 
-const htmlLang = lang === 'zh' ? 'zh-CN' : 'en';
-const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
+const htmlLang = htmlLangOf(lang);
+const ogLocale = ogLocaleOf(lang);
 const currentPath = canonicalPath || Astro.url.pathname;
-const canonicalUrl = absoluteUrl(currentPath, Astro.site);
-const zhUrl = zhAlternatePath ? absoluteUrl(zhAlternatePath, Astro.site) : undefined;
-const enUrl = enAlternatePath ? absoluteUrl(enAlternatePath, Astro.site) : undefined;
-const portraitUrl = absoluteUrl(withBase('/assets/portrait.jpg'), Astro.site);
+const canonicalUrl = canonicalAbsoluteUrl(currentPath, Astro.site);
+const zhUrl = zhAlternatePath ? canonicalAbsoluteUrl(zhAlternatePath, Astro.site) : undefined;
+const enUrl = enAlternatePath ? canonicalAbsoluteUrl(enAlternatePath, Astro.site) : undefined;
+const portraitUrl = portraitAbs(Astro.site);
+const shareImage = ogImageUrl(Astro.site);
+const mirrorBuild = isMirrorBuild();
+const robotsNoindex = noindex || mirrorBuild;
+const resolvedPageType = pageType || (articleMeta ? 'article' : ogType === 'profile' ? 'profile' : 'website');
 
-const personLd = {
-  '@type': 'Person',
-  name: site.lawyer[lang],
-  alternateName: site.lawyer[otherLang(lang)],
-  jobTitle: lang === 'zh' ? '律师' : 'Lawyer',
-  image: portraitUrl,
-  email: `mailto:${site.email}`,
-  telephone: '+86-178-5510-3428',
-  worksFor: {
-    '@type': 'LegalService',
-    name: site.firm[lang],
-    telephone: '+86-571-8700-6666',
-    address: site.firmAddress[lang],
-  },
-  knowsLanguage: ['zh', 'en'],
-};
-
-const jsonLd = articleMeta
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: articleMeta.headline,
-      description,
-      inLanguage: htmlLang,
-      datePublished: articleMeta.pubDate.toISOString(),
-      ...(articleMeta.updatedDate ? { dateModified: articleMeta.updatedDate.toISOString() } : {}),
-      url: canonicalUrl,
-      image: portraitUrl,
-      author: personLd,
-      publisher: personLd,
-    }
-  : {
-      '@context': 'https://schema.org',
-      ...personLd,
-      url: canonicalUrl,
-    };
+const jsonLd = buildJsonLd({
+  lang,
+  title,
+  description,
+  canonicalUrl,
+  pageType: resolvedPageType,
+  articleMeta,
+  breadcrumbs,
+  faqItems,
+  siteOrigin: Astro.site,
+});
 
 const fallbackSwitch = switchLangHref || pathFor(otherLang(lang), activeNav || 'home');
-const assetV = '20261221-6';
+const assetV = '20261223-2';
 ---
 <!doctype html>
-<html lang={htmlLang}>
+<html lang={htmlLang} data-primary-url={mirrorBuild ? canonicalUrl : undefined}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="author" content={site.lawyer[lang]} />
+  {robotsNoindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+  {mirrorBuild && <meta http-equiv="refresh" content={`0;url=${canonicalUrl}`} />}
   <link rel="canonical" href={canonicalUrl} />
   {zhUrl && <link rel="alternate" hreflang="zh-CN" href={zhUrl} />}
   {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
   {zhUrl && <link rel="alternate" hreflang="x-default" href={zhUrl} />}
   <link rel="alternate" type="application/rss+xml" title={`${site.name.zh} RSS`} href={rssPath('zh')} />
   <link rel="alternate" type="application/rss+xml" title={`${site.name.en} RSS`} href={rssPath('en')} />
+  <link rel="alternate" type="text/plain" title="llms.txt" href={withBase('/llms.txt')} />
   <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content={site.name[lang]} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
-  <meta property="og:image" content={portraitUrl} />
+  <meta property="og:image" content={shareImage} />
+  <meta property="og:image:alt" content={site.name[lang]} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content={ogLocale} />
+  <meta property="og:locale:alternate" content={lang === 'zh' ? 'en_US' : 'zh_CN'} />
+  {articleMeta && <meta property="article:published_time" content={articleMeta.pubDate.toISOString()} />}
+  {articleMeta?.updatedDate && <meta property="article:modified_time" content={articleMeta.updatedDate.toISOString()} />}
+  {articleMeta && <meta property="article:author" content={canonicalAbsoluteUrl(pathFor(lang, 'about'), Astro.site)} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={shareImage} />
+  <meta name="twitter:image:alt" content={site.name[lang]} />
   <meta name="theme-color" content="#1f3a5a" />
   <link rel="icon" href={withBase('/assets/favicon.svg')} type="image/svg+xml" />
+  <link rel="apple-touch-icon" href={portraitUrl} />
   <link rel="stylesheet" href={withBase(`/assets/site.css?v=${assetV}`)} />
   <noscript><link rel="stylesheet" href={withBase('/assets/noscript.css')} /></noscript>
   <script defer src={withBase(`/assets/main.js?v=${assetV}`)}></script>
+  {mirrorBuild && <script defer src={withBase(`/assets/mirror-redirect.js?v=${assetV}`)}></script>}
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
 <body class={`page-${pageClass}`}>
+  {mirrorBuild && (
+    <noscript>
+      <p class="wrap">
+        <a href={canonicalUrl}>{lang === 'zh' ? '前往主站' : 'Continue to the primary site'}</a>
+      </p>
+    </noscript>
+  )}
   <a class="skip" href="#main">{t[lang].skip}</a>
   <Header lang={lang} activeNav={activeNav} switchLangHref={fallbackSwitch} />
+  {breadcrumbs && breadcrumbs.length > 1 && <Breadcrumb lang={lang} items={breadcrumbs} />}
   <main id="main">
     <slot />
   </main>

@@ -30,6 +30,10 @@ const C = t[lang].contact;
       <p>
         <a href={pathFor(lang, 'privacy')}>{F.privacy}</a>
         <span aria-hidden="true"> · </span>
+        <a href={site.profileUrl} rel="me noopener noreferrer" target="_blank">{t[lang].about.profileLink}</a>
+        <span aria-hidden="true"> · </span>
+        <a href={pathFor(lang, 'faq')}>{F.faq}</a>
+        <span aria-hidden="true"> · </span>
         <a href={rssPath(lang)}>{F.rss}</a>
         <span aria-hidden="true"> · </span>
         © {site.year} {F.rights} · {site.firm[lang]}

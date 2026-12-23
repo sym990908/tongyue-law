@@ -14,7 +14,7 @@ export type SeriesKey =
   | 'cross-border-family'
   | 'commercial-contracts'
   | 'outbound-investment';
-export type StaticPageKey = 'home' | 'blog' | 'tags' | 'practice' | 'about' | 'contact' | 'privacy';
+export type StaticPageKey = 'home' | 'blog' | 'tags' | 'practice' | 'about' | 'faq' | 'contact' | 'privacy';
 
 export const site = {
   name: { zh: '童越 律师', en: 'Tong Yue, Attorney-at-Law' },
@@ -24,12 +24,21 @@ export const site = {
     zh: '杭州市西湖区文二路391号西湖国际科技大厦A楼9-12楼（总所）',
     en: 'Floors 9-12, Tower A, West Lake International Technology Building, 391 Wen’er Road, Xihu District, Hangzhou, Zhejiang (Head Office)',
   },
+  locality: { zh: '杭州', en: 'Hangzhou' },
+  region: { zh: '浙江', en: 'Zhejiang' },
+  streetAddress: {
+    zh: '西湖区文二路391号西湖国际科技大厦A楼9-12楼（总所）',
+    en: 'Floors 9-12, Tower A, West Lake International Technology Building, 391 Wen’er Road, Xihu District',
+  },
   phone: '178 5510 3428',
   phoneHref: 'tel:+8617855103428',
   email: 'tongyue@zjblf.com',
   firmPhone: '+86 571 8700 6666',
   firmPhoneHref: 'tel:+8657187006666',
   profileUrl: 'https://www.zjblf.com/index.php/lawyer-info.html?id=238',
+  primaryUrl: 'https://tongyue-law.pages.dev',
+  alumniOf: { zh: '英国女王大学', en: "Queen's University Belfast" },
+  degree: { zh: '国际商法硕士', en: 'LL.M. in International Commercial Law' },
   year: 2026,
 } as const;
 
@@ -121,33 +130,36 @@ export const t = {
       contact: '咨询预约',
     },
     titles: {
-      home: '童越 律师｜个人博客与执业笔记',
+      home: '童越 律师｜杭州涉外民商事、跨境电商与家事',
       blog: '文章归档｜童越 律师',
       tags: '分类与标签｜童越 律师',
       practice: '业务领域｜童越 律师',
       about: '关于我｜童越 律师',
+      faq: '常见问题｜童越 律师',
       contact: '咨询预约｜童越 律师',
       privacy: '法律声明与隐私政策｜童越 律师',
       notFound: '页面未找到｜童越 律师',
     },
     descriptions: {
-      home: '童越，浙江金道律师事务所律师。本博客记录涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承领域的实务笔记与中英文观察。',
+      home: '童越，浙江金道律师事务所律师，执业于杭州。办理涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承事务，并以中英文发布实务笔记。',
       blog: '童越律师的中英文个人博客文章归档，涵盖涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承。',
       tags: '按分类和标签浏览童越律师的博客文章。',
-      practice: '童越律师的主要业务领域：涉外民商事与侨务法律事务、跨境电商、股权架构、婚姻家事与继承。',
-      about: '童越律师的教育背景、社会职务、执业理念与已脱敏的代表性服务经验。',
+      practice: '童越律师的主要业务领域：涉外民商事与侨务法律事务、跨境电商、股权架构、婚姻家事与继承。执业机构为浙江金道律师事务所，地点杭州。',
+      about: '童越律师的教育背景、社会职务、执业理念与已脱敏的代表性服务经验。执业于浙江金道律师事务所，地点杭州。',
+      faq: '关于童越律师执业机构、业务领域、工作语言、预约方式与网站声明的常见问题解答。',
       contact: '通过留言预约与童越律师沟通。提交留言不构成委托关系，本站不提供在线法律意见。',
       privacy: '本站法律声明与隐私政策。',
     },
     home: {
       kicker: '浙江金道律师事务所 · 律师个人博客',
       title: '童越 律师',
-      lead: '浙江金道律师事务所律师，英国女王大学国际商法硕士。在这里用中文和英文记录涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承领域的实务观察与流程梳理。',
+      lead: '浙江金道律师事务所律师，执业于杭州，英国女王大学国际商法硕士。在这里用中文和英文记录涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承领域的实务观察与流程梳理。',
       ctaPrimary: '阅读全部文章',
       ctaSecondary: '关于我',
       ctaContact: '咨询预约',
       facts: [
         { k: '执业机构', v: '浙江金道律师事务所' },
+        { k: '执业地点', v: '杭州' },
         { k: '写作方向', v: '涉外侨务 · 跨境电商 · 股权 · 家事' },
         { k: '工作语言', v: '中文 · English' },
       ],
@@ -266,6 +278,45 @@ export const t = {
         },
       ],
       footnote: '以上内容不构成对任何具体事务的法律意见，亦不构成对处理结果的承诺。',
+      faqLink: '查看常见问题',
+    },
+    faq: {
+      title: '常见问题',
+      intro: '以下问答用于说明童越律师的执业身份、业务范围与本站使用方式，便于检索与核对。内容仅为一般信息，不构成法律意见。',
+      items: [
+        {
+          q: '童越律师在哪家律师事务所执业？执业地点在哪里？',
+          a: '童越是浙江金道律师事务所律师，执业地点为杭州。律所地址为杭州市西湖区文二路391号西湖国际科技大厦A楼9-12楼（总所）。',
+        },
+        {
+          q: '童越律师主要办理哪些事务？',
+          a: '主要办理涉外民商事与侨务法律事务、跨境电商、股权架构，以及婚姻家事与继承事务。具体事务能否承办，以利益冲突审查及书面委托合同为准。',
+        },
+        {
+          q: '能否使用英文沟通和审阅文件？',
+          a: '可以。童越律师能够以中文和英文与当事人沟通、审阅法律文件，并协调境内外相关工作。',
+        },
+        {
+          q: '旅居海外的当事人如何联系和预约？',
+          a: '可通过本站咨询预约页留言，或通过电话 178 5510 3428、邮箱 tongyue@zjblf.com 联系。律师本人会在工作时间内回复。请勿在留言中填写证件号码或详细案情。',
+        },
+        {
+          q: '提交网站留言是否构成委托关系？',
+          a: '不构成。浏览本站、发送邮件或提交留言均不建立委托关系。委托关系仅在利益冲突审查通过、双方签署书面委托合同后成立。',
+        },
+        {
+          q: '本站文章是否构成法律意见？',
+          a: '不构成。本站文章及介绍仅为一般性法律信息分享与实务梳理，不构成针对具体个案的法律意见，也不预示任何事务的处理结果。',
+        },
+        {
+          q: '本站是否提供在线或自动法律咨询？',
+          a: '不提供。本站不设自动问答，不在线提供法律意见。所有回复均由童越律师本人作出。',
+        },
+        {
+          q: '如何核对律师执业信息？',
+          a: '律师执业信息可通过司法行政机关官方渠道查询核实。也可查阅浙江金道律师事务所官网的律师介绍页。',
+        },
+      ],
     },
     about: {
       title: '关于我',
@@ -378,6 +429,7 @@ export const t = {
       addressLabel: '律所地址',
       contactLabel: '联系',
       rss: 'RSS 订阅',
+      faq: '常见问题',
       disclaimer: '本站为律师个人博客与执业介绍网站，所载文章与内容仅供一般信息参考，不构成法律意见。访问本站或提交留言均不建立委托关系。本站不提供 AI 或在线法律咨询。',
       verify: '律师执业信息可通过司法行政机关官方渠道查询核实。',
       privacy: '法律声明与隐私政策',
@@ -406,33 +458,36 @@ export const t = {
       contact: 'Consultation',
     },
     titles: {
-      home: 'Tong Yue, Attorney-at-Law | Personal Blog & Practice Notes',
+      home: 'Tong Yue, Attorney-at-Law | Hangzhou Cross-border, E-commerce & Family',
       blog: 'Writing Archive | Tong Yue',
       tags: 'Categories & Tags | Tong Yue',
       practice: 'Practice Areas | Tong Yue',
       about: 'About | Tong Yue',
+      faq: 'FAQ | Tong Yue',
       contact: 'Book a Consultation | Tong Yue',
       privacy: 'Legal Notice & Privacy Policy | Tong Yue',
       notFound: 'Page Not Found | Tong Yue',
     },
     descriptions: {
-      home: 'Personal bilingual blog of Tong Yue, lawyer at Zhejiang Jindao Law Firm. Practical notes on cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
+      home: 'Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou. Practice notes in Mandarin and English on cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
       blog: 'Bilingual writing archive of Tong Yue covering cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
       tags: 'Browse articles by Tong Yue by category and tag.',
-      practice: 'Practice areas of Tong Yue: cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, family and inheritance.',
-      about: 'Education, community roles, professional approach and de-identified representative experience of Tong Yue.',
+      practice: 'Practice areas of Tong Yue: cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, family and inheritance. Zhejiang Jindao Law Firm, Hangzhou.',
+      about: 'Education, community roles, professional approach and de-identified representative experience of Tong Yue, lawyer at Zhejiang Jindao Law Firm in Hangzhou.',
+      faq: 'Answers about Tong Yue’s firm, practice areas, working languages, consultation booking and website notices.',
       contact: 'Leave a message to book a consultation with Tong Yue. Submitting a message does not create a lawyer-client relationship; no legal advice is given online.',
       privacy: 'Legal notice and privacy policy of this website.',
     },
     home: {
       kicker: 'Personal Blog · Lawyer at Zhejiang Jindao Law Firm',
       title: 'Tong Yue',
-      lead: 'Lawyer at Zhejiang Jindao Law Firm and LL.M. in International Commercial Law (Queen’s University, UK). Writing in Mandarin and English on practical procedures and observations across cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
+      lead: 'Lawyer at Zhejiang Jindao Law Firm in Hangzhou, with an LL.M. in International Commercial Law (Queen’s University, UK). Writing in Mandarin and English on practical procedures and observations across cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance.',
       ctaPrimary: 'Read All Articles',
       ctaSecondary: 'About Me',
       ctaContact: 'Book a Consultation',
       facts: [
         { k: 'Law Firm', v: 'Zhejiang Jindao Law Firm' },
+        { k: 'Location', v: 'Hangzhou' },
         { k: 'Writing Focus', v: 'Cross-border · E-commerce · Equity · Family' },
         { k: 'Languages', v: 'Mandarin · English' },
       ],
@@ -551,6 +606,45 @@ export const t = {
         },
       ],
       footnote: 'Nothing above constitutes legal advice on any specific matter or a promise of any outcome.',
+      faqLink: 'Read the FAQ',
+    },
+    faq: {
+      title: 'Frequently Asked Questions',
+      intro: 'These answers identify Tong Yue, the scope of practice and how this website may be used. They are general information only and are not legal advice.',
+      items: [
+        {
+          q: 'Which law firm does Tong Yue practise with, and where?',
+          a: 'Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou. The head-office address is Floors 9-12, Tower A, West Lake International Technology Building, 391 Wen’er Road, Xihu District, Hangzhou, Zhejiang.',
+        },
+        {
+          q: 'What matters does Tong Yue handle?',
+          a: 'The practice focuses on cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance. Whether a matter can be accepted depends on a conflict-of-interest check and a signed engagement agreement.',
+        },
+        {
+          q: 'Can communication and document review be done in English?',
+          a: 'Yes. Tong Yue communicates with clients and reviews legal documents in both Mandarin and English, and coordinates work at home and abroad.',
+        },
+        {
+          q: 'How can a client living abroad make contact?',
+          a: 'Leave a message on the consultation page, or contact by phone at 178 5510 3428 or by email at tongyue@zjblf.com. The lawyer replies personally during business hours. Please do not include ID numbers or detailed facts in the message.',
+        },
+        {
+          q: 'Does submitting a website message create a lawyer-client relationship?',
+          a: 'No. Browsing this site, sending an email or submitting a message does not create a lawyer-client relationship. Such a relationship is formed only after a conflict-of-interest check and a signed written engagement agreement.',
+        },
+        {
+          q: 'Do the articles on this site constitute legal advice?',
+          a: 'No. Articles and descriptions on this site are general legal information and practical notes. They are not legal advice for any specific matter and do not predict the outcome of any matter.',
+        },
+        {
+          q: 'Does this site provide online or automated legal consultation?',
+          a: 'No. This site has no automated Q&A and provides no legal advice online. All replies are made by Tong Yue personally.',
+        },
+        {
+          q: 'How can licensing information be checked?',
+          a: 'Lawyer licensing information can be verified through official judicial administration channels. The lawyer profile on the Zhejiang Jindao Law Firm website may also be consulted.',
+        },
+      ],
     },
     about: {
       title: 'About',
@@ -667,6 +761,7 @@ export const t = {
       addressLabel: 'Firm address',
       contactLabel: 'Contact',
       rss: 'RSS Feed',
+      faq: 'FAQ',
       disclaimer: 'This is a lawyer’s personal blog and professional website. All articles and content are general information only and are not legal advice. Visiting this site or submitting a message does not create a lawyer-client relationship. No AI or online legal consultation is provided.',
       verify: 'Lawyer licensing information can be verified through official judicial administration channels.',
       privacy: 'Legal Notice & Privacy Policy',

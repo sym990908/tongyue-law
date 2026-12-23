@@ -59,11 +59,19 @@ const pageTitle = `${post.data.title}｜${site.name[lang]}`;
   zhAlternatePath={zhPath}
   enAlternatePath={enPath}
   switchLangHref={switchHref}
+  pageType="article"
   articleMeta={{
     pubDate: post.data.pubDate,
     updatedDate: post.data.updatedDate,
     headline: post.data.title,
+    tags: post.data.tags,
+    category: catName,
   }}
+  breadcrumbs={[
+    { name: t[lang].nav.home, path: pathFor(lang, 'home') },
+    { name: B.title, path: pathFor(lang, 'blog') },
+    { name: post.data.title, path: curPath },
+  ]}
 >
   <article data-pagefind-body>
     <span class="sr-only" data-pagefind-filter="lang">{lang}</span>
@@ -73,6 +81,7 @@ const pageTitle = `${post.data.title}｜${site.name[lang]}`;
       <div class="wrap">
         <div class="article-meta" data-pagefind-ignore>
           <a class="post-cat" href={catHref}>{catName}</a>
+          <span>{site.name[lang]}</span>
           <span>
             {B.published} <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate, lang)}</time>
           </span>
@@ -167,6 +176,7 @@ const pageTitle = `${post.data.title}｜${site.name[lang]}`;
                 <p>{B.authorBio}</p>
                 <div class="author-links">
                   <a href={pathFor(lang, 'about')}>{t[lang].nav.about}</a>
+                  <a href={site.profileUrl} rel="me noopener noreferrer" target="_blank">{A.profileLink}</a>
                   <a href={pathFor(lang, 'contact')}>{t[lang].nav.contact}</a>
                   <a href={pathFor(lang, 'blog')}>{B.backToBlog}</a>
                 </div>

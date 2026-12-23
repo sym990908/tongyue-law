@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { site, t, type Lang } from '../data/site';
-import { otherLang, pathFor, tagPath, type BlogEntry } from '../utils/blog';
+import { isIndexableTag, otherLang, pathFor, tagPath, type BlogEntry } from '../utils/blog';
 
 export interface Props {
   lang: Lang;
@@ -18,11 +18,18 @@ const heading = TG.tagHeading.replace('{tag}', tag);
 <BaseLayout
   lang={lang}
   title={`${heading}｜${site.name[lang]}`}
-  description={t[lang].descriptions.tags}
+  description={lang === 'zh' ? `童越律师博客中标签为「${tag}」的文章列表。` : `Articles by Tong Yue tagged “${tag}”.`}
   activeNav="blog"
   pageClass="tag-detail"
+  pageType="collection"
+  noindex={!isIndexableTag(posts.length)}
   canonicalPath={tagPath(lang, tag)}
   switchLangHref={pathFor(otherLang(lang), 'tags')}
+  breadcrumbs={[
+    { name: t[lang].nav.home, path: pathFor(lang, 'home') },
+    { name: t[lang].blog.title, path: pathFor(lang, 'blog') },
+    { name: heading, path: tagPath(lang, tag) },
+  ]}
 >
   <section class="page-head">
     <div class="wrap">

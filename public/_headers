@@ -17,6 +17,15 @@
 /pagefind/*
   Cache-Control: public, max-age=86400
 
+/llms.txt
+  Cache-Control: public, max-age=300
+
+/llms-full.txt
+  Cache-Control: public, max-age=300
+
+/sitemap.xml
+  Cache-Control: public, max-age=300
+
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store

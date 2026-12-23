@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, type Lang } from '../data/site';
+import { otherLang, pathFor } from '../utils/blog';
+import { defaultCrumbs } from '../utils/seo';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const F = t[lang].faq;
+---
+<BaseLayout
+  lang={lang}
+  title={t[lang].titles.faq}
+  description={t[lang].descriptions.faq}
+  pageClass="faq"
+  pageType="faq"
+  canonicalPath={pathFor(lang, 'faq')}
+  zhAlternatePath={pathFor('zh', 'faq')}
+  enAlternatePath={pathFor('en', 'faq')}
+  switchLangHref={pathFor(otherLang(lang), 'faq')}
+  breadcrumbs={defaultCrumbs(lang, F.title, pathFor(lang, 'faq'))}
+  faqItems={F.items}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{F.title}</h1>
+      <p class="lead">{F.intro}</p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap faq-list">
+      {F.items.map((item) => (
+        <article class="faq-item">
+          <h2>{item.q}</h2>
+          <p>{item.a}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>

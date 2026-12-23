@@ -95,6 +95,14 @@ ul, ol { margin: 0; padding: 0; }
 .section-intro { color: var(--muted); max-width: 46em; margin-bottom: 1.5em; }
 .page-head { padding: 38px 0 18px; }
 .page-head h2 { margin-top: 1.6em; }
+.breadcrumb { padding: 14px 20px 0; }
+.breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: .84rem; color: var(--muted); }
+.breadcrumb li:not(:last-child)::after { content: "/"; margin-left: 8px; color: var(--line); }
+.breadcrumb a { text-decoration: none; }
+.faq-list { display: grid; gap: 14px; }
+.faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.faq-item h2 { font-size: 1.08rem; margin-bottom: .4em; }
+.faq-item p { margin: 0; color: var(--muted); }
 
 /* Blog post list & cards */
 .post-list { list-style: none; display: grid; gap: 14px; }
@@ -371,7 +379,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-2); 
 @media (min-width: 640px) {
   h1 { font-size: 2.35rem; }
   .article-head h1 { font-size: 2.15rem; }
-  .facts { grid-template-columns: repeat(3, 1fr); }
+  .facts { grid-template-columns: repeat(2, 1fr); }
   .facts div { padding-right: 16px; }
   .cards, .values, .post-nav, .series-grid { grid-template-columns: repeat(2, 1fr); }
   .area-body { grid-template-columns: 3fr 2fr; gap: 28px; }
@@ -407,6 +415,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-2); 
   .prose table { display: table; }
   .prose th { white-space: normal; }
   .prose th, .prose td { min-width: 0; }
+  .facts { grid-template-columns: repeat(4, 1fr); }
   .section { padding: 56px 0; }
   .section-tight { padding-top: 16px; }
   .md-workspace.mode-split { grid-template-columns: 1fr 1fr; }

@@ -9,6 +9,7 @@ const PAGES: Record<StaticPageKey, string> = {
   tags: '/tags/',
   practice: '/practice/',
   about: '/about/',
+  faq: '/faq/',
   contact: '/contact/',
   privacy: '/privacy/',
 };
@@ -69,10 +70,41 @@ export function rssPath(lang: Lang): string {
   return withBase(lang === 'zh' ? '/rss.xml' : '/en/rss.xml');
 }
 
+export function isMirrorBuild(): boolean {
+  return Boolean(basePrefix());
+}
+
+/** Tag pages with fewer posts than this stay available for browsing but are not indexed. */
+export const MIN_INDEXABLE_TAG_POSTS = 2;
+
+export function isIndexableTag(count: number): boolean {
+  return count >= MIN_INDEXABLE_TAG_POSTS;
+}
+
+export function canonicalOrigin(siteOrigin?: URL): string {
+  if (isMirrorBuild()) {
+    return 'https://tongyue-law.pages.dev';
+  }
+  return (siteOrigin?.origin || import.meta.env.SITE || 'https://tongyue-law.pages.dev').replace(/\/$/, '');
+}
+
+export function canonicalPathname(routeWithOrWithoutBase: string): string {
+  const prefix = basePrefix();
+  let clean = routeWithOrWithoutBase.startsWith('/') ? routeWithOrWithoutBase : `/${routeWithOrWithoutBase}`;
+  if (prefix && (clean === prefix || clean.startsWith(`${prefix}/`))) {
+    clean = clean.slice(prefix.length) || '/';
+  }
+  return clean;
+}
+
 export function absoluteUrl(routeWithOrWithoutBase: string, siteOrigin?: URL): string {
   const origin = (siteOrigin?.origin || import.meta.env.SITE || 'https://tongyue-law.pages.dev').replace(/\/$/, '');
   const clean = routeWithOrWithoutBase.startsWith('/') ? routeWithOrWithoutBase : `/${routeWithOrWithoutBase}`;
   return `${origin}${clean}`;
+}
+
+export function canonicalAbsoluteUrl(routeWithOrWithoutBase: string, siteOrigin?: URL): string {
+  return `${canonicalOrigin(siteOrigin)}${canonicalPathname(routeWithOrWithoutBase)}`;
 }
 
 export async function getAllPublishedPosts(): Promise<BlogEntry[]> {
