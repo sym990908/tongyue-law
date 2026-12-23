@@ -180,10 +180,17 @@ async function readDist(rel) {
 }
 
 const robots = await readDist('robots.txt');
+const mirrorRobots = Boolean(robots && robots.includes('Disallow: /tongyue-law/admin/'));
 if (robots && !robots.includes('Sitemap:')) errors.push('robots.txt: missing Sitemap');
-if (robots && !robots.includes('GPTBot')) errors.push('robots.txt: missing GPTBot allow rule');
-if (robots && !robots.includes('OAI-SearchBot')) errors.push('robots.txt: missing OAI-SearchBot allow rule');
-if (robots && !robots.includes('Disallow: /admin/')) errors.push('robots.txt: missing admin disallow');
+if (mirrorRobots) {
+  if (robots && !robots.includes('Sitemap: https://tongyue-law.pages.dev/sitemap.xml')) {
+    errors.push('robots.txt: mirror build must point Sitemap at the primary host');
+  }
+} else {
+  if (robots && !robots.includes('GPTBot')) errors.push('robots.txt: missing GPTBot allow rule');
+  if (robots && !robots.includes('OAI-SearchBot')) errors.push('robots.txt: missing OAI-SearchBot allow rule');
+  if (robots && !robots.includes('Disallow: /admin/')) errors.push('robots.txt: missing admin disallow');
+}
 
 const sitemap = await readDist('sitemap.xml');
 if (sitemap && !sitemap.includes('<lastmod>')) errors.push('sitemap.xml: missing lastmod');
