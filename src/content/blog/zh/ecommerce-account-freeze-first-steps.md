@@ -1,6 +1,7 @@
 ---
 title: "跨境电商店铺资金被冻结后：美国 Schedule A 临时限制令（TRO）拆解与 14 天应对清单"
 description: "围绕美国联邦法院 Schedule A 诉讼与 FRCP Rule 65 单方临时限制令机制，系统拆解保证金、Rule 4(f)(3) 替代送达、Rule 20(a)(2) 合并诉讼与人身管辖抗辩、法定赔偿暴露与应诉/和解/缺席经济账测算、48 小时证据固化清单、多主体收款隐患及和解协议强制核对条款。"
+metaDescription: "拆解美国联邦法院Schedule A诉讼与TRO单方冻结机制、保证金、邮件送达与合并抗辩，提供48小时证据固化与14天应诉和解清单。"
 pubDate: 2026-12-12
 category: ecommerce
 series: cross-border-ecommerce

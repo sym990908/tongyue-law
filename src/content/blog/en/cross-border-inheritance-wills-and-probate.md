@@ -1,6 +1,7 @@
 ---
 title: "Cross-Border Inheritance, Situs Wills, and Property Transfer: The Split Choice-of-Law Rule"
 description: "A practical guide to Article 31's split rule separating movables from real estate, habitual-residence proof, Civil Code Article 1153 spousal half carve-outs, formal vs. substantive validity of overseas wills, drafting separate situs wills with bilingual non-revocation wording, notarised vs. court transfers for overseas heirs, LLC equity inheritance under Company Law Article 90, and estate-tax/account-freeze reminders."
+metaDescription: "Article 31 split rule for movables vs real estate, Civil Code Art. 1153 spousal carve-out, separate situs wills, overseas heir transfers, and equity probate."
 pubDate: 2026-11-24
 category: family
 series: cross-border-family

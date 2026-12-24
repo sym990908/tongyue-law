@@ -1,6 +1,7 @@
 ---
 title: "Cross-Border Divorce and Equity Ring-Fencing: Jurisdiction, Foreign Decrees, and Marital Agreements"
 description: "A practical guide to international divorce jurisdiction and parallel proceedings, forum-selection trade-offs, status-only recognition of foreign divorce decrees, the Hong Kong family-judgment arrangement, apostille checklists, choice of law under Articles 24 and 27, marital agreement drafting, and lawful corporate equity ring-fencing."
+metaDescription: "International divorce jurisdiction, status-only recognition of foreign decrees, apostille checklists, Arts. 24/27 choice of law, and equity ring-fencing."
 pubDate: 2026-11-28
 category: family
 series: cross-border-family

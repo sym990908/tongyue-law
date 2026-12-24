@@ -1,6 +1,7 @@
 ---
 title: "国际货物买卖中的 CISG 公约适用、Incoterms 2020 风险转移与质量异议实务"
 description: "跨境买卖合同常因仅写“适用某国法律”而静默触发《联合国国际货物销售合同公约》（CISG），或因误用 CIF、FOB、EXW、DDP 导致风险与退税错位。本文围绕公约适用与排除、风险转移、检验通知期、根本违约与救济选择，提供条款对齐方案与起草参考。"
+metaDescription: "解析国际货物买卖中CISG公约静默适用与排除条款、Incoterms 2020风险与退税错位、质量检验通知期及根本违约救济选择。"
 pubDate: 2026-10-05
 category: cross-border
 series: commercial-contracts

@@ -410,10 +410,11 @@ export function renderArticlePage({ post, lang, allLangPosts, origin }) {
         }</nav>`
       : '';
 
+  const seoDescription = sec.metaDescription || sec.description || sec.title;
   const jsonLd = articleJsonLd({
     lang,
     title: sec.title,
-    description: sec.description || '',
+    description: seoDescription,
     canonicalUrl,
     pubDate: post.pubDate,
     updatedDate: post.updatedDate,
@@ -486,7 +487,7 @@ export function renderArticlePage({ post, lang, allLangPosts, origin }) {
   return renderShell({
     lang,
     title: `${sec.title}｜${SITE.name[lang]}`,
-    description: sec.description || sec.title,
+    description: seoDescription,
     canonicalUrl,
     zhUrl,
     enUrl,

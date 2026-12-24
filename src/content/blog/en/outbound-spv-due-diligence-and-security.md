@@ -1,6 +1,7 @@
 ---
 title: "Contracting With a Low-Capital Overseas Project SPV: Due Diligence, Demand Bonds, and Parent Support"
 description: "Contractors and equipment suppliers expanding overseas routinely face thinly capitalized project SPVs. This monograph analyzes limited-liability barriers, the four-tier credit-enhancement ladder (demand bonds, parent undertakings, escrow/suspension rights, property security), four-pillar due diligence, land and permit checks, sovereign-immunity waivers, and protective contract clauses."
+metaDescription: "Contracting with low-capital overseas SPVs: four-tier credit enhancement (demand bonds, parent support, escrow, security), due diligence, and permit checks."
 pubDate: 2026-09-28
 category: cross-border
 series: outbound-investment

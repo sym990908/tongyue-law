@@ -1,6 +1,7 @@
 ---
 title: "LP ESOP Holding Platforms and Shareholder Deadlock: Separating Control From Economics"
 description: "A practitioner comparison of direct shares, limited partnership ESOP vehicles, and phantom/SAR bonus pools; corporate vs. individual GP liability, statutory partner caps and LP non-interference rules, core LP agreement clauses; and tiered deadlock resolution from Shotgun buyouts to Company Law Arts. 89 and 231."
+metaDescription: "Comparing direct shares, LP ESOP vehicles, and phantom pools; GP liability and LP non-interference; plus tiered deadlock buyouts and Company Law Art. 231."
 pubDate: 2026-12-03
 category: equity
 series: startup-equity

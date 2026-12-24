@@ -1,6 +1,7 @@
 ---
 title: "When Store Funds Are Frozen: Inside a U.S. Schedule A TRO and the 14-Day Response Checklist"
 description: "An operational breakdown of U.S. federal Schedule A lawsuits and ex parte temporary restraining orders under FRCP Rule 65—covering bonds, Rule 4(f)(3) email service, Rule 20(a)(2) joinder and personal-jurisdiction defences, statutory damage ceilings, defense-vs-settlement-vs-default economics, the 48-hour evidence dossier, multi-entity payout traps, and mandatory settlement clauses."
+metaDescription: "U.S. Schedule A lawsuits and ex parte TRO freezes under FRCP Rule 65: bonds, email service, joinder defences, economics, and a 14-day response checklist."
 pubDate: 2026-12-12
 category: ecommerce
 series: cross-border-ecommerce

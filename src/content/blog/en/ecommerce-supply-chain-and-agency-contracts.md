@@ -1,6 +1,7 @@
 ---
 title: "Cross-Border E-commerce Supply-Chain and Agency Contracts: Moulds, Cargo Caps, Liens, and Store Control"
 description: "Dissecting three high-stakes downstream agreements for cross-border sellers: OEM/ODM mould title and non-bypass clauses, commissioned-design IP traps (Copyright Law & Civil Code Art. 859), freight-forwarder caps versus Hague-Visby and Montreal Convention benchmarks, consolidated-container holds, proportionate warehouse liens, and store-agency net-settled commission formulas."
+metaDescription: "High-risk e-commerce contracts: OEM mould title, design IP ownership, Hague-Visby and Montreal cargo caps, warehouse liens, and store-agency commissions."
 pubDate: 2026-12-08
 category: ecommerce
 series: cross-border-ecommerce

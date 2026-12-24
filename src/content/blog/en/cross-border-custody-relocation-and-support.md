@@ -1,6 +1,7 @@
 ---
 title: "Cross-Border Child Custody, International Visitation, and Preventing Unauthorised Relocation"
 description: "Examining applicable law and welfare standards in cross-border custody disputes, why foreign custody orders rarely enforce directly domestically, drafting executable visitation and passport-handover schedules, Hague Convention limits on unauthorised removal, and structuring multi-currency child support with de-escalation protocols."
+metaDescription: "Cross-border custody law, foreign order enforcement limits, visitation and passport schedules, unauthorised-removal remedies, and multi-currency support."
 pubDate: 2026-10-25
 category: family
 series: cross-border-family

@@ -11,6 +11,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "旅居海外当事人委托境内诉讼：授权委托、公证与附加证明书实务指引",
       "description": "围绕海牙《取消外国公文书认证要求的公约》实施后的实务口径，系统梳理海外个人与企业委托境内诉讼时，授权委托书、主体资格文件、普通法系公证衔接、特别授权示范条款、同一人声明、译本资质及 30 日法定期限布局。",
+      "metaDescription": "海牙《附加证明书》公约生效后，海外个人与企业委托境内诉讼的授权书、主体资格、公证认证、特别授权条款与30日法定期限清单。",
       "tags": [
         "涉外诉讼",
         "公证认证",
@@ -24,6 +25,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Appointing Local Counsel from Abroad: Powers of Attorney, Notarisation, and Apostille in Practice",
       "description": "A practitioner-grade guide to preparing overseas powers of attorney, corporate incumbency records, Hague Apostille certificates, common-law notarisation, itemised special authority clauses, same-person declarations, certified translations, and 30-day statutory timelines.",
+      "metaDescription": "How to prepare overseas powers of attorney, corporate incumbency records, Hague Apostilles, special authority clauses, and 30-day statutory timelines.",
       "tags": [
         "cross-border-litigation",
         "apostille",
@@ -46,6 +48,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "涉外诉讼的送达、域外证据审查与诉讼时效衔接实务",
       "description": "结合 2023 年修订《民事诉讼法》第 283 条与第 284 条规则，系统拆解十大域外送达路径与《海牙送达公约》第 10(a) 条异议边界、域外证据三类审查门槛、跨境电子数据固化清单、合同送达示范条款，以及涉外诉讼时效准据法与四年特殊时效衔接。",
+      "metaDescription": "依据新《民事诉讼法》第283、284条，拆解十大域外送达路径、海牙送达异议边界、域外证据审查门槛、电子数据固化与诉讼时效衔接。",
       "tags": [
         "涉外诉讼",
         "域外送达",
@@ -59,6 +62,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Cross-Border Service, Foreign Evidence Review, and Limitation Periods in Practice",
       "description": "A practitioner guide to the expanded service routes in Article 283 of the 2023-revised Civil Procedure Law, Hague Service Convention Article 10(a) objections, tiered admissibility of foreign evidence, digital preservation checklists, model contract notice clauses, and cross-border limitation choice-of-law rules including the four-year trade period.",
+      "metaDescription": "Cross-border service routes under Civil Procedure Law Art. 283, Hague Art. 10(a) objections, foreign evidence review, e-preservation, and limitation rules.",
       "tags": [
         "cross-border-litigation",
         "service-of-process",
@@ -81,6 +85,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "跨境商事讨债与判决执行：管辖设计、仲裁与互认安排实务",
       "description": "拿下一纸胜诉文书不等于收回款项。本文结合 2023 年修订《民事诉讼法》涉外管辖与承认执行规则、《纽约公约》仲裁裁决执行边界、2024 年生效的内地与香港判决互认安排及 2019 年仲裁保全互助安排，系统拆解跨境追债的路径选择、条款起草、诉前静默资产摸排与全流程治理要点。",
+      "metaDescription": "结合新《民事诉讼法》、《纽约公约》及内地香港判决互认安排，拆解跨境追债路径选择、管辖仲裁条款起草与诉前资产摸排要点。",
       "tags": [
         "涉外诉讼",
         "国际仲裁",
@@ -92,6 +97,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Cross-Border Debt Recovery and Enforcement: Forum Selection, Arbitration, and Reciprocal Arrangements",
       "description": "Winning a judgment does not automatically recover funds. Drawing on the 2023-revised Civil Procedure Law, the New York Convention, the 2024 Mainland–Hong Kong reciprocal judgment arrangement, and the 2019 arbitral interim measures framework, this guide breaks down forum choice, clause drafting, quiet asset tracing, and end-to-end recovery governance.",
+      "metaDescription": "Cross-border debt recovery under the 2023 Civil Procedure Law, New York Convention, and 2024 Mainland–HK reciprocal arrangement—forum choice and asset tracing.",
       "tags": [
         "cross-border-litigation",
         "international-arbitration",
@@ -112,6 +118,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "跨境电商店铺资金被冻结后：美国 Schedule A 临时限制令（TRO）拆解与 14 天应对清单",
       "description": "围绕美国联邦法院 Schedule A 诉讼与 FRCP Rule 65 单方临时限制令机制，系统拆解保证金、Rule 4(f)(3) 替代送达、Rule 20(a)(2) 合并诉讼与人身管辖抗辩、法定赔偿暴露与应诉/和解/缺席经济账测算、48 小时证据固化清单、多主体收款隐患及和解协议强制核对条款。",
+      "metaDescription": "拆解美国联邦法院Schedule A诉讼与TRO单方冻结机制、保证金、邮件送达与合并抗辩，提供48小时证据固化与14天应诉和解清单。",
       "tags": [
         "跨境电商",
         "TRO",
@@ -123,6 +130,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "When Store Funds Are Frozen: Inside a U.S. Schedule A TRO and the 14-Day Response Checklist",
       "description": "An operational breakdown of U.S. federal Schedule A lawsuits and ex parte temporary restraining orders under FRCP Rule 65—covering bonds, Rule 4(f)(3) email service, Rule 20(a)(2) joinder and personal-jurisdiction defences, statutory damage ceilings, defense-vs-settlement-vs-default economics, the 48-hour evidence dossier, multi-entity payout traps, and mandatory settlement clauses.",
+      "metaDescription": "U.S. Schedule A lawsuits and ex parte TRO freezes under FRCP Rule 65: bonds, email service, joinder defences, economics, and a 14-day response checklist.",
       "tags": [
         "cross-border-ecommerce",
         "tro",
@@ -143,6 +151,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "跨境电商知识产权地域性与平台投诉应对：商标布局、APEX 评估与 DMCA 反通知管辖陷阱",
       "description": "系统拆解美国 USPTO 使用审查、欧盟 EUIPO 与英国 UKIPO 申请在先体制及马德里路径取舍，梳理亚马逊 Brand Registry、POA 与发票核验红线，剖析 APEX 实用专利中立评估与 DMCA 反通知 17 U.S.C. § 512(g)(3)(D) 联邦法院管辖同意后果，并提供分层 FTO 筛查与核验清单。",
+      "metaDescription": "解析USPTO、EUIPO、UKIPO商标体制与马德里路径取舍，拆解Brand Registry审核、APEX专利评估及DMCA反通知管辖同意陷阱。",
       "tags": [
         "跨境电商",
         "知识产权",
@@ -155,6 +164,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "IP Territoriality and Platform Complaints: Trademarks, APEX, and the DMCA Jurisdiction Trap",
       "description": "A practical breakdown of USPTO use-in-commerce audits versus EUIPO/UKIPO first-to-file rules, Madrid Protocol trade-offs, Brand Registry verification red lines, Amazon APEX utility-patent evaluations, the 17 U.S.C. § 512(g)(3)(D) DMCA jurisdiction trap, and tiered pre-launch FTO screening.",
+      "metaDescription": "USPTO vs EUIPO/UKIPO trademark rules, Madrid trade-offs, Brand Registry audits, Amazon APEX utility evaluations, and the DMCA counter-notice jurisdiction trap.",
       "tags": [
         "cross-border-ecommerce",
         "intellectual-property",
@@ -176,6 +186,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "跨境电商供应链与代运营合同：模具权属、货损限额、留置边界与账号控制",
       "description": "拆解跨境卖家下游三大核心合同的高频漏洞：OEM/ODM 模具所有权与禁止飞单、委托设计知识产权默认归属陷阱（《著作权法》与《民法典》第 859 条）、国际货代限额与海牙—维斯比/蒙特利尔公约对照、拼柜扣关与海外仓留置权收窄，以及店铺代运营数字资产确权与净回款提成公式。",
+      "metaDescription": "拆解跨境电商OEM模具权属、委托设计知产陷阱、货代赔偿限额、海外仓留置权边界及代运营店铺数字资产控制与净回款提成条款。",
       "tags": [
         "跨境电商",
         "合同审查",
@@ -188,6 +199,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Cross-Border E-commerce Supply-Chain and Agency Contracts: Moulds, Cargo Caps, Liens, and Store Control",
       "description": "Dissecting three high-stakes downstream agreements for cross-border sellers: OEM/ODM mould title and non-bypass clauses, commissioned-design IP traps (Copyright Law & Civil Code Art. 859), freight-forwarder caps versus Hague-Visby and Montreal Convention benchmarks, consolidated-container holds, proportionate warehouse liens, and store-agency net-settled commission formulas.",
+      "metaDescription": "High-risk e-commerce contracts: OEM mould title, design IP ownership, Hague-Visby and Montreal cargo caps, warehouse liens, and store-agency commissions.",
       "tags": [
         "cross-border-ecommerce",
         "contracts",
@@ -209,6 +221,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "合伙创业签股权协议前：结合新《公司法》必须谈清楚的七类核心条款",
       "description": "围绕 2023 年修订《公司法》五年实缴制与存量公司过渡期、董事核查催缴失权、加速到期、未届期股权转让补充责任及异议回购，系统梳理创业团队的出资定价、分期成熟、分类回购、竞业边界、无形资产归属与章程衔接条款。",
+      "metaDescription": "结合2023年修订《公司法》五年实缴制与催缴失权规则，梳理创业股权协议的出资定价、分期成熟、分类回购、竞业与无形资产归属条款。",
       "tags": [
         "股权架构",
         "新公司法",
@@ -220,6 +233,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Before Signing a Co-founder Equity Agreement: Seven Essential Clauses Under the 2023-Revised Company Law",
       "description": "An in-depth practitioner guide to the 2023-revised Company Law—five-year paid-in capital and transition deadlines, board verification and forfeiture, accelerated contributions, transferor secondary liability, and dissenting repurchase—paired with vesting, leaver pricing, non-competes, IP ring-fencing, and charter alignment.",
+      "metaDescription": "Key clauses for co-founder agreements under the 2023-revised Company Law: 5-year capital deadlines, vesting, leaver pricing, non-competes, and IP ownership.",
       "tags": [
         "equity-structuring",
         "company-law",
@@ -240,6 +254,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "员工股权激励平台（有限合伙）与公司僵局化解：控制权隔离与退出的实务设计",
       "description": "深度对比直接持股、有限合伙持股平台与虚拟股/增值权三种激励载体的控制权、变更摩擦、融资与税负特征；拆解法人 GP 选型、2–50 人上限与 LP 不干涉原则及合伙协议硬条款；并系统梳理 50/50 僵局诊断、Shotgun/德州枪战等买卖断机制、异议股东回购与第 231 条司法解散审查门槛。",
+      "metaDescription": "对比直接持股、有限合伙激励平台与虚拟股方案，梳理法人GP、LP不干涉原则及合伙协议要点，并拆解公司僵局买卖断与司法解散路径。",
       "tags": [
         "股权激励",
         "有限合伙",
@@ -251,6 +266,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "LP ESOP Holding Platforms and Shareholder Deadlock: Separating Control From Economics",
       "description": "A practitioner comparison of direct shares, limited partnership ESOP vehicles, and phantom/SAR bonus pools; corporate vs. individual GP liability, statutory partner caps and LP non-interference rules, core LP agreement clauses; and tiered deadlock resolution from Shotgun buyouts to Company Law Arts. 89 and 231.",
+      "metaDescription": "Comparing direct shares, LP ESOP vehicles, and phantom pools; GP liability and LP non-interference; plus tiered deadlock buyouts and Company Law Art. 231.",
       "tags": [
         "esop",
         "limited-partnership",
@@ -271,6 +287,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "涉外离婚与婚内股权隔离：管辖、境外判决承认与财产协议实务",
       "description": "拆解涉外离婚诉讼的境内外管辖连接点与平行诉讼规则、择地权衡、境外离婚判决在境内“仅认身份、不直接分产”的法定边界与香港特区专门安排、附加证明书核查清单、《法律适用法》第 24 与 27 条准据法规则、跨境婚前婚内协议核心条款，以及企业股权与控制权的合法隔离路径。",
+      "metaDescription": "解析涉外离婚管辖连接点、境外判决“仅认身份不分产”边界、香港专门安排与附加证明书清单，以及婚内财产协议与股权合法隔离。",
       "tags": [
         "涉外婚姻",
         "婚内财产协议",
@@ -282,6 +299,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Cross-Border Divorce and Equity Ring-Fencing: Jurisdiction, Foreign Decrees, and Marital Agreements",
       "description": "A practical guide to international divorce jurisdiction and parallel proceedings, forum-selection trade-offs, status-only recognition of foreign divorce decrees, the Hong Kong family-judgment arrangement, apostille checklists, choice of law under Articles 24 and 27, marital agreement drafting, and lawful corporate equity ring-fencing.",
+      "metaDescription": "International divorce jurisdiction, status-only recognition of foreign decrees, apostille checklists, Arts. 24/27 choice of law, and equity ring-fencing.",
       "tags": [
         "international-divorce",
         "marital-property",
@@ -302,6 +320,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "跨境继承、多地遗嘱与房产过户：动产不动产“区别制”实务解析",
       "description": "拆解《涉外民事关系法律适用法》第 31–33 条动产与不动产区别制、经常居所地举证、《民法典》第 1153 条配偶共有份额前置析出、境外遗嘱形式与实质效力审查、分立遗嘱（Situs Wills）双语防撤销条款、公证与诉讼过户文书链、新《公司法》第 90 条股权继承规则，以及境外遗产税与账户冻结应对。",
+      "metaDescription": "解析《法律适用法》动产不动产区别制、配偶共有份额前置析出、分立遗嘱防撤销条款、房产与股权继承文书链及境外遗产税应对。",
       "tags": [
         "跨境继承",
         "涉外遗嘱",
@@ -313,6 +332,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Cross-Border Inheritance, Situs Wills, and Property Transfer: The Split Choice-of-Law Rule",
       "description": "A practical guide to Article 31's split rule separating movables from real estate, habitual-residence proof, Civil Code Article 1153 spousal half carve-outs, formal vs. substantive validity of overseas wills, drafting separate situs wills with bilingual non-revocation wording, notarised vs. court transfers for overseas heirs, LLC equity inheritance under Company Law Article 90, and estate-tax/account-freeze reminders.",
+      "metaDescription": "Article 31 split rule for movables vs real estate, Civil Code Art. 1153 spousal carve-out, separate situs wills, overseas heir transfers, and equity probate.",
       "tags": [
         "cross-border-inheritance",
         "wills",
@@ -333,6 +353,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "涉外民间借贷、跨境汇款证据与境内寄存物品返还实务",
       "description": "拆解跨境资金往来在借贷、出资与赠与间的定性边界，梳理《民法典》第 679 条实践合同生效要件、四倍 LPR 利息上限、多跳第三方换汇举证风险、境内公司寄存动产返还与留置抵销抗辩，以及双语债务确认与物品返还谈判结构。",
+      "metaDescription": "拆解跨境汇款在借贷、出资与赠与间的定性边界，梳理实践合同生效、四倍LPR上限、多跳换汇举证及境内寄存动产返还与留置抗辩。",
       "tags": [
         "涉外借贷",
         "侨务实务",
@@ -344,6 +365,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Cross-Border Private Lending, Remittance Evidence, and Recovery of Stored Property",
       "description": "Distinguishing cross-border transfers across loans, equity, and gifts; applying Civil Code Art. 679 delivery-based validity and the four-times LPR interest cap; tracing multi-hop FX remittances; recovering stored goods against lien and set-off defences; and drafting bilingual debt-confirmation settlements.",
+      "metaDescription": "Distinguishing loans, equity, and gifts in cross-border transfers, Art. 679 validity, 4× LPR cap, multi-hop FX proof, and stored-goods recovery.",
       "tags": [
         "cross-border-lending",
         "diaspora-affairs",
@@ -364,6 +386,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "旅居海外当事人的境内房产确权、代管租赁与征收补偿权益实务",
       "description": "梳理海外当事人持有历史遗留房产证与亲属代持物业的确权路径，剖析代管租赁中的越权转租与擅自出售陷阱，拆解国有与集体土地征收补偿、户内人口权益主张、行政复议/诉讼与民事析产双线救济、跨境汇出合规及双语代管授权书（POA）核心条款。",
+      "metaDescription": "梳理海外当事人历史遗留房产确权与代持风险、代管租赁越权防范、国有与集体土地征收补偿救济、跨境汇出合规及双语授权书模板。",
       "tags": [
         "侨务房产",
         "房屋征收",
@@ -375,6 +398,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Domestic Property Owned by Overseas Residents: Title Confirmation, Management, and Expropriation Compensation",
       "description": "Addressing legacy title certificates and nominee-holding risks, preventing unauthorised subleasing or disposal under property-management POAs, state-owned vs. collective land expropriation procedures, household resettlement claims, administrative and civil remedies, cross-border FX remittance, and a bilingual limited-authority POA template.",
+      "metaDescription": "Protecting domestic property owned by overseas residents: legacy titles, management POAs, expropriation compensation, FX remittance, and model authority text.",
       "tags": [
         "diaspora-property",
         "expropriation",
@@ -395,6 +419,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "跨境电商出口退税、VAT/销售税与消费者数据隐私合规边界",
       "description": "跨境卖家拓展欧美市场时，常同时面对海关出口监管模式、无票采购与退税稽查、欧盟 OSS/IOSS 与英国 VAT、美国 Wayfair 经济关联销售税、产品合规标识以及 GDPR、CCPA/CPRA 与 PIPL 双向数据要求。本文结合现行法规与实务核查要点，梳理跨税关与隐私条线的合规边界及留痕机制。",
+      "metaDescription": "梳理跨境电商出口监管与退税核查、欧盟OSS/IOSS与英国VAT、美国经济关联销售税，以及GDPR、CCPA与PIPL数据合规边界。",
       "tags": [
         "跨境电商",
         "VAT税务",
@@ -406,6 +431,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Cross-Border E-Commerce Compliance: Export Rebates, VAT/Sales Tax, and Consumer Data Privacy",
       "description": "Scaling cross-border sellers into European and U.S. markets triggers overlapping duties across customs export modes, VAT rebates, EU OSS/IOSS and UK VAT, U.S. post-Wayfair sales tax, product-safety markings, and consumer privacy under GDPR, CCPA/CPRA, and PIPL. This analysis maps statutory boundaries and audit-ready records.",
+      "metaDescription": "Cross-border e-commerce compliance across customs export modes, VAT rebates, EU OSS/IOSS, UK VAT, U.S. sales tax, GDPR, CCPA/CPRA, and PIPL privacy duties.",
       "tags": [
         "cross-border-ecommerce",
         "vat-tax",
@@ -426,6 +452,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "跨境品牌出海多店铺矩阵：境内外主体隔离、知识产权归集与资金合规",
       "description": "跨境品牌从单店起步走向多平台、多站点扩张时，早年依靠亲友证件与空壳公司拼凑的“多店铺矩阵”往往在冻结、税务核查或融资并购阶段集中爆雷。本文系统梳理境内外载体选择、品牌/供应链/销售三层隔离架构、关联账号合规边界、关联交易与商标许可条款、ODI 与 37 号文资金合规以及并购尽调就绪清单。",
+      "metaDescription": "剖析跨境品牌多店铺矩阵风险，对比境内外载体选择、品牌/供应链/销售三层隔离、商标许可条款以及ODI与37号文资金合规要点。",
       "tags": [
         "品牌出海",
         "多店铺矩阵",
@@ -437,6 +464,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Multi-Entity Structures for Cross-Border Brands: IP Holding, Storefront Isolation, and Capital Compliance",
       "description": "When cross-border consumer brands scale across marketplaces and regions, ad-hoc matrices built on borrowed IDs and shell companies routinely unravel during freezes, tax audits, or M&A exits. This guide compares core onshore/offshore vehicles, details a three-layer IP/supply-chain/storefront model, covers related-account separation, transfer pricing, model IP licensing terms, ODI and SAFE Circular 37 boundaries, and investor due-diligence readiness.",
+      "metaDescription": "Scaling cross-border brands with a three-layer IP, supply-chain, and storefront structure—covering entity isolation, licensing, ODI, and Circular 37 rules.",
       "tags": [
         "brand-globalization",
         "multi-entity",
@@ -457,6 +485,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "公司债权追索与人格否认：诉中/执中追加实际控制人承担连带清偿责任实务",
       "description": "围绕 2023 年修订《公司法》第 23、54、88、180、192、226 条及民事执行变更追加司法解释，系统剖析纵向与横向人格否认、单股东举证倒置、实际控制人追责、程序分叉与集团企业法人人格隔离合规。",
+      "metaDescription": "结合新《公司法》第23、54、88、192、226条，拆解纵向与横向人格否认、单股东举证倒置、诉中执中追加程序及集团隔离合规。",
       "tags": [
         "人格否认",
         "实际控制人",
@@ -468,6 +497,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Piercing the Corporate Veil: Holding Shareholders and Actual Controllers Jointly Liable",
       "description": "A practitioner analysis of the 2023-revised Company Law Arts. 23, 54, 88, 180, 192, and 226—covering vertical and lateral veil piercing, single-owner burden reversal, shadow-director liability, trial-vs-execution joinder forks, and group-company separateness compliance.",
+      "metaDescription": "Piercing the corporate veil under 2023 Company Law Arts. 23, 54, 88, 192, and 226—vertical/lateral piercing, single-owner burden shift, and joinder paths.",
       "tags": [
         "veil-piercing",
         "actual-controller",
@@ -488,6 +518,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "股权转让、减资与回购退出：新《公司法》下的通知程序、税务与连带责任清单",
       "description": "围绕 2023 年修订《公司法》第 84–89 条、第 162 条、第 224–226 条及个人股权转让个税核定规则，系统对比股权转让、定向/等比减资与公司回购三条退出路径的程序要点、税务成本、赔偿条款与交割留痕清单。",
+      "metaDescription": "依据新《公司法》第84–89、162、224–226条，对比股权转让、等比或定向减资与回购退出三条路径的程序、税务成本与交割清单。",
       "tags": [
         "股权转让",
         "减资退股",
@@ -499,6 +530,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Share Transfers, Capital Reductions, and Exit: Procedures, Tax, and Liability Under the 2023 Company Law",
       "description": "A structured guide comparing share transfers, pro-rata and targeted capital reductions, and company repurchases/VAM exits under the 2023-revised Company Law Arts. 84–89, 162, and 224–226—covering notice deadlines, transferor liability, tax reassessment rules, and closing checklists.",
+      "metaDescription": "Comparing share transfers, capital reductions, and repurchases under 2023 Company Law Arts. 84–89, 162, and 224–226—notice rules, tax, and closing checklists.",
       "tags": [
         "share-transfer",
         "capital-reduction",
@@ -519,6 +551,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "涉外离婚中的子女抚养权、跨境探望安排与“擅自携子离境”争议防范",
       "description": "拆解涉外离婚中子女抚养权的准据法与内地及普通法系衡量标准、境外抚养裁决在内地的执行边界、可执行跨境探望与假期轮换条款设计、擅自携子离境的公约适用局限与境内救济，以及跨境抚养费计算、汇率调整与争议降温机制。",
+      "metaDescription": "梳理涉外离婚子女抚养权准据法、境外裁决境内执行边界、可执行跨境探望条款设计，以及擅自携子离境救济与多币种抚养费机制。",
       "tags": [
         "涉外抚养",
         "跨境探望",
@@ -530,6 +563,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Cross-Border Child Custody, International Visitation, and Preventing Unauthorised Relocation",
       "description": "Examining applicable law and welfare standards in cross-border custody disputes, why foreign custody orders rarely enforce directly domestically, drafting executable visitation and passport-handover schedules, Hague Convention limits on unauthorised removal, and structuring multi-currency child support with de-escalation protocols.",
+      "metaDescription": "Cross-border custody law, foreign order enforcement limits, visitation and passport schedules, unauthorised-removal remedies, and multi-currency support.",
       "tags": [
         "child-custody",
         "visitation",
@@ -550,6 +584,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "跨境家庭财富传承实务：房产赠与、人寿保单、意定监护与多地资产盘点",
       "description": "梳理跨境家庭代际财富转移中的常见失误：父母出资购房的借款与单方赠与隔离、人寿保单受益人指定与现金价值分割风险、意定监护与境外持续性授权书（LPA/Durable POA）衔接、家族信托与遗嘱赠与工具比较，以及加密版多地资产盘点清单。",
+      "metaDescription": "梳理跨境家庭财富传承常见误区：父母购房出资隔离、人寿保单受益人安排、意定监护与持续性授权书衔接及多地加密资产盘点。",
       "tags": [
         "财富传承",
         "婚前赠与",
@@ -561,6 +596,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Cross-Border Family Wealth Planning: Property Gifts, Life Insurance, Adult Guardianship, and Asset Mapping",
       "description": "Practical cross-border succession planning covering parental home-purchase contributions (loans vs joint vs separate gifts), life-insurance beneficiary structuring and cash-value risks, voluntary adult guardianship versus LPA/Durable POA, trusts versus situs wills and CRS reporting, and an encrypted multi-jurisdictional asset inventory.",
+      "metaDescription": "Cross-border family wealth planning: parental home contributions, life insurance beneficiaries, adult guardianship vs LPA, situs wills, and asset mapping.",
       "tags": [
         "wealth-succession",
         "gifts",
@@ -581,6 +617,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "大宗买卖合同解除、货款返还与违约损害赔偿：举证、减损与谈判实务",
       "description": "围绕大宗商事买卖合同解除争议，系统拆解《民法典》及《合同编通则解释》下的约定与法定解除门槛、通知送达与异议期实质审查、货款与已交货物清算、替代交易可得利益举证、减损与30%违约金调减基准、质量检验通知期限以及可执行清算和解协议设计。",
+      "metaDescription": "解析大宗买卖合同法定与约定解除门槛、通知送达审查、货款清算、替代交易预期利益举证、30%违约金调减及可执行和解协议起草。",
       "tags": [
         "买卖合同",
         "合同解除",
@@ -592,6 +629,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Commercial Sale Contract Termination, Refunds, and Damages: Evidence, Mitigation, and Negotiation",
       "description": "A practitioner guide under the Civil Code and 2023 Contract Book General Provisions Interpretation covering contractual and statutory termination, notice delivery and substantive review, refund and goods unwinding, substitute-transaction expected profit, mitigation, the 30% liquidated-damages threshold, inspection windows, and enforceable settlement drafting.",
+      "metaDescription": "Commercial sale contract termination under the Civil Code: notice validity, refunds, mitigation, 30% liquidated-damages threshold, and settlement drafting.",
       "tags": [
         "sale-contract",
         "termination",
@@ -612,6 +650,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "商办租赁合同拖欠租金、解除腾退与装修残值折算实务",
       "description": "聚焦商办与商业物业租赁欠租争议，系统拆解禁止私力断水断电换锁的法律底线、催告解除与通知送达程序、欠租/免租期追回/占有使用费/押金与违约金防重复清算、空置期减损义务、装饰装修残值在有效/无效与不同过错情形下的分配矩阵、遗留物品公证清场流程以及双语示范交接条款。",
+      "metaDescription": "解析商办租赁欠租与腾退实务：严禁断水断电换锁、催告解除程序、欠租与违约金防重复清算、装修残值折算矩阵及遗留物品公证清场流程。",
       "tags": [
         "商办租赁",
         "拖欠租金",
@@ -623,6 +662,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Commercial Lease Arrears, Termination, Premises Recovery, and Fit-Out Residual Valuation",
       "description": "A practitioner guide for landlords and tenants navigating commercial lease defaults: why self-help lockouts and utility cutoffs backfire, termination notice mechanics and validity checks, preventing double recovery across arrears/rent-free clawbacks/occupation fees/deposits, vacant-premises mitigation, fit-out residual allocation matrices, notarized clearance of abandoned property, and bilingual model handover clauses.",
+      "metaDescription": "Handling commercial lease defaults: illegal self-help lockouts, notice validity, preventing double recovery, fit-out valuation, and notarized clearance.",
       "tags": [
         "commercial-lease",
         "rent-arrears",
@@ -643,6 +683,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "国际货物买卖中的 CISG 公约适用、Incoterms 2020 风险转移与质量异议实务",
       "description": "跨境买卖合同常因仅写“适用某国法律”而静默触发《联合国国际货物销售合同公约》（CISG），或因误用 CIF、FOB、EXW、DDP 导致风险与退税错位。本文围绕公约适用与排除、风险转移、检验通知期、根本违约与救济选择，提供条款对齐方案与起草参考。",
+      "metaDescription": "解析国际货物买卖中CISG公约静默适用与排除条款、Incoterms 2020风险与退税错位、质量检验通知期及根本违约救济选择。",
       "tags": [
         "国际买卖",
         "CISG公约",
@@ -654,6 +695,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "International Sale of Goods: CISG Application, Incoterms® 2020 Risk Transfer, and Quality Notices",
       "description": "Short governing-law clauses often trigger the CISG silently, while misusing CIF, FOB, EXW, or DDP creates severe risk, insurance, and tax gaps. This guide explains CISG scope, Incoterms® 2020 traps, inspection notice windows, fundamental breach, and contract-drafting alignment.",
+      "metaDescription": "Avoid silent CISG triggers and Incoterms 2020 risk or tax gaps. Practical guide to exclusion clauses, risk transfer, inspection notices, and breach remedies.",
       "tags": [
         "international-sale",
         "cisg",
@@ -674,6 +716,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "企业出海遇低注册资本项目公司（SPV）：签约前尽调、保函与母公司增信实务",
       "description": "境内工程承包商与设备供应商出海常遇资本极薄的海外项目公司（SPV）。本文系统剖析股东有限责任隔离墙与有限例外，拆解银行见索即付保函、母公司增信、共管与停工权、资产担保四级阶梯，并给出四维尽调、土地权属四重核验、政府项目主权豁免、施工许可及合同条款落地参考。",
+      "metaDescription": "面对资本极薄的海外项目公司（SPV），拆解四级增信阶梯（见索即付保函、母公司增信、共管停工权、资产担保）与四维签约前尽调。",
       "tags": [
         "企业出海",
         "项目公司",
@@ -685,6 +728,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Contracting With a Low-Capital Overseas Project SPV: Due Diligence, Demand Bonds, and Parent Support",
       "description": "Contractors and equipment suppliers expanding overseas routinely face thinly capitalized project SPVs. This monograph analyzes limited-liability barriers, the four-tier credit-enhancement ladder (demand bonds, parent undertakings, escrow/suspension rights, property security), four-pillar due diligence, land and permit checks, sovereign-immunity waivers, and protective contract clauses.",
+      "metaDescription": "Contracting with low-capital overseas SPVs: four-tier credit enhancement (demand bonds, parent support, escrow, security), due diligence, and permit checks.",
       "tags": [
         "outbound-projects",
         "spv",
@@ -705,6 +749,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "境外建厂与工程总承包（EPC）：许可责任切分、工期延误索赔与付款节点风控",
       "description": "围绕境外工业厂房及基础设施 EPC 项目，系统拆解土地规划环评与施工许可的权责切分、无证抢工风险、FIDIC 2017 版 28 天索赔通知除斥机制、工期延长与延误费用及并发延误的区分、口头指令与变更管理、里程碑付款与留置金保函衔接，以及施工日志与争端裁决（DAAB）证据固定要点。",
+      "metaDescription": "解析境外建厂EPC项目许可责任切分、无证抢工风险、FIDIC 2017版28天索赔通知机制、工期与费用索赔区分及DAAB证据固定。",
       "tags": [
         "境外工程",
         "开工许可",
@@ -716,6 +761,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Overseas Plant & EPC Contracting: Permit Allocation, Delay Claims, and Milestone Payment Risk",
       "description": "A practical analysis of overseas industrial-plant and EPC contracting: dividing permit responsibilities between owner and contractor, the legal exposure of starting work before permits issue, the FIDIC 2017 28-day notice-bar regime, distinguishing EOT from prolongation cost and concurrent delay, variation-order traps, retention bonds and DLP release, and contemporaneous site records for DAAB or arbitration.",
+      "metaDescription": "Overseas plant and EPC risk allocation: owner vs contractor permits, FIDIC 2017 28-day notice bars, EOT vs cost claims, variations, and DAAB records.",
       "tags": [
         "overseas-epc",
         "permits",
@@ -736,6 +782,7 @@ export const BUILTIN_POSTS = [
     "zh": {
       "title": "境外合资公司（JV）实务：本地合作方尽调、僵局治理与可控退出安排",
       "description": "围绕出海企业在受限行业或重资源市场设立境外合资公司（JV）的核心痛点，系统解析外资持股上限与全资子公司取舍、本地合作方及隐名代持风险、一票否决与双签共管治理架构、反腐败合规（FCPA/UKBA）保证、僵局升级路径、锁定期与随售/领售及看跌/看涨期权退出设计，以及回购交割的仲裁地、币种与《纽约公约》执行衔接。",
+      "metaDescription": "梳理境外合资公司外资上限取舍、本地合作方尽调、一票否决与双签治理、反腐败条款、僵局升级以及期权退出与仲裁执行衔接。",
       "tags": [
         "境外合资",
         "本地合作方",
@@ -747,6 +794,7 @@ export const BUILTIN_POSTS = [
     "en": {
       "title": "Overseas Joint Ventures: Local-Partner Due Diligence, Governance Deadlock, and Exit Mechanics",
       "description": "A practitioner guide to structuring overseas joint ventures in restricted or resource-heavy markets: deciding between a local JV and wholly owned subsidiary, screening beneficial owners, PEPs, sanctions, and inflated land contributions, aligning reserved matters and dual-signatory controls with company articles, anti-bribery (FCPA/UKBA) covenants, tiered deadlock escalation, lock-up/ROFR/ROFO/tag/drag and put-call exits, and enforceable buyout settlement under the New York Convention.",
+      "metaDescription": "Structuring overseas JVs: foreign equity caps, partner vetting, reserved matters, anti-bribery covenants, deadlock escalation, put/call exits, and arbitration.",
       "tags": [
         "overseas-jv",
         "local-partner",

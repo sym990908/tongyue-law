@@ -1,6 +1,7 @@
 ---
 title: "Overseas Joint Ventures: Local-Partner Due Diligence, Governance Deadlock, and Exit Mechanics"
 description: "A practitioner guide to structuring overseas joint ventures in restricted or resource-heavy markets: deciding between a local JV and wholly owned subsidiary, screening beneficial owners, PEPs, sanctions, and inflated land contributions, aligning reserved matters and dual-signatory controls with company articles, anti-bribery (FCPA/UKBA) covenants, tiered deadlock escalation, lock-up/ROFR/ROFO/tag/drag and put-call exits, and enforceable buyout settlement under the New York Convention."
+metaDescription: "Structuring overseas JVs: foreign equity caps, partner vetting, reserved matters, anti-bribery covenants, deadlock escalation, put/call exits, and arbitration."
 pubDate: 2026-09-12
 category: equity
 series: outbound-investment

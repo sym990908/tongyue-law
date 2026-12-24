@@ -48,11 +48,12 @@ const zhPath = lang === 'zh' ? curPath : paired ? postPath(paired) : undefined;
 const enPath = lang === 'en' ? curPath : paired ? postPath(paired) : undefined;
 const switchHref = paired ? postPath(paired) : pathFor(otherLang(lang), 'blog');
 const pageTitle = `${post.data.title}｜${site.name[lang]}`;
+const seoDescription = post.data.metaDescription || post.data.description;
 ---
 <BaseLayout
   lang={lang}
   title={pageTitle}
-  description={post.data.description}
+  description={seoDescription}
   activeNav="blog"
   pageClass="article"
   ogType="article"

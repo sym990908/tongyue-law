@@ -27,6 +27,7 @@ function cleanLangSection(raw) {
   return {
     title: String(raw?.title ?? '').trim().slice(0, 160),
     description: String(raw?.description ?? '').trim().slice(0, 400),
+    metaDescription: String(raw?.metaDescription ?? '').trim().slice(0, 220),
     tags: cleanTags(raw?.tags),
     body: String(raw?.body ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 200000),
   };

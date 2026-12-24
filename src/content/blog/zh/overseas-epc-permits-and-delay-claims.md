@@ -1,6 +1,7 @@
 ---
 title: "境外建厂与工程总承包（EPC）：许可责任切分、工期延误索赔与付款节点风控"
 description: "围绕境外工业厂房及基础设施 EPC 项目，系统拆解土地规划环评与施工许可的权责切分、无证抢工风险、FIDIC 2017 版 28 天索赔通知除斥机制、工期延长与延误费用及并发延误的区分、口头指令与变更管理、里程碑付款与留置金保函衔接，以及施工日志与争端裁决（DAAB）证据固定要点。"
+metaDescription: "解析境外建厂EPC项目许可责任切分、无证抢工风险、FIDIC 2017版28天索赔通知机制、工期与费用索赔区分及DAAB证据固定。"
 pubDate: 2026-09-20
 category: cross-border
 series: outbound-investment

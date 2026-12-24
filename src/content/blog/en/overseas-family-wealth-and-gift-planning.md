@@ -1,6 +1,7 @@
 ---
 title: "Cross-Border Family Wealth Planning: Property Gifts, Life Insurance, Adult Guardianship, and Asset Mapping"
 description: "Practical cross-border succession planning covering parental home-purchase contributions (loans vs joint vs separate gifts), life-insurance beneficiary structuring and cash-value risks, voluntary adult guardianship versus LPA/Durable POA, trusts versus situs wills and CRS reporting, and an encrypted multi-jurisdictional asset inventory."
+metaDescription: "Cross-border family wealth planning: parental home contributions, life insurance beneficiaries, adult guardianship vs LPA, situs wills, and asset mapping."
 pubDate: 2026-10-20
 category: family
 series: cross-border-family

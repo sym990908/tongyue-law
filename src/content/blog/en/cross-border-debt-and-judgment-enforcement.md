@@ -1,6 +1,7 @@
 ---
 title: "Cross-Border Debt Recovery and Enforcement: Forum Selection, Arbitration, and Reciprocal Arrangements"
 description: "Winning a judgment does not automatically recover funds. Drawing on the 2023-revised Civil Procedure Law, the New York Convention, the 2024 Mainland–Hong Kong reciprocal judgment arrangement, and the 2019 arbitral interim measures framework, this guide breaks down forum choice, clause drafting, quiet asset tracing, and end-to-end recovery governance."
+metaDescription: "Cross-border debt recovery under the 2023 Civil Procedure Law, New York Convention, and 2024 Mainland–HK reciprocal arrangement—forum choice and asset tracing."
 pubDate: 2026-12-14
 category: cross-border
 series: cross-border-litigation

@@ -1,6 +1,7 @@
 ---
 title: "Piercing the Corporate Veil: Holding Shareholders and Actual Controllers Jointly Liable"
 description: "A practitioner analysis of the 2023-revised Company Law Arts. 23, 54, 88, 180, 192, and 226—covering vertical and lateral veil piercing, single-owner burden reversal, shadow-director liability, trial-vs-execution joinder forks, and group-company separateness compliance."
+metaDescription: "Piercing the corporate veil under 2023 Company Law Arts. 23, 54, 88, 192, and 226—vertical/lateral piercing, single-owner burden shift, and joinder paths."
 pubDate: 2026-11-04
 category: equity
 series: startup-equity

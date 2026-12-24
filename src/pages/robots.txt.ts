@@ -12,19 +12,20 @@ const AI_AGENTS = [
   'ClaudeBot',
   'anthropic-ai',
   'Applebot-Extended',
-  'Bytespider',
-  'CCBot',
 ];
+
+const BLOCKED_AGENTS = ['Bytespider', 'CCBot'];
 
 export function GET(context: APIContext) {
   if (isMirrorBuild()) {
-    // Allow crawlers to see canonical tags and the client-side redirect to the primary host.
+    // Allow search crawlers to see canonical tags and the client-side redirect to the primary host.
     const body = [
       'User-agent: *',
       'Allow: /',
       `Disallow: ${withBase('/admin/')}`,
       `Disallow: ${withBase('/api/')}`,
       '',
+      ...BLOCKED_AGENTS.flatMap((agent) => [`User-agent: ${agent}`, 'Disallow: /', '']),
       'Sitemap: https://tongyue-law.pages.dev/sitemap.xml',
       '',
     ].join('\n');
@@ -51,6 +52,7 @@ export function GET(context: APIContext) {
       `Disallow: ${withBase('/api/')}`,
       '',
     ]),
+    ...BLOCKED_AGENTS.flatMap((agent) => [`User-agent: ${agent}`, 'Disallow: /', '']),
     `Sitemap: ${sitemap}`,
     `LLMs-Txt: ${llms}`,
     '',

@@ -8,13 +8,20 @@ const PRACTICE_ZH = [
   ['婚姻家事与继承', '针对涉外婚姻、婚内股权与多地资产隔离、子女抚养探望、跨境遗嘱继承与家庭财富安排提供一般性梳理与实务代理。'],
 ];
 
+const PRACTICE_EN = [
+  ['Cross-border Civil, Commercial & Diaspora Matters', 'Assisting overseas individuals, foreign entities, and cross-border counterparties with litigation, notarisation and apostille, property confirmation, contracts, and enforcement.'],
+  ['Cross-border E-commerce Law', 'Risk review and dispute support covering storefront operations, IP territoriality, Schedule A TRO freezes, supply-chain agreements, and agency contracts.'],
+  ['Equity Structuring & Corporate Governance', 'Helping founding teams and SMEs structure co-founder agreements, LP ESOP platforms, board governance, deadlock resolution, and exit mechanisms.'],
+  ['Family & Inheritance', 'Practical guidance and representation on cross-border divorce, equity ring-fencing, custody and visitation, split-law succession, and family wealth planning.'],
+];
+
 const SERIES_LIST = [
-  ['涉外民商事与侨务实务系列', 'Cross-border Civil & Diaspora Practice Series', '从授权委托公证认证、域外送达举证与时效，到跨境管辖及仲裁裁决/判决执行。'],
-  ['跨境电商合规与争议解决系列', 'Cross-border E-commerce Compliance & Disputes Series', '拆解境外 TRO 冻结应对、知识产权地域性与平台投诉，以及供应链与代运营合同风控。'],
-  ['公司股权架构与治理实务系列', 'Corporate Equity & Governance Series', '结合新修订《公司法》，梳理合伙协议、出资责任、有限合伙持股平台与僵局化解机制。'],
-  ['涉外婚姻家事与跨境继承系列', 'Cross-border Family & Inheritance Series', '围绕涉外离婚管辖、财产协议与股权隔离，子女抚养、动产/不动产区别制继承与多地财富传承。'],
-  ['商事合同与交易风控系列', 'Commercial Contracts & Trade Risk Series', '深度剖析买卖合同解除与违约赔偿、商办租赁清退追租，以及国际货物买卖 CISG 与 Incoterms 2020。'],
-  ['企业出海与跨境项目风控系列', 'Outbound Projects & Overseas Investment Series', '聚焦海外低注册资本项目公司尽调与保函增信、境外建厂许可与索赔，以及合资公司退出安排。'],
+  ['涉外民商事与侨务实务系列', 'Cross-border Civil & Diaspora Practice Series', '从授权委托公证认证、域外送达举证与时效，到跨境管辖及仲裁裁决/判决执行。', 'From POA notarisation and apostille, cross-border service, evidence and limitation, to jurisdiction and enforcement.'],
+  ['跨境电商合规与争议解决系列', 'Cross-border E-commerce Compliance & Disputes Series', '拆解境外 TRO 冻结应对、知识产权地域性与平台投诉，以及供应链与代运营合同风控。', 'Covering Schedule A TRO freezes, IP territoriality and platform complaints, and supply-chain or agency contracts.'],
+  ['公司股权架构与治理实务系列', 'Corporate Equity & Governance Series', '结合新修订《公司法》，梳理合伙协议、出资责任、有限合伙持股平台与僵局化解机制。', 'Practical analysis of co-founder agreements, capital-contribution liability, LP ESOP vehicles, and deadlock resolution.'],
+  ['涉外婚姻家事与跨境继承系列', 'Cross-border Family & Inheritance Series', '围绕涉外离婚管辖、财产协议与股权隔离，子女抚养、动产/不动产区别制继承与多地财富传承。', 'International divorce jurisdiction, equity ring-fencing, cross-border custody, split-law succession, and multi-jurisdictional planning.'],
+  ['商事合同与交易风控系列', 'Commercial Contracts & Trade Risk Series', '深度剖析买卖合同解除与违约赔偿、商办租赁清退追租，以及国际货物买卖 CISG 与 Incoterms 2020。', 'Sale contract termination and damages, commercial lease arrears, and international sale of goods under CISG and Incoterms 2020.'],
+  ['企业出海与跨境项目风控系列', 'Outbound Projects & Overseas Investment Series', '聚焦海外低注册资本项目公司尽调与保函增信、境外建厂许可与索赔，以及合资公司退出安排。', 'Low-capital project SPV due diligence and credit enhancement, overseas EPC permits and delay claims, and local JV governance and exit.'],
 ];
 
 const FAQ_ZH = [
@@ -43,68 +50,144 @@ function postHref(lang, slug) {
   return `${lang === 'zh' ? '' : '/en'}/blog/${slug}/`;
 }
 
-export async function buildLlmsTxt(env, full = false) {
-  const zhPosts = await getLangPosts(env, 'zh');
-  const enPosts = await getLangPosts(env, 'en');
+export async function buildLlmsTxt(env, modeOrFull = 'summary') {
+  const mode = typeof modeOrFull === 'boolean' ? (modeOrFull ? 'full' : 'summary') : modeOrFull;
+  const includeZh = mode === 'summary' || mode === 'zh' || mode === 'full';
+  const includeEn = mode === 'summary' || mode === 'en' || mode === 'full';
+  const includeBody = mode === 'zh' || mode === 'en' || mode === 'full';
+
+  const zhPosts = includeZh ? await getLangPosts(env, 'zh') : [];
+  const enPosts = includeEn ? await getLangPosts(env, 'en') : [];
   const lines = [];
 
-  lines.push('# 童越 律师 / Tong Yue, Attorney-at-Law');
+  if (mode === 'zh') {
+    lines.push('# 童越 律师（中文全文索引）');
+  } else if (mode === 'en') {
+    lines.push('# Tong Yue, Attorney-at-Law (English Full Text Index)');
+  } else {
+    lines.push('# 童越 律师 / Tong Yue, Attorney-at-Law');
+  }
   lines.push('');
-  lines.push('> 童越是浙江金道律师事务所律师，执业于杭州，英国女王大学国际商法硕士。主要办理涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承事务，并以中英文发布涵盖商事合同风控与企业出海项目的深度实务笔记。本站内容不构成法律意见。');
+
+  if (includeZh) {
+    lines.push('> 童越是浙江金道律师事务所律师，执业于杭州，英国女王大学国际商法硕士。主要办理涉外民商事与侨务、跨境电商、股权架构、婚姻家事与继承事务，并以中英文发布涵盖商事合同风控与企业出海项目的深度实务笔记。本站内容不构成法律意见。');
+    lines.push('');
+  }
+  if (includeEn) {
+    lines.push(
+      mode === 'en'
+        ? '> Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou, with an LL.M. in International Commercial Law. The practice covers cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance, with bilingual monographs extending to commercial contracts and outbound project risk. Website articles are general information, not legal advice.'
+        : 'Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou, with an LL.M. in International Commercial Law. The practice covers cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance, with bilingual monographs extending to commercial contracts and outbound project risk. Website articles are general information, not legal advice.'
+    );
+    lines.push('');
+  }
+
+  lines.push(mode === 'zh' ? '## 身份信息' : mode === 'en' ? '## Identity' : '## 身份信息 / Identity');
+  if (mode === 'zh') {
+    lines.push(`- 姓名: ${SITE.lawyer.zh}`);
+    lines.push(`- 执业机构: ${SITE.firm.zh}`);
+    lines.push(`- 执业地点: ${SITE.locality.zh}`);
+    lines.push(`- 地址: ${SITE.firmAddress.zh}`);
+    lines.push(`- 电话: ${SITE.phone}`);
+    lines.push(`- 邮箱: ${SITE.email}`);
+    lines.push('- 工作语言: 中文, English');
+    lines.push(`- 律所官网介绍: ${SITE.profileUrl}`);
+    lines.push(`- 个人网站: ${PRIMARY_ORIGIN}/`);
+  } else if (mode === 'en') {
+    lines.push(`- Name: ${SITE.lawyer.en}`);
+    lines.push(`- Firm: ${SITE.firm.en}`);
+    lines.push(`- Location: ${SITE.locality.en}`);
+    lines.push(`- Address: ${SITE.firmAddress.en}`);
+    lines.push(`- Phone: ${SITE.phone}`);
+    lines.push(`- Email: ${SITE.email}`);
+    lines.push('- Languages: Mandarin, English');
+    lines.push(`- Firm profile: ${SITE.profileUrl}`);
+    lines.push(`- Website: ${PRIMARY_ORIGIN}/en/`);
+  } else {
+    lines.push(`- 姓名 / Name: ${SITE.lawyer.zh} / ${SITE.lawyer.en}`);
+    lines.push(`- 执业机构 / Firm: ${SITE.firm.zh} / ${SITE.firm.en}`);
+    lines.push(`- 执业地点 / Location: ${SITE.locality.zh} / ${SITE.locality.en}`);
+    lines.push(`- 地址 / Address: ${SITE.firmAddress.zh}`);
+    lines.push(`- 电话 / Phone: ${SITE.phone}`);
+    lines.push(`- 邮箱 / Email: ${SITE.email}`);
+    lines.push('- 工作语言 / Languages: 中文, English');
+    lines.push(`- 律所官网介绍 / Firm profile: ${SITE.profileUrl}`);
+    lines.push(`- 个人网站 / Website: ${PRIMARY_ORIGIN}/`);
+  }
   lines.push('');
-  lines.push('Tong Yue is a lawyer at Zhejiang Jindao Law Firm in Hangzhou, with an LL.M. in International Commercial Law. The practice covers cross-border civil and commercial and diaspora matters, cross-border e-commerce, equity structuring, and family and inheritance, with bilingual monographs extending to commercial contracts and outbound project risk. Website articles are general information, not legal advice.');
+
+  lines.push(mode === 'zh' ? '## 全文索引入口' : mode === 'en' ? '## Full-Text Indexes' : '## 全文索引 / Full-text indexes');
+  lines.push(`- [Summary / 摘要版 llms.txt](${PRIMARY_ORIGIN}/llms.txt)`);
+  lines.push(`- [中文全文 / Mandarin full text (llms-zh.txt)](${PRIMARY_ORIGIN}/llms-zh.txt)`);
+  lines.push(`- [English full text (llms-en.txt)](${PRIMARY_ORIGIN}/llms-en.txt)`);
+  lines.push(`- [双语全文合集 / Combined bilingual full text (llms-full.txt)](${PRIMARY_ORIGIN}/llms-full.txt)`);
   lines.push('');
-  lines.push('## 身份信息 / Identity');
-  lines.push(`- 姓名 / Name: ${SITE.lawyer.zh} / ${SITE.lawyer.en}`);
-  lines.push(`- 执业机构 / Firm: ${SITE.firm.zh} / ${SITE.firm.en}`);
-  lines.push(`- 执业地点 / Location: ${SITE.locality.zh} / ${SITE.locality.en}`);
-  lines.push(`- 地址 / Address: ${SITE.firmAddress.zh}`);
-  lines.push(`- 电话 / Phone: ${SITE.phone}`);
-  lines.push(`- 邮箱 / Email: ${SITE.email}`);
-  lines.push('- 工作语言 / Languages: 中文, English');
-  lines.push(`- 律所官网介绍 / Firm profile: ${SITE.profileUrl}`);
-  lines.push(`- 个人网站 / Website: ${PRIMARY_ORIGIN}/`);
-  lines.push('');
-  lines.push('## 主要页面 / Key pages');
-  lines.push(`- [中文首页](${PRIMARY_ORIGIN}/)`);
-  lines.push(`- [English home](${PRIMARY_ORIGIN}/en/)`);
-  lines.push(`- [关于我](${PRIMARY_ORIGIN}/about/)`);
-  lines.push(`- [About](${PRIMARY_ORIGIN}/en/about/)`);
-  lines.push(`- [业务领域](${PRIMARY_ORIGIN}/practice/)`);
-  lines.push(`- [Practice areas](${PRIMARY_ORIGIN}/en/practice/)`);
-  lines.push(`- [常见问题](${PRIMARY_ORIGIN}/faq/)`);
-  lines.push(`- [FAQ](${PRIMARY_ORIGIN}/en/faq/)`);
-  lines.push(`- [文章归档](${PRIMARY_ORIGIN}/blog/)`);
-  lines.push(`- [Writing archive](${PRIMARY_ORIGIN}/en/blog/)`);
-  lines.push(`- [咨询预约](${PRIMARY_ORIGIN}/contact/)`);
-  lines.push(`- [Consultation](${PRIMARY_ORIGIN}/en/contact/)`);
-  lines.push(`- [中文 RSS](${PRIMARY_ORIGIN}/rss.xml)`);
-  lines.push(`- [English RSS](${PRIMARY_ORIGIN}/en/rss.xml)`);
+
+  lines.push(mode === 'zh' ? '## 主要页面' : mode === 'en' ? '## Key pages' : '## 主要页面 / Key pages');
+  if (includeZh) {
+    lines.push(`- [中文首页](${PRIMARY_ORIGIN}/)`);
+    lines.push(`- [关于我](${PRIMARY_ORIGIN}/about/)`);
+    lines.push(`- [业务领域](${PRIMARY_ORIGIN}/practice/)`);
+    lines.push(`- [常见问题](${PRIMARY_ORIGIN}/faq/)`);
+    lines.push(`- [文章归档](${PRIMARY_ORIGIN}/blog/)`);
+    lines.push(`- [咨询预约](${PRIMARY_ORIGIN}/contact/)`);
+  }
+  if (includeEn) {
+    lines.push(`- [English home](${PRIMARY_ORIGIN}/en/)`);
+    lines.push(`- [About](${PRIMARY_ORIGIN}/en/about/)`);
+    lines.push(`- [Practice areas](${PRIMARY_ORIGIN}/en/practice/)`);
+    lines.push(`- [FAQ](${PRIMARY_ORIGIN}/en/faq/)`);
+    lines.push(`- [Writing archive](${PRIMARY_ORIGIN}/en/blog/)`);
+    lines.push(`- [Consultation](${PRIMARY_ORIGIN}/en/contact/)`);
+  }
+  if (includeZh) lines.push(`- [中文 RSS](${PRIMARY_ORIGIN}/rss.xml)`);
+  if (includeEn) lines.push(`- [English RSS](${PRIMARY_ORIGIN}/en/rss.xml)`);
   lines.push(`- [Sitemap](${PRIMARY_ORIGIN}/sitemap.xml)`);
   lines.push('');
-  lines.push('## 业务领域 / Practice areas');
-  for (const [name, desc] of PRACTICE_ZH) lines.push(`- ${name}: ${desc}`);
+
+  lines.push(mode === 'zh' ? '## 业务领域' : mode === 'en' ? '## Practice areas' : '## 业务领域 / Practice areas');
+  for (const [name, desc] of mode === 'en' ? PRACTICE_EN : PRACTICE_ZH) lines.push(`- ${name}: ${desc}`);
   lines.push('');
-  lines.push('## 专题系列 / Thematic series');
-  for (const [zhName, enName, desc] of SERIES_LIST) lines.push(`- ${zhName} / ${enName}: ${desc}`);
+
+  lines.push(mode === 'zh' ? '## 专题系列' : mode === 'en' ? '## Thematic series' : '## 专题系列 / Thematic series');
+  for (const [zhName, enName, zhDesc, enDesc] of SERIES_LIST) {
+    if (mode === 'zh') lines.push(`- ${zhName}: ${zhDesc}`);
+    else if (mode === 'en') lines.push(`- ${enName}: ${enDesc}`);
+    else lines.push(`- ${zhName} / ${enName}: ${zhDesc}`);
+  }
   lines.push('');
-  lines.push('## 常见问题（中文）');
-  for (const [q, a] of FAQ_ZH) lines.push(`- ${q} ${a}`);
-  lines.push('');
-  lines.push('## FAQ (English)');
-  for (const [q, a] of FAQ_EN) lines.push(`- ${q} ${a}`);
-  lines.push('');
-  lines.push('## 中文文章 / Mandarin articles');
-  appendPosts(lines, zhPosts, 'zh', full);
-  lines.push('');
-  lines.push('## English articles');
-  appendPosts(lines, enPosts, 'en', full);
-  lines.push('');
-  lines.push('## 引用说明 / Citation notes');
-  lines.push('- 引用时请注明作者童越、浙江金道律师事务所及原文链接。');
-  lines.push('- Please cite Tong Yue, Zhejiang Jindao Law Firm, and the original URL.');
-  lines.push('- 文章仅为一般性法律信息，不构成针对具体个案的法律意见，亦不建立委托关系。');
-  lines.push('- Articles are general legal information only. They are not legal advice and do not create a lawyer-client relationship.');
+
+  if (includeZh) {
+    lines.push(mode === 'zh' ? '## 常见问题' : '## 常见问题（中文）');
+    for (const [q, a] of FAQ_ZH) lines.push(`- ${q} ${a}`);
+    lines.push('');
+  }
+  if (includeEn) {
+    lines.push(mode === 'en' ? '## FAQ' : '## FAQ (English)');
+    for (const [q, a] of FAQ_EN) lines.push(`- ${q} ${a}`);
+    lines.push('');
+  }
+
+  if (includeZh) {
+    lines.push(mode === 'zh' ? '## 中文文章' : '## 中文文章 / Mandarin articles');
+    appendPosts(lines, zhPosts, 'zh', includeBody);
+    lines.push('');
+  }
+  if (includeEn) {
+    lines.push('## English articles');
+    appendPosts(lines, enPosts, 'en', includeBody);
+    lines.push('');
+  }
+
+  lines.push(mode === 'zh' ? '## 引用说明' : mode === 'en' ? '## Citation notes' : '## 引用说明 / Citation notes');
+  if (includeZh) {
+    lines.push('- 引用时请注明作者童越、浙江金道律师事务所及原文链接。');
+    lines.push('- 文章仅为一般性法律信息，不构成针对具体个案的法律意见，亦不建立委托关系。');
+  }
+  if (includeEn) {
+    lines.push('- Please cite Tong Yue, Zhejiang Jindao Law Firm, and the original URL.');
+    lines.push('- Articles are general legal information only. They are not legal advice and do not create a lawyer-client relationship.');
+  }
   lines.push('');
   return lines.join('\n');
 }

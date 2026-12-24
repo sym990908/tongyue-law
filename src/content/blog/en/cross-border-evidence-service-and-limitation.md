@@ -1,6 +1,7 @@
 ---
 title: "Cross-Border Service, Foreign Evidence Review, and Limitation Periods in Practice"
 description: "A practitioner guide to the expanded service routes in Article 283 of the 2023-revised Civil Procedure Law, Hague Service Convention Article 10(a) objections, tiered admissibility of foreign evidence, digital preservation checklists, model contract notice clauses, and cross-border limitation choice-of-law rules including the four-year trade period."
+metaDescription: "Cross-border service routes under Civil Procedure Law Art. 283, Hague Art. 10(a) objections, foreign evidence review, e-preservation, and limitation rules."
 pubDate: 2026-12-16
 category: cross-border
 series: cross-border-litigation

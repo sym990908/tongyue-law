@@ -1,6 +1,7 @@
 ---
 title: "Multi-Entity Structures for Cross-Border Brands: IP Holding, Storefront Isolation, and Capital Compliance"
 description: "When cross-border consumer brands scale across marketplaces and regions, ad-hoc matrices built on borrowed IDs and shell companies routinely unravel during freezes, tax audits, or M&A exits. This guide compares core onshore/offshore vehicles, details a three-layer IP/supply-chain/storefront model, covers related-account separation, transfer pricing, model IP licensing terms, ODI and SAFE Circular 37 boundaries, and investor due-diligence readiness."
+metaDescription: "Scaling cross-border brands with a three-layer IP, supply-chain, and storefront structure—covering entity isolation, licensing, ODI, and Circular 37 rules."
 pubDate: 2026-11-08
 category: ecommerce
 series: cross-border-ecommerce

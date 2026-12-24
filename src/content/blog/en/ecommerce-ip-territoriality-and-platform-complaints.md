@@ -1,6 +1,7 @@
 ---
 title: "IP Territoriality and Platform Complaints: Trademarks, APEX, and the DMCA Jurisdiction Trap"
 description: "A practical breakdown of USPTO use-in-commerce audits versus EUIPO/UKIPO first-to-file rules, Madrid Protocol trade-offs, Brand Registry verification red lines, Amazon APEX utility-patent evaluations, the 17 U.S.C. § 512(g)(3)(D) DMCA jurisdiction trap, and tiered pre-launch FTO screening."
+metaDescription: "USPTO vs EUIPO/UKIPO trademark rules, Madrid trade-offs, Brand Registry audits, Amazon APEX utility evaluations, and the DMCA counter-notice jurisdiction trap."
 pubDate: 2026-12-10
 category: ecommerce
 series: cross-border-ecommerce

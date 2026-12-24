@@ -1,6 +1,7 @@
 ---
 title: "Cross-Border E-Commerce Compliance: Export Rebates, VAT/Sales Tax, and Consumer Data Privacy"
 description: "Scaling cross-border sellers into European and U.S. markets triggers overlapping duties across customs export modes, VAT rebates, EU OSS/IOSS and UK VAT, U.S. post-Wayfair sales tax, product-safety markings, and consumer privacy under GDPR, CCPA/CPRA, and PIPL. This analysis maps statutory boundaries and audit-ready records."
+metaDescription: "Cross-border e-commerce compliance across customs export modes, VAT rebates, EU OSS/IOSS, UK VAT, U.S. sales tax, GDPR, CCPA/CPRA, and PIPL privacy duties."
 pubDate: 2026-11-12
 category: ecommerce
 series: cross-border-ecommerce

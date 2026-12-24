@@ -124,6 +124,11 @@ for (const f of htmlFiles) {
     blogPostCount += 1;
     const phrase = isEn ? 'does not constitute legal advice' : '不构成针对任何特定事务的法律意见';
     if (!text.includes(phrase)) errors.push(`${rel}: blog post missing compliance disclaimer`);
+    const metaDescMatch = html.match(/<meta name="description" content="([^"]*)"/);
+    const metaLen = metaDescMatch ? metaDescMatch[1].length : 0;
+    if (!metaLen) errors.push(`${rel}: missing meta description`);
+    else if (isEn && metaLen > 165) errors.push(`${rel}: EN meta description too long (${metaLen} > 165)`);
+    else if (!isEn && metaLen > 105) errors.push(`${rel}: ZH meta description too long (${metaLen} > 105)`);
   }
 
   if (CORE_PAGES.includes(rel) || CORE_PAGES.includes(rel.replace(/^en\//, ''))) {
@@ -194,6 +199,12 @@ if (mirrorRobots) {
   if (robots && !robots.includes('Allow: /api/media/')) errors.push('robots.txt: missing Allow: /api/media/ for uploaded article images');
   if (robots && !robots.includes('Disallow: /admin/')) errors.push('robots.txt: missing admin disallow');
 }
+if (robots && !/User-agent:\s*Bytespider\r?\nDisallow:\s*\//.test(robots)) {
+  errors.push('robots.txt: missing Bytespider Disallow: / rule');
+}
+if (robots && !/User-agent:\s*CCBot\r?\nDisallow:\s*\//.test(robots)) {
+  errors.push('robots.txt: missing CCBot Disallow: / rule');
+}
 
 const sitemap = await readDist('sitemap.xml');
 if (sitemap && !sitemap.includes('<lastmod>')) errors.push('sitemap.xml: missing lastmod');
@@ -234,13 +245,21 @@ if (llms && !llms.includes('童越')) errors.push('llms.txt: missing lawyer name
 if (llms && !llms.includes('Tong Yue')) errors.push('llms.txt: missing English name');
 if (llms && !llms.includes('浙江金道律师事务所')) errors.push('llms.txt: missing firm name');
 if (llms && !llms.includes('FAQ (English)')) errors.push('llms.txt: missing English FAQ section');
+if (llms && !llms.includes('llms-zh.txt')) errors.push('llms.txt: missing llms-zh.txt link');
+if (llms && !llms.includes('llms-en.txt')) errors.push('llms.txt: missing llms-en.txt link');
 
+const llmsZh = await readDist('llms-zh.txt');
+const llmsEn = await readDist('llms-en.txt');
 const llmsFull = await readDist('llms-full.txt');
 if (llmsFull && llmsFull.length < llms.length) errors.push('llms-full.txt: shorter than llms.txt');
+if (llmsZh && llmsFull && llmsZh.length >= llmsFull.length) errors.push('llms-zh.txt: should be smaller than llms-full.txt');
+if (llmsEn && llmsFull && llmsEn.length >= llmsFull.length) errors.push('llms-en.txt: should be smaller than llms-full.txt');
 if (llmsFull && llmsFull.includes('| : | : |')) errors.push('llms-full.txt: contains broken table separator artifacts');
+if (llmsZh && llmsZh.includes('| : | : |')) errors.push('llms-zh.txt: contains broken table separator artifacts');
+if (llmsEn && !llmsEn.includes('cross-border')) errors.push('llms-en.txt: hyphens stripped from English text');
 if (llmsFull && !llmsFull.includes('cross-border')) errors.push('llms-full.txt: hyphens stripped from English text');
 
-for (const [name, content] of [['llms.txt', llms], ['llms-full.txt', llmsFull]]) {
+for (const [name, content] of [['llms.txt', llms], ['llms-zh.txt', llmsZh], ['llms-en.txt', llmsEn], ['llms-full.txt', llmsFull]]) {
   if (!content) continue;
   for (const w of BANNED_ZH) {
     const idx = content.indexOf(w);

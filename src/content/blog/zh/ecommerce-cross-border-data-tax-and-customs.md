@@ -1,6 +1,7 @@
 ---
 title: "跨境电商出口退税、VAT/销售税与消费者数据隐私合规边界"
 description: "跨境卖家拓展欧美市场时，常同时面对海关出口监管模式、无票采购与退税稽查、欧盟 OSS/IOSS 与英国 VAT、美国 Wayfair 经济关联销售税、产品合规标识以及 GDPR、CCPA/CPRA 与 PIPL 双向数据要求。本文结合现行法规与实务核查要点，梳理跨税关与隐私条线的合规边界及留痕机制。"
+metaDescription: "梳理跨境电商出口监管与退税核查、欧盟OSS/IOSS与英国VAT、美国经济关联销售税，以及GDPR、CCPA与PIPL数据合规边界。"
 pubDate: 2026-11-12
 category: ecommerce
 series: cross-border-ecommerce

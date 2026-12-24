@@ -1,6 +1,7 @@
 ---
 title: "Appointing Local Counsel from Abroad: Powers of Attorney, Notarisation, and Apostille in Practice"
 description: "A practitioner-grade guide to preparing overseas powers of attorney, corporate incumbency records, Hague Apostille certificates, common-law notarisation, itemised special authority clauses, same-person declarations, certified translations, and 30-day statutory timelines."
+metaDescription: "How to prepare overseas powers of attorney, corporate incumbency records, Hague Apostilles, special authority clauses, and 30-day statutory timelines."
 pubDate: 2026-12-18
 category: cross-border
 series: cross-border-litigation

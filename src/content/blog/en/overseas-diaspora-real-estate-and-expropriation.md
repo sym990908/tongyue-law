@@ -1,6 +1,7 @@
 ---
 title: "Domestic Property Owned by Overseas Residents: Title Confirmation, Management, and Expropriation Compensation"
 description: "Addressing legacy title certificates and nominee-holding risks, preventing unauthorised subleasing or disposal under property-management POAs, state-owned vs. collective land expropriation procedures, household resettlement claims, administrative and civil remedies, cross-border FX remittance, and a bilingual limited-authority POA template."
+metaDescription: "Protecting domestic property owned by overseas residents: legacy titles, management POAs, expropriation compensation, FX remittance, and model authority text."
 pubDate: 2026-11-16
 category: cross-border
 series: cross-border-litigation

@@ -1,6 +1,7 @@
 ---
 title: "Cross-Border Private Lending, Remittance Evidence, and Recovery of Stored Property"
 description: "Distinguishing cross-border transfers across loans, equity, and gifts; applying Civil Code Art. 679 delivery-based validity and the four-times LPR interest cap; tracing multi-hop FX remittances; recovering stored goods against lien and set-off defences; and drafting bilingual debt-confirmation settlements."
+metaDescription: "Distinguishing loans, equity, and gifts in cross-border transfers, Art. 679 validity, 4× LPR cap, multi-hop FX proof, and stored-goods recovery."
 pubDate: 2026-11-20
 category: cross-border
 series: cross-border-litigation

@@ -1,6 +1,7 @@
 ---
 title: "Commercial Lease Arrears, Termination, Premises Recovery, and Fit-Out Residual Valuation"
 description: "A practitioner guide for landlords and tenants navigating commercial lease defaults: why self-help lockouts and utility cutoffs backfire, termination notice mechanics and validity checks, preventing double recovery across arrears/rent-free clawbacks/occupation fees/deposits, vacant-premises mitigation, fit-out residual allocation matrices, notarized clearance of abandoned property, and bilingual model handover clauses."
+metaDescription: "Handling commercial lease defaults: illegal self-help lockouts, notice validity, preventing double recovery, fit-out valuation, and notarized clearance."
 pubDate: 2026-10-10
 category: cross-border
 series: commercial-contracts

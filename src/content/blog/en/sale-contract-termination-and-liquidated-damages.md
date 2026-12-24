@@ -1,6 +1,7 @@
 ---
 title: "Commercial Sale Contract Termination, Refunds, and Damages: Evidence, Mitigation, and Negotiation"
 description: "A practitioner guide under the Civil Code and 2023 Contract Book General Provisions Interpretation covering contractual and statutory termination, notice delivery and substantive review, refund and goods unwinding, substitute-transaction expected profit, mitigation, the 30% liquidated-damages threshold, inspection windows, and enforceable settlement drafting."
+metaDescription: "Commercial sale contract termination under the Civil Code: notice validity, refunds, mitigation, 30% liquidated-damages threshold, and settlement drafting."
 pubDate: 2026-10-15
 category: cross-border
 series: commercial-contracts

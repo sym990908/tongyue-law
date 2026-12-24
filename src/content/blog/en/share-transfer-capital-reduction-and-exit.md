@@ -1,6 +1,7 @@
 ---
 title: "Share Transfers, Capital Reductions, and Exit: Procedures, Tax, and Liability Under the 2023 Company Law"
 description: "A structured guide comparing share transfers, pro-rata and targeted capital reductions, and company repurchases/VAM exits under the 2023-revised Company Law Arts. 84–89, 162, and 224–226—covering notice deadlines, transferor liability, tax reassessment rules, and closing checklists."
+metaDescription: "Comparing share transfers, capital reductions, and repurchases under 2023 Company Law Arts. 84–89, 162, and 224–226—notice rules, tax, and closing checklists."
 pubDate: 2026-10-30
 category: equity
 series: startup-equity

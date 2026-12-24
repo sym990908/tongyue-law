@@ -1,6 +1,7 @@
 ---
 title: "International Sale of Goods: CISG Application, Incoterms® 2020 Risk Transfer, and Quality Notices"
 description: "Short governing-law clauses often trigger the CISG silently, while misusing CIF, FOB, EXW, or DDP creates severe risk, insurance, and tax gaps. This guide explains CISG scope, Incoterms® 2020 traps, inspection notice windows, fundamental breach, and contract-drafting alignment."
+metaDescription: "Avoid silent CISG triggers and Incoterms 2020 risk or tax gaps. Practical guide to exclusion clauses, risk transfer, inspection notices, and breach remedies."
 pubDate: 2026-10-05
 category: cross-border
 series: commercial-contracts

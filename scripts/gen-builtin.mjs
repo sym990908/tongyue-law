@@ -54,8 +54,8 @@ for (const lang of ['zh', 'en']) {
       pubDate: String(data.pubDate || '').slice(0, 10),
       updatedDate: data.updatedDate ? String(data.updatedDate).slice(0, 10) : '',
       draft: Boolean(data.draft),
-      zh: { title: '', description: '', tags: [], body: '' },
-      en: { title: '', description: '', tags: [], body: '' },
+      zh: { title: '', description: '', metaDescription: '', tags: [], body: '' },
+      en: { title: '', description: '', metaDescription: '', tags: [], body: '' },
     };
     if (data.category) cur.category = data.category;
     if (data.series) cur.series = data.series;
@@ -65,6 +65,7 @@ for (const lang of ['zh', 'en']) {
     cur[lang] = {
       title: data.title || '',
       description: data.description || '',
+      metaDescription: data.metaDescription || '',
       tags: Array.isArray(data.tags) ? data.tags : [],
       body,
     };

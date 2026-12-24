@@ -1,6 +1,7 @@
 ---
 title: "Before Signing a Co-founder Equity Agreement: Seven Essential Clauses Under the 2023-Revised Company Law"
 description: "An in-depth practitioner guide to the 2023-revised Company Law—five-year paid-in capital and transition deadlines, board verification and forfeiture, accelerated contributions, transferor secondary liability, and dissenting repurchase—paired with vesting, leaver pricing, non-competes, IP ring-fencing, and charter alignment."
+metaDescription: "Key clauses for co-founder agreements under the 2023-revised Company Law: 5-year capital deadlines, vesting, leaver pricing, non-competes, and IP ownership."
 pubDate: 2026-12-05
 category: equity
 series: startup-equity

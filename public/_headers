@@ -21,6 +21,12 @@
 /llms.txt
   Cache-Control: public, max-age=300
 
+/llms-zh.txt
+  Cache-Control: public, max-age=300
+
+/llms-en.txt
+  Cache-Control: public, max-age=300
+
 /llms-full.txt
   Cache-Control: public, max-age=300
 

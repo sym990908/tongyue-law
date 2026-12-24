@@ -1,6 +1,7 @@
 ---
 title: "Overseas Plant & EPC Contracting: Permit Allocation, Delay Claims, and Milestone Payment Risk"
 description: "A practical analysis of overseas industrial-plant and EPC contracting: dividing permit responsibilities between owner and contractor, the legal exposure of starting work before permits issue, the FIDIC 2017 28-day notice-bar regime, distinguishing EOT from prolongation cost and concurrent delay, variation-order traps, retention bonds and DLP release, and contemporaneous site records for DAAB or arbitration."
+metaDescription: "Overseas plant and EPC risk allocation: owner vs contractor permits, FIDIC 2017 28-day notice bars, EOT vs cost claims, variations, and DAAB records."
 pubDate: 2026-09-20
 category: cross-border
 series: outbound-investment
