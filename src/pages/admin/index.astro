@@ -75,23 +75,6 @@ const assetV = String(Date.now());
         </div>
 
         <form id="post-form" novalidate>
-          <div class="editor-meta-grid">
-            <div class="field">
-              <label for="ed-category">分类</label>
-              <select id="ed-category">
-                <option value="cross-border">涉外与侨务 / Cross-border &amp; Diaspora</option>
-                <option value="ecommerce">跨境电商 / Cross-border E-commerce</option>
-                <option value="equity">股权架构 / Equity Structuring</option>
-                <option value="family">婚姻家事与继承 / Family &amp; Inheritance</option>
-                <option value="notes">执业随笔 / Practice Notes</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="ed-date">发布日期</label>
-              <input id="ed-date" type="date" />
-            </div>
-          </div>
-
           <div class="editor-lang-bar">
             <div class="lang-tabs" id="lang-tabs" role="tablist" aria-label="文章语言版本" hidden>
               <button type="button" class="tab-btn active" data-ed-lang="zh" id="zh-lang-tab">中文版 (ZH) <span id="zh-dot"></span></button>
@@ -107,18 +90,28 @@ const assetV = String(Date.now());
           <div class="editor-fields">
             <div class="editor-fields-grid">
               <div class="field span-2">
-                <label for="ed-title" id="ed-title-label">中文标题</label>
+                <label for="ed-title" id="ed-title-label">标题</label>
                 <div class="title-row">
                   <input id="ed-title" type="text" maxlength="160" placeholder="输入文章标题，或写好正文后生成" />
                   <button type="button" id="ai-title-btn" class="btn btn-ghost btn-sm" disabled>AI 生成标题</button>
                 </div>
               </div>
-              <div class="field">
-                <label for="ed-desc" id="ed-desc-label">中文摘要（用于首页列表与文章开头）</label>
+              <div class="field span-2">
+                <label for="ed-desc" id="ed-desc-label">摘要（用于首页列表与文章开头）</label>
                 <input id="ed-desc" type="text" maxlength="400" placeholder="可留空，发布时自动生成" />
               </div>
               <div class="field">
-                <label for="ed-tags" id="ed-tags-label">中文标签（逗号分隔）</label>
+                <label for="ed-category">分类</label>
+                <select id="ed-category">
+                  <option value="cross-border">涉外与侨务 / Cross-border &amp; Diaspora</option>
+                  <option value="ecommerce">跨境电商 / Cross-border E-commerce</option>
+                  <option value="equity">股权架构 / Equity Structuring</option>
+                  <option value="family">婚姻家事与继承 / Family &amp; Inheritance</option>
+                  <option value="notes">执业随笔 / Practice Notes</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ed-tags" id="ed-tags-label">标签（逗号分隔）</label>
                 <input id="ed-tags" type="text" placeholder="可留空，发布时自动生成" />
               </div>
             </div>

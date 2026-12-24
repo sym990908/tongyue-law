@@ -49,7 +49,6 @@
   var editorHeading = document.getElementById('editor-heading');
   var postForm = document.getElementById('post-form');
   var edCategory = document.getElementById('ed-category');
-  var edDate = document.getElementById('ed-date');
   var edTitle = document.getElementById('ed-title');
   var edDesc = document.getElementById('ed-desc');
   var edTags = document.getElementById('ed-tags');
@@ -104,6 +103,8 @@
     zh: emptyLangState(),
     en: emptyLangState(),
   };
+  var editingPubDate = '';
+  var savedSnapshot = '';
 
   function todayIso() { return new Date().toISOString().slice(0, 10); }
 
@@ -346,9 +347,9 @@
     edTags.value = cur.tags || '';
     edBody.value = cur.body || '';
     if (lang === 'zh') {
-      edTitleLabel.textContent = '中文标题';
-      edDescLabel.textContent = '中文摘要（用于首页列表与文章开头）';
-      edTagsLabel.textContent = '中文标签（逗号分隔）';
+      edTitleLabel.textContent = '标题';
+      edDescLabel.textContent = '摘要（用于首页列表与文章开头）';
+      edTagsLabel.textContent = '标签（逗号分隔）';
       edTitle.placeholder = '输入文章标题，或写好正文后生成';
       edDesc.placeholder = '可留空，发布时自动生成';
       edTags.placeholder = '可留空，发布时自动生成';
@@ -384,6 +385,31 @@
     var cursor = start + before.length + selected.length;
     edBody.setSelectionRange(cursor, cursor);
     updatePreview();
+  }
+
+  function editorSnapshot() {
+    saveActiveFieldsToState();
+    return JSON.stringify({
+      category: edCategory.value,
+      autoTranslate: Boolean(edAutoTranslate.checked),
+      zh: state.zh,
+      en: state.en,
+    });
+  }
+
+  function markEditorClean() {
+    savedSnapshot = editorSnapshot();
+  }
+
+  function editorIsDirty() {
+    return !panels.editor.hidden && editorSnapshot() !== savedSnapshot;
+  }
+
+  function confirmLeaveEditor() {
+    if (!editorIsDirty()) return true;
+    var leave = confirm('文章还有未保存的修改，确定离开吗？');
+    if (leave) markEditorClean();
+    return leave;
   }
 
   function switchTab(name) {
@@ -467,14 +493,22 @@
   });
 
   logoutBtn.addEventListener('click', function () {
+    if (!confirmLeaveEditor()) return;
     apiJson('/api/auth', { method: 'DELETE' }).then(function (res) {
       showLogin(res.data && res.data.challenge);
     });
   });
 
+  window.addEventListener('beforeunload', function (e) {
+    if (!editorIsDirty()) return;
+    e.preventDefault();
+    e.returnValue = '';
+  });
+
   tabBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      if (btn.dataset.tab === 'editor' && !editingOriginalSlug && !state.zh.title && !state.en.title) {
+      if (btn.dataset.tab !== 'editor' && !confirmLeaveEditor()) return;
+      if (btn.dataset.tab === 'editor' && panels.editor.hidden && !editingOriginalSlug && !state.zh.title && !state.zh.body && !state.en.title) {
         openNewEditor();
       } else {
         switchTab(btn.dataset.tab);
@@ -512,6 +546,7 @@
           updateLangDots();
           setEnglishAvailable(true);
           if (activeLang === 'en') loadFieldsFromState('en');
+          markEditorClean();
         }
         if (item.translationStatus === 'done') {
           editorStatus.className = 'form-status ok';
@@ -617,38 +652,25 @@
       cat.textContent = CATEGORIES[post.category] || post.category;
       meta.appendChild(cat);
 
-      var dt = document.createElement('span');
-      dt.textContent = post.pubDate || '';
-      meta.appendChild(dt);
-
-      if (post.zh && post.zh.title) {
-        var bZh = document.createElement('span');
-        bZh.className = 'badge';
-        bZh.textContent = '中';
-        meta.appendChild(bZh);
-      }
       if (post.translationStatus === 'translating') {
         var bTr = document.createElement('span');
         bTr.className = 'badge badge-warn';
-        bTr.textContent = 'EN 翻译中…';
+        bTr.textContent = '英文翻译中';
         meta.appendChild(bTr);
       } else if (post.translationStatus === 'error') {
         var bErr = document.createElement('span');
         bErr.className = 'badge badge-err';
-        bErr.textContent = 'EN 翻译失败';
+        bErr.textContent = '英文翻译失败';
         meta.appendChild(bErr);
-      } else if (post.en && post.en.title) {
-        var bEn = document.createElement('span');
-        bEn.className = 'badge';
-        bEn.textContent = post.translationStatus === 'review' ? 'EN 待复核' : 'EN';
-        meta.appendChild(bEn);
       }
-      if (post.source === 'builtin') {
-        var bSrc = document.createElement('span');
-        bSrc.className = 'badge';
-        bSrc.textContent = '初始示例';
-        meta.appendChild(bSrc);
-      }
+
+      var tags = (post.zh && Array.isArray(post.zh.tags) && post.zh.tags.length) ? post.zh.tags : ((post.en && post.en.tags) || []);
+      tags.forEach(function (tag) {
+        var badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = tag;
+        meta.appendChild(badge);
+      });
       info.appendChild(meta);
 
       if (post.translationError) {
@@ -692,7 +714,10 @@
       editBtn.type = 'button';
       editBtn.className = 'btn btn-sm';
       editBtn.textContent = '编辑';
-      editBtn.addEventListener('click', function () { openEditPost(post); });
+      editBtn.addEventListener('click', function () {
+        if (!confirmLeaveEditor()) return;
+        openEditPost(post);
+      });
       acts.appendChild(editBtn);
 
       var delBtn = document.createElement('button');
@@ -713,9 +738,9 @@
 
   function openNewEditor() {
     editingOriginalSlug = '';
+    editingPubDate = todayIso();
     editorHeading.textContent = '撰写新文章';
     edCategory.value = 'cross-border';
-    edDate.value = todayIso();
     edAutoTranslate.checked = true;
     state = {
       zh: emptyLangState(),
@@ -726,14 +751,15 @@
     setEnglishAvailable(false);
     updateLangDots();
     loadFieldsFromState('zh');
+    markEditorClean();
     switchTab('editor');
   }
 
   function openEditPost(post) {
     editingOriginalSlug = post.slug;
+    editingPubDate = String(post.pubDate || todayIso()).slice(0, 10);
     editorHeading.textContent = '编辑文章：' + ((post.zh && post.zh.title) || post.slug);
     edCategory.value = post.category || 'notes';
-    edDate.value = String(post.pubDate || todayIso()).slice(0, 10);
     state = {
       zh: {
         title: (post.zh && post.zh.title) || '',
@@ -756,11 +782,18 @@
     setEnglishAvailable(Boolean(state.en.title && state.en.body));
     updateLangDots();
     loadFieldsFromState('zh');
+    markEditorClean();
     switchTab('editor');
   }
 
-  newArticleBtn.addEventListener('click', openNewEditor);
-  backToListBtn.addEventListener('click', function () { switchTab('articles'); });
+  newArticleBtn.addEventListener('click', function () {
+    if (!confirmLeaveEditor()) return;
+    openNewEditor();
+  });
+  backToListBtn.addEventListener('click', function () {
+    if (!confirmLeaveEditor()) return;
+    switchTab('articles');
+  });
 
   aiTitleBtn.addEventListener('click', function () {
     saveActiveFieldsToState();
@@ -939,7 +972,7 @@
       slug: editingOriginalSlug,
       previousSlug: editingOriginalSlug,
       category: edCategory.value,
-      pubDate: edDate.value || todayIso(),
+      pubDate: editingPubDate || todayIso(),
       draft: Boolean(asDraft),
       autoTranslate: !asDraft && Boolean(edAutoTranslate.checked),
       zh: state.zh,
@@ -967,6 +1000,8 @@
             state.zh.metaDescription = saved.zh.metaDescription || state.zh.metaDescription;
             if (activeLang === 'zh') loadFieldsFromState('zh');
           }
+          if (saved.pubDate) editingPubDate = String(saved.pubDate).slice(0, 10);
+          markEditorClean();
           editorStatus.className = 'form-status ok';
           if (res.data.translating) {
             editorStatus.textContent = '中文版已发布！DeepSeek-V3.2 正在后台自动翻译英文版，稍后自动更新：';
