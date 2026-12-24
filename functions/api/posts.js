@@ -1,12 +1,12 @@
 // GET /api/posts           — public published posts (or all posts incl. drafts when ?admin=1 + authed)
 // POST /api/posts          — create or update a post in KV (owner only);
-//                            when publishing Chinese with autoTranslate enabled, triggers background DeepSeek-V3.2 translation via waitUntil!
+//                            publishing fills an empty search snippet with DeepSeek-V3.2, then translates English when requested.
 // DELETE /api/posts?slug=  — delete an online post or hide a built-in post (owner only)
 import { isAuthorized, json } from '../_lib/auth.js';
 import { auditPostCompliance } from '../_lib/compliance.js';
 import { BUILTIN_POSTS } from '../_lib/builtin-posts.js';
 import { CATEGORY_KEYS, getKvPost, getMergedPosts, hasLangContent, normalizeSlug } from '../_lib/store.js';
-import { translateZhToEn } from '../_lib/translate.js';
+import { generateSearchSnippet, translateZhToEn } from '../_lib/translate.js';
 import { isPrimaryHost, postIndexUrls, scheduleIndexNow } from '../_lib/indexnow.js';
 
 function cleanTags(raw) {
@@ -23,6 +23,13 @@ function cleanTags(raw) {
   ].slice(0, 10);
 }
 
+function keptSnippet(existing, builtin, lang) {
+  const limit = lang === 'en' ? 165 : 105;
+  return String(existing?.[lang]?.metaDescription || builtin?.[lang]?.metaDescription || '')
+    .trim()
+    .slice(0, limit);
+}
+
 function cleanLangSection(raw, lang) {
   const metaLimit = lang === 'en' ? 165 : 105;
   return {
@@ -32,6 +39,52 @@ function cleanLangSection(raw, lang) {
     tags: cleanTags(raw?.tags),
     body: String(raw?.body ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 200000),
   };
+}
+
+async function runPublishEnrichment(env, slug, savedAt, shouldAutoTranslate, isPrimary) {
+  const loadCurrent = async () => {
+    const latest = await getKvPost(env, slug);
+    if (!latest || latest.deleted || latest.draft || latest.savedAt !== savedAt) return null;
+    return latest;
+  };
+
+  try {
+    let latest = await loadCurrent();
+    if (!latest) return;
+
+    if (hasLangContent(latest, 'zh') && !String(latest.zh.metaDescription || '').trim()) {
+      latest.zh.metaDescription = await generateSearchSnippet(latest.zh, 'zh', env);
+      await env.MESSAGES.put(`post:${slug}`, JSON.stringify(latest));
+    }
+
+    latest = await loadCurrent();
+    if (!latest) return;
+    if (shouldAutoTranslate && hasLangContent(latest, 'zh')) {
+      await runBackgroundTranslation(env, slug, latest.zh, isPrimary);
+      latest = await loadCurrent();
+      if (latest && hasLangContent(latest, 'en') && !String(latest.en.metaDescription || '').trim()) {
+        latest.en.metaDescription = await generateSearchSnippet(latest.en, 'en', env);
+        await env.MESSAGES.put(`post:${slug}`, JSON.stringify(latest));
+      }
+    } else if (hasLangContent(latest, 'en') && !String(latest.en.metaDescription || '').trim()) {
+      latest.en.metaDescription = await generateSearchSnippet(latest.en, 'en', env);
+      await env.MESSAGES.put(`post:${slug}`, JSON.stringify(latest));
+    }
+  } finally {
+    const latest = await loadCurrent();
+    if (isPrimary && latest) {
+      await scheduleIndexNow(
+        true,
+        null,
+        postIndexUrls(slug, {
+          zh: hasLangContent(latest, 'zh'),
+          en: hasLangContent(latest, 'en'),
+          zhTags: latest.zh?.tags || [],
+          enTags: latest.en?.tags || [],
+        })
+      );
+    }
+  }
 }
 
 async function runBackgroundTranslation(env, slug, zh, isPrimary) {
@@ -46,18 +99,6 @@ async function runBackgroundTranslation(env, slug, zh, isPrimary) {
     latest.translationError = complianceIssues.length ? `译文含待确认用词：${complianceIssues.join('；')}` : '';
     latest.translatedAt = new Date().toISOString();
     await env.MESSAGES.put(`post:${slug}`, JSON.stringify(latest));
-    if (isPrimary && !latest.draft) {
-      await scheduleIndexNow(
-        true,
-        null,
-        postIndexUrls(slug, {
-          zh: hasLangContent(latest, 'zh'),
-          en: hasLangContent(latest, 'en'),
-          zhTags: latest.zh?.tags || [],
-          enTags: latest.en?.tags || [],
-        })
-      );
-    }
   } catch (err) {
     const latest = await getKvPost(env, slug);
     if (!latest || latest.deleted) return;
@@ -136,8 +177,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
 
   const shouldAutoTranslate = !draft && hasZh && (raw?.autoTranslate === true || (raw?.autoTranslate !== false && !hasEn));
-
   const existing = await getKvPost(env, slug);
+  const builtin = BUILTIN_POSTS.find((item) => item.slug === slug);
+  if (!draft) {
+    if (hasZh && !zh.metaDescription) zh.metaDescription = keptSnippet(existing, builtin, 'zh');
+    if (!shouldAutoTranslate && hasEn && !en.metaDescription) en.metaDescription = keptSnippet(existing, builtin, 'en');
+  }
   const post = {
     slug,
     category,
@@ -178,16 +223,18 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
 
   const primaryHost = isPrimaryHost(request);
-  if (shouldAutoTranslate) {
-    const job = runBackgroundTranslation(env, slug, zh, primaryHost);
+  const needsSnippet = (hasZh && !zh.metaDescription) || (!shouldAutoTranslate && hasEn && !en.metaDescription);
+  const shouldEnrich = !draft && (shouldAutoTranslate || needsSnippet);
+  if (shouldEnrich) {
+    const job = runPublishEnrichment(env, slug, post.savedAt, shouldAutoTranslate, primaryHost);
     if (typeof waitUntil === 'function') waitUntil(job);
     else await job;
   }
 
   const pingUrls = [];
-  if (!draft) {
+  if (!draft && !shouldEnrich) {
     pingUrls.push(...postIndexUrls(slug, { zh: hasZh, en: hasEn, zhTags: zh.tags, enTags: en.tags }));
-  } else if (existing && !existing.deleted && !existing.draft) {
+  } else if (draft && existing && !existing.deleted && !existing.draft) {
     pingUrls.push(...postIndexUrls(slug, { zh: true, en: true }));
   }
   if (prevSlug && prevSlug !== slug) {

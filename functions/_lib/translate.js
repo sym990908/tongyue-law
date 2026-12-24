@@ -111,6 +111,81 @@ async function callSiliconFlow(env, messages, timeoutMs = 55000) {
   throw lastErr || new Error('翻译失败');
 }
 
+const SNIPPET_LIMIT = { zh: 105, en: 165 };
+
+function fallbackSnippet(description, limit) {
+  const text = String(description || '').replace(/\s+/g, ' ').trim();
+  if (!text || text.length <= limit) return text;
+  const cut = text.slice(0, limit);
+  const stops = ['。', '；', '，', '. ', '; ', ', '].map((mark) => cut.lastIndexOf(mark)).filter((index) => index >= Math.floor(limit * 0.55));
+  const stop = stops.length ? Math.max(...stops) : -1;
+  if (stop === -1) return cut.trim();
+  const mark = cut.slice(stop, stop + 2);
+  const keepMark = mark.startsWith('。') || mark.startsWith('；') || mark.startsWith('，');
+  return cut.slice(0, stop + (keepMark ? 1 : 0)).trim();
+}
+
+function snippetIssues(text, lang) {
+  const section = lang === 'en' ? { en: { metaDescription: text } } : { zh: { metaDescription: text } };
+  return auditPostCompliance(section);
+}
+
+const SNIPPET_PROMPTS = {
+  zh: `你为律师个人博客撰写搜索结果摘要。只返回 JSON：{"metaDescription":"..."}
+要求：
+- 使用中文，不超过 100 个字
+- 依据标题、列表摘要和正文开头，写清本文讨论的具体问题和要点
+- 语气客观、克制，不承诺结果，不写成广告
+- 禁止出现这些词：中国、中华、全国、最、第一、顶尖、顶级、一流、领先、权威、首席、金牌、王牌、唯一、胜诉率、成功率、包赢、保证胜诉、必胜、百分百、100%、国家级、著名、知名、大律师`,
+  en: `You write search-result snippets for a lawyer's personal blog. Return ONLY JSON: {"metaDescription":"..."}
+Rules:
+- Natural British English, no more than 160 characters
+- State the practical question and the points covered, using the title, summary, and opening
+- Objective and restrained. Do not promise outcomes or write advertising copy
+- NEVER use: China, Chinese, best, leading, top, No. 1, number one, expert, famous, premier, unrivalled, national, nationwide, guarantee, win rate, success rate`,
+};
+
+export async function generateSearchSnippet(section, lang, env) {
+  const limit = SNIPPET_LIMIT[lang] || 105;
+  const title = String(section?.title || '').trim();
+  const description = String(section?.description || '').trim();
+  const excerpt = String(section?.body || '').replace(/\s+/g, ' ').trim().slice(0, 1800);
+  const fallback = fallbackSnippet(description || title, limit);
+  if (!title && !description && !excerpt) return '';
+  if (!env?.SILICONFLOW_API_KEY) return fallback;
+
+  const prompt = SNIPPET_PROMPTS[lang] || SNIPPET_PROMPTS.zh;
+  const ask = async (extra) => {
+    const obj = await callSiliconFlow(
+      env,
+      [
+        { role: 'system', content: prompt },
+        {
+          role: 'user',
+          content: extra || JSON.stringify({ title, description, opening: excerpt }),
+        },
+      ],
+      25000
+    );
+    return String(obj?.metaDescription || '').replace(/\s+/g, ' ').trim().slice(0, limit);
+  };
+
+  try {
+    let text = await ask();
+    let issues = snippetIssues(text, lang);
+    if (!text || issues.length) {
+      text = await ask(
+        `Rewrite the search snippet so none of these compliance issues remain, and keep it within the length limit.\nIssues:\n- ${issues.join('\n- ') || 'empty snippet'}\n\nSource:\n${JSON.stringify({ title, description, opening: excerpt })}`
+      );
+      issues = snippetIssues(text, lang);
+    }
+    if (!text || issues.length) return fallback;
+    return text;
+  } catch {
+    return fallback;
+  }
+}
+
 function normalizeTranslated(obj) {
   const tags = Array.isArray(obj?.tags)
     ? [...new Set(obj.tags.map((s) => String(s || '').trim().toLowerCase().replace(/\s+/g, '-')).filter(Boolean))].slice(0, 10)
