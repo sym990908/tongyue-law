@@ -77,10 +77,6 @@ const assetV = String(Date.now());
         <form id="post-form" novalidate>
           <div class="editor-meta-grid">
             <div class="field">
-              <label for="ed-slug">文章网址标识 (Slug)</label>
-              <input id="ed-slug" type="text" placeholder="留空自动生成，如 cross-border-tips" maxlength="80" />
-            </div>
-            <div class="field">
               <label for="ed-category">分类</label>
               <select id="ed-category">
                 <option value="cross-border">涉外与侨务 / Cross-border &amp; Diaspora</option>
@@ -97,10 +93,9 @@ const assetV = String(Date.now());
           </div>
 
           <div class="editor-lang-bar">
-            <div class="lang-tabs" role="tablist" aria-label="文章语言版本">
-              <button type="button" class="tab-btn active" data-ed-lang="zh">中文版 (ZH) <span id="zh-dot"></span></button>
-              <button type="button" class="tab-btn" data-ed-lang="en">English (EN) <span id="en-dot"></span></button>
-              <button type="button" id="ai-translate-btn" class="btn btn-ghost btn-sm" title="调用硅基流动 DeepSeek-V3.2 将当前中文翻译填充至英文版">✨ AI 立即翻译英文</button>
+            <div class="lang-tabs" id="lang-tabs" role="tablist" aria-label="文章语言版本" hidden>
+              <button type="button" class="tab-btn active" data-ed-lang="zh" id="zh-lang-tab">中文版 (ZH) <span id="zh-dot"></span></button>
+              <button type="button" class="tab-btn" data-ed-lang="en" id="en-lang-tab">English (EN) <span id="en-dot"></span></button>
             </div>
             <div class="view-tabs" role="group" aria-label="编辑视图">
               <button type="button" class="tb-btn active" data-ed-mode="split">分栏预览</button>
@@ -113,15 +108,18 @@ const assetV = String(Date.now());
             <div class="editor-fields-grid">
               <div class="field span-2">
                 <label for="ed-title" id="ed-title-label">中文标题</label>
-                <input id="ed-title" type="text" maxlength="160" placeholder="输入文章标题" />
+                <div class="title-row">
+                  <input id="ed-title" type="text" maxlength="160" placeholder="输入文章标题，或写好正文后生成" />
+                  <button type="button" id="ai-title-btn" class="btn btn-ghost btn-sm" disabled>AI 生成标题</button>
+                </div>
               </div>
               <div class="field">
                 <label for="ed-desc" id="ed-desc-label">中文摘要（用于首页列表与文章开头）</label>
-                <input id="ed-desc" type="text" maxlength="400" placeholder="一两句话概括本文要点" />
+                <input id="ed-desc" type="text" maxlength="400" placeholder="可留空，发布时自动生成" />
               </div>
               <div class="field">
                 <label for="ed-tags" id="ed-tags-label">中文标签（逗号分隔）</label>
-                <input id="ed-tags" type="text" placeholder="例如：涉外诉讼, 公证认证" />
+                <input id="ed-tags" type="text" placeholder="可留空，发布时自动生成" />
               </div>
             </div>
           </div>

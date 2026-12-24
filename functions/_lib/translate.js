@@ -186,6 +186,176 @@ export async function generateSearchSnippet(section, lang, env) {
   }
 }
 
+function plainExcerpt(section, limit = 1800) {
+  return String(section?.body || '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/[#>*_~`|-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, limit);
+}
+
+function fieldIssues(kind, text) {
+  if (kind === 'tags') {
+    return auditPostCompliance({ zh: { tags: String(text || '').split(/\s+/).filter(Boolean) } });
+  }
+  return auditPostCompliance({ zh: { [kind]: text } });
+}
+
+async function askJson(env, system, user, timeoutMs = 25000) {
+  return callSiliconFlow(
+    env,
+    [
+      { role: 'system', content: system },
+      { role: 'user', content: user },
+    ],
+    timeoutMs
+  );
+}
+
+const TITLE_PROMPT = `你为律师个人博客根据正文生成中文标题。只返回 JSON：{"title":"..."}
+要求：
+- 使用中文，不超过 40 个字
+- 写清文章讨论的具体问题和要点，客观克制
+- 禁止出现这些词：中国、中华、全国、最、第一、顶尖、顶级、一流、领先、权威、首席、金牌、王牌、唯一、胜诉率、成功率、包赢、保证胜诉、必胜、百分百、100%、国家级、著名、知名、大律师`;
+
+const SUMMARY_PROMPT = `你为律师个人博客根据标题和正文生成中文摘要。只返回 JSON：{"description":"..."}
+要求：
+- 使用中文，一两句话，不超过 180 个字
+- 用于首页列表和文章开头，写清本文讨论的问题与要点
+- 客观克制，不构成法律意见，不承诺结果
+- 禁止出现这些词：中国、中华、全国、最、第一、顶尖、顶级、一流、领先、权威、首席、金牌、王牌、唯一、胜诉率、成功率、包赢、保证胜诉、必胜、百分百、100%、国家级、著名、知名、大律师`;
+
+const TAGS_PROMPT = `你为律师个人博客根据标题和正文生成中文标签。只返回 JSON：{"tags":["..."]}
+要求：
+- 3 到 6 个中文短标签，每个不超过 8 个字
+- 概括文章主题，便于检索
+- 禁止出现这些词：中国、中华、全国、最、第一、顶尖、顶级、一流、领先、权威、首席、金牌、王牌、唯一、胜诉率、成功率、包赢、保证胜诉、必胜、百分百、100%、国家级、著名、知名、大律师`;
+
+const SLUG_PROMPT = `You create a URL slug for a lawyer's personal blog article. Return ONLY JSON: {"slug":"..."}
+Rules:
+- lowercase English words joined by hyphens
+- 3 to 8 words, describing the article topic
+- letters, numbers, and hyphens only
+- NEVER use: china, chinese, best, leading, top, expert, famous, national, nationwide, guarantee`;
+
+export async function generateArticleTitle(section, env) {
+  const excerpt = plainExcerpt(section, 2400);
+  if (!excerpt) throw new Error('请先写入正文，再生成标题');
+  if (!env?.SILICONFLOW_API_KEY) throw new Error('未配置 SILICONFLOW_API_KEY，无法生成标题');
+
+  const source = JSON.stringify({
+    description: String(section?.description || '').trim(),
+    opening: excerpt,
+  });
+  const readTitle = (obj) => String(obj?.title || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+
+  let title = readTitle(await askJson(env, TITLE_PROMPT, source));
+  let issues = fieldIssues('title', title);
+  if (!title || issues.length) {
+    title = readTitle(
+      await askJson(
+        env,
+        TITLE_PROMPT,
+        `Rewrite the title so none of these compliance issues remain.\nIssues:\n- ${issues.join('\n- ') || 'empty title'}\n\nSource:\n${source}`
+      )
+    );
+    issues = fieldIssues('title', title);
+  }
+  if (!title || issues.length) throw new Error('标题生成未通过合规检查，请手动填写标题');
+  return title;
+}
+
+export async function generateListSummary(section, env) {
+  const title = String(section?.title || '').trim();
+  const excerpt = plainExcerpt(section, 1800);
+  const fallback = fallbackSnippet(excerpt || title, 180);
+  if (!title && !excerpt) return '';
+  if (!env?.SILICONFLOW_API_KEY) return fallback;
+
+  const source = JSON.stringify({ title, opening: excerpt });
+  const readSummary = (obj) => String(obj?.description || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+  try {
+    let text = readSummary(await askJson(env, SUMMARY_PROMPT, source));
+    let issues = fieldIssues('description', text);
+    if (!text || issues.length) {
+      text = readSummary(
+        await askJson(
+          env,
+          SUMMARY_PROMPT,
+          `Rewrite the summary so none of these compliance issues remain.\nIssues:\n- ${issues.join('\n- ') || 'empty summary'}\n\nSource:\n${source}`
+        )
+      );
+      issues = fieldIssues('description', text);
+    }
+    if (!text || issues.length) return fallback;
+    return text;
+  } catch {
+    return fallback;
+  }
+}
+
+export async function generateArticleTags(section, env, fallbackTag = '') {
+  const title = String(section?.title || '').trim();
+  const excerpt = plainExcerpt(section, 1800);
+  const fallback = fallbackTag ? [fallbackTag] : [];
+  if (!title && !excerpt) return fallback;
+  if (!env?.SILICONFLOW_API_KEY) return fallback;
+
+  const source = JSON.stringify({ title, opening: excerpt });
+  const readTags = (obj) =>
+    [...new Set((Array.isArray(obj?.tags) ? obj.tags : []).map((tag) => String(tag || '').trim()).filter(Boolean))].slice(0, 6);
+  try {
+    let tags = readTags(await askJson(env, TAGS_PROMPT, source));
+    let issues = fieldIssues('tags', tags.join(' '));
+    if (!tags.length || issues.length) {
+      tags = readTags(
+        await askJson(
+          env,
+          TAGS_PROMPT,
+          `Rewrite the tags so none of these compliance issues remain.\nIssues:\n- ${issues.join('\n- ') || 'empty tags'}\n\nSource:\n${source}`
+        )
+      );
+      issues = fieldIssues('tags', tags.join(' '));
+    }
+    if (!tags.length || issues.length) return fallback;
+    return tags;
+  } catch {
+    return fallback;
+  }
+}
+
+export async function generateArticleSlug(section, env) {
+  const title = String(section?.title || '').trim();
+  const excerpt = plainExcerpt(section, 800);
+  const latin = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 80);
+  const fallback = latin.length >= 3 ? latin : '';
+  if (!env?.SILICONFLOW_API_KEY) return fallback;
+
+  try {
+    const obj = await askJson(env, SLUG_PROMPT, JSON.stringify({ title, opening: excerpt }));
+    const slug = String(obj?.slug || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 80);
+    if (!slug || slug.length < 3) return fallback;
+    if (auditPostCompliance({ en: { title: slug.replace(/-/g, ' ') } }).length) return fallback;
+    return slug;
+  } catch {
+    return fallback;
+  }
+}
+
 function normalizeTranslated(obj) {
   const tags = Array.isArray(obj?.tags)
     ? [...new Set(obj.tags.map((s) => String(s || '').trim().toLowerCase().replace(/\s+/g, '-')).filter(Boolean))].slice(0, 10)

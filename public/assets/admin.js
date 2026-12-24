@@ -48,7 +48,6 @@
 
   var editorHeading = document.getElementById('editor-heading');
   var postForm = document.getElementById('post-form');
-  var edSlug = document.getElementById('ed-slug');
   var edCategory = document.getElementById('ed-category');
   var edDate = document.getElementById('ed-date');
   var edTitle = document.getElementById('ed-title');
@@ -60,7 +59,8 @@
   var edTagsLabel = document.getElementById('ed-tags-label');
   var zhDot = document.getElementById('zh-dot');
   var enDot = document.getElementById('en-dot');
-  var aiTranslateBtn = document.getElementById('ai-translate-btn');
+  var langTabs = document.getElementById('lang-tabs');
+  var aiTitleBtn = document.getElementById('ai-title-btn');
   var edAutoTranslate = document.getElementById('ed-auto-translate');
   var mdWorkspace = document.getElementById('md-workspace');
   var mdPreview = document.getElementById('md-preview');
@@ -314,6 +314,18 @@
     enDot.textContent = state.en.title.trim() && state.en.body.trim() ? '●' : '○';
   }
 
+  function setEnglishAvailable(show) {
+    if (langTabs) langTabs.hidden = !show;
+    if (!show && activeLang === 'en') loadFieldsFromState('zh');
+  }
+
+  function updateTitleButton() {
+    if (!aiTitleBtn) return;
+    var bodyReady = Boolean((activeLang === 'zh' ? edBody.value : state.zh.body).trim());
+    aiTitleBtn.hidden = activeLang !== 'zh';
+    aiTitleBtn.disabled = !bodyReady || aiTitleBtn.dataset.busy === '1';
+  }
+
   function saveActiveFieldsToState() {
     state[activeLang] = {
       title: edTitle.value,
@@ -323,6 +335,7 @@
       body: edBody.value,
     };
     updateLangDots();
+    updateTitleButton();
   }
 
   function loadFieldsFromState(lang) {
@@ -336,13 +349,18 @@
       edTitleLabel.textContent = '中文标题';
       edDescLabel.textContent = '中文摘要（用于首页列表与文章开头）';
       edTagsLabel.textContent = '中文标签（逗号分隔）';
-      edTitle.placeholder = '输入中文文章标题';
+      edTitle.placeholder = '输入文章标题，或写好正文后生成';
+      edDesc.placeholder = '可留空，发布时自动生成';
+      edTags.placeholder = '可留空，发布时自动生成';
     } else {
       edTitleLabel.textContent = 'English Title';
       edDescLabel.textContent = 'English Summary (for cards and article intro)';
       edTagsLabel.textContent = 'English Tags (comma-separated)';
-      edTitle.placeholder = '留空并在发布时勾选自动翻译，或点击上方「✨ AI 立即翻译英文」';
+      edTitle.placeholder = 'English title';
+      edDesc.placeholder = 'English summary';
+      edTags.placeholder = 'English tags';
     }
+    updateTitleButton();
     Array.prototype.slice.call(document.querySelectorAll('[data-ed-lang]')).forEach(function (b) {
       b.classList.toggle('active', b.dataset.edLang === lang);
     });
@@ -492,6 +510,7 @@
             body: item.en.body || '',
           };
           updateLangDots();
+          setEnglishAvailable(true);
           if (activeLang === 'en') loadFieldsFromState('en');
         }
         if (item.translationStatus === 'done') {
@@ -500,7 +519,7 @@
           appendLiveLinks(editorStatus, item, false);
         } else if (item.translationStatus === 'error' || item.translationStatus === 'review') {
           editorStatus.className = 'form-status err';
-          editorStatus.textContent = '中文版已上线，但英文自动翻译提示：' + (item.translationError || '请点击「✨ AI 立即翻译英文」重试');
+          editorStatus.textContent = '中文版已上线，但英文自动翻译提示：' + (item.translationError || '可在文章列表中重试翻译');
         }
       });
     }, 4000);
@@ -695,7 +714,6 @@
   function openNewEditor() {
     editingOriginalSlug = '';
     editorHeading.textContent = '撰写新文章';
-    edSlug.value = '';
     edCategory.value = 'cross-border';
     edDate.value = todayIso();
     edAutoTranslate.checked = true;
@@ -705,6 +723,7 @@
     };
     editorStatus.className = 'form-status';
     editorStatus.textContent = '';
+    setEnglishAvailable(false);
     updateLangDots();
     loadFieldsFromState('zh');
     switchTab('editor');
@@ -712,8 +731,7 @@
 
   function openEditPost(post) {
     editingOriginalSlug = post.slug;
-    editorHeading.textContent = '编辑文章：' + post.slug;
-    edSlug.value = post.slug;
+    editorHeading.textContent = '编辑文章：' + ((post.zh && post.zh.title) || post.slug);
     edCategory.value = post.category || 'notes';
     edDate.value = String(post.pubDate || todayIso()).slice(0, 10);
     state = {
@@ -732,62 +750,58 @@
         body: (post.en && post.en.body) || '',
       },
     };
-    edAutoTranslate.checked = !(state.en.title && state.en.body);
+    edAutoTranslate.checked = true;
     editorStatus.className = 'form-status';
     editorStatus.textContent = '';
+    setEnglishAvailable(Boolean(state.en.title && state.en.body));
     updateLangDots();
-    loadFieldsFromState(state.zh.title ? 'zh' : 'en');
+    loadFieldsFromState('zh');
     switchTab('editor');
   }
 
   newArticleBtn.addEventListener('click', openNewEditor);
   backToListBtn.addEventListener('click', function () { switchTab('articles'); });
 
-  // Manual AI translate inside editor
-  aiTranslateBtn.addEventListener('click', function () {
+  aiTitleBtn.addEventListener('click', function () {
     saveActiveFieldsToState();
-    if (!state.zh.title.trim() || !state.zh.body.trim()) {
+    if (!state.zh.body.trim()) {
       editorStatus.className = 'form-status err';
-      editorStatus.textContent = '请先填写中文标题和中文正文，再点击 AI 翻译英文。';
+      editorStatus.textContent = '请先写入正文，再生成标题。';
+      updateTitleButton();
       return;
     }
-    aiTranslateBtn.disabled = true;
-    var oldLabel = aiTranslateBtn.textContent;
-    aiTranslateBtn.textContent = 'DeepSeek-V3.2 翻译中…';
+    aiTitleBtn.dataset.busy = '1';
+    aiTitleBtn.disabled = true;
+    var oldLabel = aiTitleBtn.textContent;
+    aiTitleBtn.textContent = '生成中…';
     editorStatus.className = 'form-status';
-    editorStatus.textContent = '正在调用硅基流动 DeepSeek-V3.2 翻译，请稍候（约 10–25 秒）…';
-    apiJson('/api/translate', {
+    editorStatus.textContent = '正在根据正文生成标题…';
+    apiJson('/api/assist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ zh: state.zh }),
+      body: JSON.stringify({ body: state.zh.body, description: state.zh.description }),
     })
       .then(function (res) {
-        if (res.data && res.data.ok && res.data.en) {
-          var en = res.data.en;
-          state.en = {
-            title: en.title || '',
-            description: en.description || '',
-            metaDescription: en.metaDescription || '',
-            tags: Array.isArray(en.tags) ? en.tags.join(', ') : '',
-            body: en.body || '',
-          };
-          edAutoTranslate.checked = false; // already translated, no need to re-run on publish
+        if (res.data && res.data.ok && res.data.title) {
+          state.zh.title = res.data.title;
+          if (activeLang === 'zh') edTitle.value = res.data.title;
           updateLangDots();
-          loadFieldsFromState('en');
+          updatePreview();
           editorStatus.className = 'form-status ok';
-          editorStatus.textContent = '英文版已生成并填充到 English (EN) 标签页，可核对后发布。';
+          editorStatus.textContent = '标题已生成，可继续修改后发布。';
         } else {
           editorStatus.className = 'form-status err';
-          editorStatus.textContent = (res.data && res.data.message) || '翻译失败，请稍后重试。';
+          editorStatus.textContent = (res.data && res.data.message) || '标题生成失败，请稍后重试。';
         }
       })
       .catch(function () {
         editorStatus.className = 'form-status err';
-        editorStatus.textContent = '网络超时或异常，未能完成翻译。';
+        editorStatus.textContent = '网络超时或异常，未能生成标题。';
       })
       .then(function () {
-        aiTranslateBtn.disabled = false;
-        aiTranslateBtn.textContent = oldLabel;
+        aiTitleBtn.dataset.busy = '';
+        aiTitleBtn.textContent = oldLabel;
+        updateTitleButton();
       });
   });
 
@@ -810,7 +824,10 @@
   });
 
   [edTitle, edDesc, edTags, edBody].forEach(function (el) {
-    el.addEventListener('input', updatePreview);
+    el.addEventListener('input', function () {
+      updatePreview();
+      updateTitleButton();
+    });
   });
 
   Array.prototype.slice.call(document.querySelectorAll('[data-md]')).forEach(function (btn) {
@@ -919,7 +936,7 @@
   function submitPost(asDraft) {
     saveActiveFieldsToState();
     var payload = {
-      slug: edSlug.value.trim(),
+      slug: editingOriginalSlug,
       previousSlug: editingOriginalSlug,
       category: edCategory.value,
       pubDate: edDate.value || todayIso(),
@@ -943,8 +960,13 @@
         if (res.data && res.data.ok) {
           var saved = res.data.post;
           editingOriginalSlug = saved.slug;
-          edSlug.value = saved.slug;
-          editorHeading.textContent = '编辑文章：' + saved.slug;
+          editorHeading.textContent = '编辑文章：' + ((saved.zh && saved.zh.title) || saved.slug);
+          if (saved.zh) {
+            state.zh.description = saved.zh.description || state.zh.description;
+            state.zh.tags = Array.isArray(saved.zh.tags) ? saved.zh.tags.join(', ') : state.zh.tags;
+            state.zh.metaDescription = saved.zh.metaDescription || state.zh.metaDescription;
+            if (activeLang === 'zh') loadFieldsFromState('zh');
+          }
           editorStatus.className = 'form-status ok';
           if (res.data.translating) {
             editorStatus.textContent = '中文版已发布！DeepSeek-V3.2 正在后台自动翻译英文版，稍后自动更新：';

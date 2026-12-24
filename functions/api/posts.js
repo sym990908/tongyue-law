@@ -5,8 +5,8 @@
 import { isAuthorized, json } from '../_lib/auth.js';
 import { auditPostCompliance } from '../_lib/compliance.js';
 import { BUILTIN_POSTS } from '../_lib/builtin-posts.js';
-import { CATEGORY_KEYS, getKvPost, getMergedPosts, hasLangContent, normalizeSlug } from '../_lib/store.js';
-import { generateSearchSnippet, translateZhToEn } from '../_lib/translate.js';
+import { CATEGORIES, CATEGORY_KEYS, getKvPost, getMergedPostBySlug, getMergedPosts, hasLangContent, normalizeSlug } from '../_lib/store.js';
+import { generateArticleSlug, generateArticleTags, generateListSummary, generateSearchSnippet, translateZhToEn } from '../_lib/translate.js';
 import { isPrimaryHost, postIndexUrls, scheduleIndexNow } from '../_lib/indexnow.js';
 
 function cleanTags(raw) {
@@ -21,6 +21,18 @@ function cleanTags(raw) {
         .filter(Boolean)
     ),
   ].slice(0, 10);
+}
+
+async function uniqueSlug(env, base, today) {
+  const fallback = `article-${today}-${crypto.randomUUID().slice(0, 6)}`;
+  const root = normalizeSlug(base) || fallback;
+  for (let i = 0; i < 40; i += 1) {
+    const candidate = i === 0 ? root : normalizeSlug(`${root}-${i + 1}`);
+    if (!candidate) continue;
+    const taken = await getMergedPostBySlug(env, candidate, { includeDrafts: true });
+    if (!taken) return candidate;
+  }
+  return `${fallback}-${crypto.randomUUID().slice(0, 4)}`;
 }
 
 function keptSnippet(existing, builtin, lang) {
@@ -161,7 +173,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
 
   const today = new Date().toISOString().slice(0, 10);
-  const slug = normalizeSlug(raw?.slug) || `post-${today}-${crypto.randomUUID().slice(0, 6)}`;
+  const prevSlug = normalizeSlug(raw?.previousSlug);
   const category = CATEGORY_KEYS.includes(raw?.category) ? raw.category : 'notes';
   const pubDate = /^\d{4}-\d{2}-\d{2}$/.test(String(raw?.pubDate || '')) ? String(raw.pubDate) : today;
   const draft = Boolean(raw?.draft);
@@ -169,12 +181,32 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const zh = cleanLangSection(raw?.zh, 'zh');
   const en = cleanLangSection(raw?.en, 'en');
 
+  if (!draft && zh.body && !zh.title) {
+    return json({ ok: false, code: 'invalid', message: '请填写中文标题，或先写好正文后点击「AI 生成标题」。' }, 422);
+  }
+  if (!draft && zh.title && zh.body) {
+    const fillSummary = !zh.description;
+    const fillTags = zh.tags.length === 0;
+    const [summary, tags] = await Promise.all([
+      fillSummary ? generateListSummary(zh, env) : Promise.resolve(zh.description),
+      fillTags ? generateArticleTags(zh, env, CATEGORIES[category]?.zh || '') : Promise.resolve(zh.tags),
+    ]);
+    if (fillSummary) zh.description = String(summary || '').trim().slice(0, 400);
+    if (fillTags) zh.tags = Array.isArray(tags) ? tags : [];
+  }
+
   const hasZh = hasLangContent({ zh }, 'zh');
   const hasEn = hasLangContent({ en }, 'en');
 
-  if (!hasZh && !hasEn) {
-    return json({ ok: false, code: 'invalid', message: '请至少完整填写中文或英文版本的标题和正文。' }, 422);
+  if (draft) {
+    if (!zh.body && !en.body) {
+      return json({ ok: false, code: 'invalid', message: '请先写入正文后再保存草稿。' }, 422);
+    }
+  } else if (!hasZh && !hasEn) {
+    return json({ ok: false, code: 'invalid', message: '请至少完整填写中文标题和正文。' }, 422);
   }
+
+  const slug = prevSlug || (await uniqueSlug(env, await generateArticleSlug(zh, env), today));
 
   const shouldAutoTranslate = !draft && hasZh && (raw?.autoTranslate === true || (raw?.autoTranslate !== false && !hasEn));
   const existing = await getKvPost(env, slug);
@@ -212,7 +244,6 @@ export async function onRequestPost({ request, env, waitUntil }) {
   await env.MESSAGES.put(`post:${slug}`, JSON.stringify(post));
 
   // If renaming an existing post, clean up old slug
-  const prevSlug = normalizeSlug(raw?.previousSlug);
   if (prevSlug && prevSlug !== slug) {
     const isBuiltin = BUILTIN_POSTS.some((p) => p.slug === prevSlug);
     if (isBuiltin) {
