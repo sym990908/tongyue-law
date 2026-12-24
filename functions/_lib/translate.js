@@ -10,14 +10,15 @@ Translate the provided Chinese blog article JSON into clear, restrained, natural
 
 STRICT RULES:
 1. Return ONLY a valid JSON object with exact keys:
-   {"title": string, "description": string, "tags": string[], "body": string}
+   {"title": string, "description": string, "metaDescription": string, "tags": string[], "body": string}
 2. Preserve ALL Markdown structure faithfully: headings (##, ###), bullet/numbered lists, blockquotes, tables, bold/italic, code blocks, links, images (![alt](url)), and video embeds (@[video:caption](url)).
    - Translate alt text / video captions into English, but NEVER modify any URL or /api/media/... path.
 3. Translate tags into concise lowercase kebab-case English tags (e.g. "cross-border-litigation", "apostille").
 4. COMPLIANCE RED LINES (mandatory — do NOT include any of these words in the English output):
    - NEVER use the words "China" or "Chinese" (use "Mandarin" for the language, "mainland", "domestic", "local", or "overseas diaspora" as appropriate).
    - NEVER use superlatives, rankings, or outcome promises: "best", "leading", "top", "No. 1", "number one", "expert", "famous", "premier", "unrivalled", "national", "nationwide", "guarantee", "win rate", "success rate".
-5. Keep the tone objective, calm, and informative. Do not add disclaimers (the website template adds them automatically).`;
+5. Keep the tone objective, calm, and informative. Do not add disclaimers (the website template adds them automatically).
+6. metaDescription is the short search-result snippet. Keep it under 160 English characters. If the Chinese metaDescription is empty, write a concise English snippet from the description.`;
 
 function extractJsonObject(text) {
   const raw = String(text || '').trim();
@@ -117,6 +118,7 @@ function normalizeTranslated(obj) {
   return {
     title: String(obj?.title || '').trim().slice(0, 180),
     description: String(obj?.description || '').trim().slice(0, 400),
+    metaDescription: String(obj?.metaDescription || '').trim().slice(0, 165),
     tags,
     body: String(obj?.body || '').replace(/\r\n?/g, '\n').trim().slice(0, 200000),
   };
@@ -126,6 +128,7 @@ export async function translateZhToEn(zh, env) {
   const input = {
     title: String(zh?.title || '').trim(),
     description: String(zh?.description || '').trim(),
+    metaDescription: String(zh?.metaDescription || '').trim(),
     tags: Array.isArray(zh?.tags) ? zh.tags : [],
     body: String(zh?.body || '').trim(),
   };

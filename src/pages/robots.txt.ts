@@ -12,15 +12,21 @@ const AI_AGENTS = [
   'ClaudeBot',
   'anthropic-ai',
   'Applebot-Extended',
+  'Bytespider',
 ];
 
-const BLOCKED_AGENTS = ['Bytespider', 'CCBot'];
+const BLOCKED_AGENTS = ['CCBot'];
 
 export function GET(context: APIContext) {
   if (isMirrorBuild()) {
     // Allow search crawlers to see canonical tags and the client-side redirect to the primary host.
     const body = [
       'User-agent: *',
+      'Allow: /',
+      `Disallow: ${withBase('/admin/')}`,
+      `Disallow: ${withBase('/api/')}`,
+      '',
+      'User-agent: Bytespider',
       'Allow: /',
       `Disallow: ${withBase('/admin/')}`,
       `Disallow: ${withBase('/api/')}`,

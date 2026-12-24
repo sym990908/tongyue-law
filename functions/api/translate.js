@@ -1,6 +1,6 @@
 // POST /api/translate — Owner-only DeepSeek-V3.2 Chinese -> English translation endpoint.
 // Mode 1: { slug } -> translates a saved post in KV (runs immediately or updates KV)
-// Mode 2: { zh: { title, description, tags, body } } -> returns translated English JSON for editor preview
+// Mode 2: { zh: { title, description, metaDescription, tags, body } } -> returns translated English JSON for editor preview
 import { isAuthorized, json } from '../_lib/auth.js';
 import { getMergedPostBySlug, normalizeSlug } from '../_lib/store.js';
 import { translateZhToEn } from '../_lib/translate.js';
@@ -51,6 +51,7 @@ export async function onRequestPost({ request, env }) {
   const zh = {
     title: String(raw?.zh?.title || '').trim(),
     description: String(raw?.zh?.description || '').trim(),
+    metaDescription: String(raw?.zh?.metaDescription || '').trim(),
     tags: Array.isArray(raw?.zh?.tags)
       ? raw.zh.tags
       : String(raw?.zh?.tags || '')

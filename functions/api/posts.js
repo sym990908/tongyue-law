@@ -23,11 +23,12 @@ function cleanTags(raw) {
   ].slice(0, 10);
 }
 
-function cleanLangSection(raw) {
+function cleanLangSection(raw, lang) {
+  const metaLimit = lang === 'en' ? 165 : 105;
   return {
     title: String(raw?.title ?? '').trim().slice(0, 160),
     description: String(raw?.description ?? '').trim().slice(0, 400),
-    metaDescription: String(raw?.metaDescription ?? '').trim().slice(0, 220),
+    metaDescription: String(raw?.metaDescription ?? '').trim().slice(0, metaLimit),
     tags: cleanTags(raw?.tags),
     body: String(raw?.body ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 200000),
   };
@@ -124,8 +125,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const pubDate = /^\d{4}-\d{2}-\d{2}$/.test(String(raw?.pubDate || '')) ? String(raw.pubDate) : today;
   const draft = Boolean(raw?.draft);
 
-  const zh = cleanLangSection(raw?.zh);
-  const en = cleanLangSection(raw?.en);
+  const zh = cleanLangSection(raw?.zh, 'zh');
+  const en = cleanLangSection(raw?.en, 'en');
 
   const hasZh = hasLangContent({ zh }, 'zh');
   const hasEn = hasLangContent({ en }, 'en');

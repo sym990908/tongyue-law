@@ -53,10 +53,13 @@
   var edDate = document.getElementById('ed-date');
   var edTitle = document.getElementById('ed-title');
   var edDesc = document.getElementById('ed-desc');
+  var edMetaDesc = document.getElementById('ed-meta-desc');
   var edTags = document.getElementById('ed-tags');
   var edBody = document.getElementById('ed-body');
   var edTitleLabel = document.getElementById('ed-title-label');
   var edDescLabel = document.getElementById('ed-desc-label');
+  var edMetaDescLabel = document.getElementById('ed-meta-desc-label');
+  var edMetaDescHint = document.getElementById('ed-meta-desc-hint');
   var edTagsLabel = document.getElementById('ed-tags-label');
   var zhDot = document.getElementById('zh-dot');
   var enDot = document.getElementById('en-dot');
@@ -96,10 +99,26 @@
   var editingOriginalSlug = '';
   var modalKind = 'link';
   var pollTimer = null;
+  function emptyLangState() {
+    return { title: '', description: '', metaDescription: '', tags: '', body: '' };
+  }
+
   var state = {
-    zh: { title: '', description: '', tags: '', body: '' },
-    en: { title: '', description: '', tags: '', body: '' },
+    zh: emptyLangState(),
+    en: emptyLangState(),
   };
+
+  function metaDescLimit(lang) {
+    return lang === 'en' ? 165 : 105;
+  }
+
+  function updateMetaDescHint() {
+    if (!edMetaDesc || !edMetaDescHint) return;
+    var limit = metaDescLimit(activeLang);
+    var len = String(edMetaDesc.value || '').length;
+    edMetaDesc.maxLength = limit;
+    edMetaDescHint.textContent = len + ' / ' + limit + (len ? '' : '（留空则搜索结果使用上方摘要）');
+  }
 
   function todayIso() { return new Date().toISOString().slice(0, 10); }
 
@@ -267,10 +286,12 @@
     var checks = [
       ['中文标题', state.zh.title],
       ['中文摘要', state.zh.description],
+      ['中文搜索摘要', state.zh.metaDescription],
       ['中文标签', state.zh.tags],
       ['中文正文', state.zh.body],
       ['English Title', state.en.title],
       ['English Summary', state.en.description],
+      ['English Search Description', state.en.metaDescription],
       ['English Tags', state.en.tags],
       ['English Body', state.en.body],
     ];
@@ -312,6 +333,7 @@
     state[activeLang] = {
       title: edTitle.value,
       description: edDesc.value,
+      metaDescription: edMetaDesc.value,
       tags: edTags.value,
       body: edBody.value,
     };
@@ -323,19 +345,25 @@
     var cur = state[lang];
     edTitle.value = cur.title || '';
     edDesc.value = cur.description || '';
+    edMetaDesc.value = cur.metaDescription || '';
     edTags.value = cur.tags || '';
     edBody.value = cur.body || '';
     if (lang === 'zh') {
       edTitleLabel.textContent = '中文标题';
-      edDescLabel.textContent = '中文摘要（用于首页列表与搜索引擎）';
+      edDescLabel.textContent = '中文摘要（用于首页列表与文章开头）';
+      edMetaDescLabel.textContent = '中文搜索摘要（用于搜索结果，建议不超过 105 字）';
       edTagsLabel.textContent = '中文标签（逗号分隔）';
       edTitle.placeholder = '输入中文文章标题';
+      edMetaDesc.placeholder = '留空则搜索结果使用上方摘要';
     } else {
       edTitleLabel.textContent = 'English Title';
-      edDescLabel.textContent = 'English Summary (for cards & SEO)';
+      edDescLabel.textContent = 'English Summary (for cards and article intro)';
+      edMetaDescLabel.textContent = 'English search description (for search results, up to 165 characters)';
       edTagsLabel.textContent = 'English Tags (comma-separated)';
       edTitle.placeholder = '留空并在发布时勾选自动翻译，或点击上方「✨ AI 立即翻译英文」';
+      edMetaDesc.placeholder = 'Leave blank to reuse the summary above in search results';
     }
+    updateMetaDescHint();
     Array.prototype.slice.call(document.querySelectorAll('[data-ed-lang]')).forEach(function (b) {
       b.classList.toggle('active', b.dataset.edLang === lang);
     });
@@ -480,6 +508,7 @@
           state.en = {
             title: item.en.title || '',
             description: item.en.description || '',
+            metaDescription: item.en.metaDescription || '',
             tags: Array.isArray(item.en.tags) ? item.en.tags.join(', ') : '',
             body: item.en.body || '',
           };
@@ -692,8 +721,8 @@
     edDate.value = todayIso();
     edAutoTranslate.checked = true;
     state = {
-      zh: { title: '', description: '', tags: '', body: '' },
-      en: { title: '', description: '', tags: '', body: '' },
+      zh: emptyLangState(),
+      en: emptyLangState(),
     };
     editorStatus.className = 'form-status';
     editorStatus.textContent = '';
@@ -712,12 +741,14 @@
       zh: {
         title: (post.zh && post.zh.title) || '',
         description: (post.zh && post.zh.description) || '',
+        metaDescription: (post.zh && post.zh.metaDescription) || '',
         tags: post.zh && Array.isArray(post.zh.tags) ? post.zh.tags.join(', ') : '',
         body: (post.zh && post.zh.body) || '',
       },
       en: {
         title: (post.en && post.en.title) || '',
         description: (post.en && post.en.description) || '',
+        metaDescription: (post.en && post.en.metaDescription) || '',
         tags: post.en && Array.isArray(post.en.tags) ? post.en.tags.join(', ') : '',
         body: (post.en && post.en.body) || '',
       },
@@ -757,6 +788,7 @@
           state.en = {
             title: en.title || '',
             description: en.description || '',
+            metaDescription: en.metaDescription || '',
             tags: Array.isArray(en.tags) ? en.tags.join(', ') : '',
             body: en.body || '',
           };
@@ -798,7 +830,12 @@
     });
   });
 
-  [edTitle, edDesc, edTags, edBody].forEach(function (el) { el.addEventListener('input', updatePreview); });
+  [edTitle, edDesc, edMetaDesc, edTags, edBody].forEach(function (el) {
+    el.addEventListener('input', function () {
+      if (el === edMetaDesc) updateMetaDescHint();
+      updatePreview();
+    });
+  });
 
   Array.prototype.slice.call(document.querySelectorAll('[data-md]')).forEach(function (btn) {
     btn.addEventListener('click', function () {

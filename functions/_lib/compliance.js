@@ -40,10 +40,12 @@ export function auditPostCompliance(post) {
   const sections = [
     { label: '中文标题', text: post?.zh?.title },
     { label: '中文摘要', text: post?.zh?.description },
+    { label: '中文搜索摘要', text: post?.zh?.metaDescription },
     { label: '中文标签', text: Array.isArray(post?.zh?.tags) ? post.zh.tags.join(' ') : '' },
     { label: '中文正文', text: post?.zh?.body },
     { label: 'English Title', text: post?.en?.title },
     { label: 'English Summary', text: post?.en?.description },
+    { label: 'English Search Description', text: post?.en?.metaDescription },
     { label: 'English Tags', text: Array.isArray(post?.en?.tags) ? post.en.tags.join(' ') : '' },
     { label: 'English Body', text: post?.en?.body },
   ];

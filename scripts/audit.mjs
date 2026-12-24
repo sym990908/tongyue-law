@@ -199,8 +199,11 @@ if (mirrorRobots) {
   if (robots && !robots.includes('Allow: /api/media/')) errors.push('robots.txt: missing Allow: /api/media/ for uploaded article images');
   if (robots && !robots.includes('Disallow: /admin/')) errors.push('robots.txt: missing admin disallow');
 }
-if (robots && !/User-agent:\s*Bytespider\r?\nDisallow:\s*\//.test(robots)) {
-  errors.push('robots.txt: missing Bytespider Disallow: / rule');
+if (robots && /User-agent:\s*Bytespider\r?\nDisallow:\s*\//.test(robots)) {
+  errors.push('robots.txt: Bytespider should be allowed to crawl public pages');
+}
+if (robots && !robots.includes('Bytespider')) {
+  errors.push('robots.txt: missing Bytespider allow rule');
 }
 if (robots && !/User-agent:\s*CCBot\r?\nDisallow:\s*\//.test(robots)) {
   errors.push('robots.txt: missing CCBot Disallow: / rule');

@@ -2,8 +2,8 @@
 // Each KV record lives at key `post:<slug>` with shape:
 // {
 //   slug, category, pubDate (YYYY-MM-DD), updatedDate?, draft: boolean, deleted?: boolean,
-//   zh: { title, description, tags: string[], body },
-//   en: { title, description, tags: string[], body }
+//   zh: { title, description, metaDescription, tags: string[], body },
+//   en: { title, description, metaDescription, tags: string[], body }
 // }
 import { BUILTIN_POSTS } from './builtin-posts.js';
 

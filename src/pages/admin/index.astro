@@ -116,12 +116,17 @@ const assetV = String(Date.now());
                 <input id="ed-title" type="text" maxlength="160" placeholder="输入文章标题" />
               </div>
               <div class="field">
-                <label for="ed-desc" id="ed-desc-label">中文摘要（用于列表与搜索引擎）</label>
+                <label for="ed-desc" id="ed-desc-label">中文摘要（用于首页列表与文章开头）</label>
                 <input id="ed-desc" type="text" maxlength="400" placeholder="一两句话概括本文要点" />
               </div>
               <div class="field">
                 <label for="ed-tags" id="ed-tags-label">中文标签（逗号分隔）</label>
                 <input id="ed-tags" type="text" placeholder="例如：涉外诉讼, 公证认证" />
+              </div>
+              <div class="field span-2">
+                <label for="ed-meta-desc" id="ed-meta-desc-label">中文搜索摘要（用于搜索结果，建议不超过 105 字）</label>
+                <input id="ed-meta-desc" type="text" maxlength="105" placeholder="留空则搜索结果使用上方摘要" />
+                <p class="fineprint" id="ed-meta-desc-hint">0 / 105</p>
               </div>
             </div>
           </div>

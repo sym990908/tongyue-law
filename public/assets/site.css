@@ -343,6 +343,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-2); 
 .view-tabs { display: flex; gap: 6px; }
 .editor-fields { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
 .editor-fields-grid { display: grid; gap: 12px; }
+.editor-fields-grid .span-2 { grid-column: 1 / -1; }
+.editor-fields .fineprint { margin: 6px 0 0; }
 
 .md-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: var(--alt); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; align-items: center; }
 .tb-btn { font: inherit; font-size: .84rem; padding: 4px 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
