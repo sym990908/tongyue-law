@@ -19,7 +19,6 @@ const assetV = String(Date.now());
     <div class="admin-login-box form">
       <p class="kicker">浙江金道律师事务所 · 站点拥有者后台</p>
       <h1>童越 律师 · 博客管理</h1>
-      <p class="fineprint">仅限站点拥有者登录，用于在线撰写与发布双语 Markdown 文章、上传图片及查看咨询留言。</p>
       <form id="login-form">
         <div class="field">
           <label for="login-password">管理密码</label>
@@ -36,7 +35,6 @@ const assetV = String(Date.now());
         <button id="login-btn" class="btn btn-block" type="submit">登录进入后台</button>
         <div id="login-status" class="form-status" role="status" aria-live="polite"></div>
       </form>
-      <p class="fineprint">安全策略：连续失败 3 次锁定 30 分钟，24 小时累计 5 次锁定 24 小时，异常高频探测将自动全局保护。</p>
       <p class="fineprint"><a href={withBase('/')}>← 返回博客首页</a></p>
     </div>
   </section>
@@ -93,7 +91,7 @@ const assetV = String(Date.now());
                 <label for="ed-title" id="ed-title-label">标题</label>
                 <div class="title-row">
                   <input id="ed-title" type="text" maxlength="160" placeholder="输入文章标题，或写好正文后生成" />
-                  <button type="button" id="ai-title-btn" class="btn btn-ghost btn-sm" disabled>AI 生成标题</button>
+                  <button type="button" id="ai-title-btn" class="btn btn-ghost" disabled>AI 生成标题</button>
                 </div>
               </div>
               <div class="field span-2">
@@ -155,7 +153,7 @@ const assetV = String(Date.now());
             <div class="editor-footer-left">
               <label class="auto-translate-opt">
                 <input id="ed-auto-translate" type="checkbox" checked />
-                <span>发布时后台自动翻译英文版（DeepSeek-V3.2，覆盖空/旧英文）</span>
+                <span>发布时后台自动翻译英文版</span>
               </label>
               <span id="upload-hint" class="fineprint">支持拖拽/粘贴图片（4 MB 内），视频支持 B站 / YouTube / Vimeo / MP4 及外链卡片。</span>
             </div>
