@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2733">图 11　UCP 600 信用证独立抽象性与止付令审查节点</text>
+  <line x1="180" y1="46" x2="680" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Upper Layer: Underlying Contract (Separated) -->
+  <rect x="44" y="64" width="772" height="60" rx="6" fill="#f7efe3" stroke="#8a6a3f" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="64" y="88" font-size="13" font-weight="600" fill="#8a6a3f">基础买卖合同层（买方 ⇄ 卖方：货物质量、装运数量、违约索赔）</text>
+  <text x="64" y="109" font-size="11" fill="#56606b">UCP 600 第 4–5 条独立原则：银行仅处理单据而非货物，普通质量瑕疵或交货迟延不能阻却银行见单付款</text>
+
+  <!-- Firewall Bar -->
+  <rect x="44" y="136" width="772" height="26" rx="4" fill="#1f3a5a"/>
+  <text x="430" y="153" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">单证独立隔离墙（仅在构成“实质性信用证欺诈”且无善意第三人受保护情形下，法院方可签发止付令）</text>
+
+  <!-- Bottom Flow: 4 Steps -->
+  <rect x="44" y="180" width="174" height="142" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <text x="131" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f3a5a">1. 交单期限窗口</text>
+  <text x="58" y="228" font-size="10.8" fill="#465260">装运日后 21 个日历日内</text>
+  <text x="58" y="246" font-size="10.8" fill="#465260">且不得晚于信用证到期日</text>
+  <text x="58" y="272" font-size="10.5" fill="#8a6a3f">核查：提单、商业发票、</text>
+  <text x="58" y="288" font-size="10.5" fill="#8a6a3f">保险单、产地证一致度</text>
+
+  <line x1="218" y1="251" x2="242" y2="251" stroke="#1f3a5a" stroke-width="2"/>
+  <polygon points="244,251 236,246 236,256" fill="#1f3a5a"/>
+
+  <rect x="244" y="180" width="174" height="142" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <text x="331" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f3a5a">2. 5 个银行工作日审单</text>
+  <text x="258" y="228" font-size="10.8" fill="#465260">UCP 600 第 14(b)/16 条</text>
+  <text x="258" y="246" font-size="10.8" fill="#465260">逾期未发规范拒付通知，</text>
+  <text x="258" y="264" font-size="10.8" fill="#465260">银行丧失主张不符点权利</text>
+  <text x="258" y="288" font-size="10.5" fill="#8a6a3f">须一次性列明全部不符点</text>
+
+  <line x1="418" y1="251" x2="442" y2="251" stroke="#1f3a5a" stroke-width="2"/>
+  <polygon points="444,251 436,246 436,256" fill="#1f3a5a"/>
+
+  <rect x="444" y="180" width="174" height="142" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <text x="531" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a6a3f">3. 欺诈例外止付门槛</text>
+  <text x="458" y="228" font-size="10.8" fill="#465260">伪造单据、恶意不交货、</text>
+  <text x="458" y="246" font-size="10.8" fill="#465260">交付毫无价值货物等情形</text>
+  <text x="458" y="272" font-size="10.5" fill="#1f3a5a">须在法院 48 小时审查内</text>
+  <text x="458" y="288" font-size="10.5" fill="#1f3a5a">提交强证据并提供足额担保</text>
+
+  <line x1="618" y1="251" x2="642" y2="251" stroke="#1f3a5a" stroke-width="2"/>
+  <polygon points="644,251 636,246 636,256" fill="#1f3a5a"/>
+
+  <rect x="644" y="180" width="172" height="142" rx="6" fill="#ffffff" stroke="#2c5079" stroke-width="1.5"/>
+  <text x="730" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2c5079">4. 欺诈例外之例外</text>
+  <text x="658" y="228" font-size="10.8" fill="#465260">指定行善意议付、保兑行</text>
+  <text x="658" y="246" font-size="10.8" fill="#465260">善意承兑或延期付款承诺</text>
+  <text x="658" y="264" font-size="10.8" fill="#465260">已生效时，不得中止支付</text>
+  <text x="658" y="288" font-size="10.5" fill="#8a6a3f">须核查是否属远期议付</text>
+
+  <!-- Footer -->
+  <rect x="44" y="340" width="772" height="30" rx="4" fill="#ebf0f5"/>
+  <text x="430" y="360" text-anchor="middle" font-size="11" fill="#1f3a5a">风险提示：跨境保理回款同样高度依赖应收账款真实性、通知债务人回执以及有追索权与无追索权边界的书面锁定</text>
+</svg>

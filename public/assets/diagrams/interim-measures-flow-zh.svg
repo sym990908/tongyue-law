@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="860" height="400" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2733">图 10　跨境资产保全与临时救济三线协同路径</text>
+  <line x1="180" y1="46" x2="680" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Column 1: Mainland Court -->
+  <rect x="28" y="66" width="256" height="270" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.6"/>
+  <rect x="28" y="66" width="256" height="36" rx="6" fill="#1f3a5a"/>
+  <text x="156" y="89" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">路径 A：内地法院诉前 / 诉中保全</text>
+  <text x="44" y="124" font-size="11.5" font-weight="600" fill="#1f3a5a">适用前提</text>
+  <text x="44" y="142" font-size="11" fill="#465260">内地法院有管辖权，或内地仲裁机构</text>
+  <text x="44" y="158" font-size="11" fill="#465260">受理后转交财产所在地中院审查</text>
+  <text x="44" y="186" font-size="11.5" font-weight="600" fill="#1f3a5a">关键时限与担保</text>
+  <text x="44" y="204" font-size="11" fill="#465260">诉前保全须 30 日内起诉或申请仲裁</text>
+  <text x="44" y="220" font-size="11" fill="#465260">通常要求足额担保或诉讼保全责任险</text>
+  <text x="44" y="248" font-size="11.5" font-weight="600" fill="#8a6a3f">实务焦点</text>
+  <text x="44" y="266" font-size="11" fill="#465260">诉前先做静默工商、不动产、股权及</text>
+  <text x="44" y="282" font-size="11" fill="#465260">开户行线索摸排，避免打草惊蛇转移</text>
+  <text x="44" y="316" font-size="10.5" fill="#1f3a5a">依据：《民诉法》第 103–104 条</text>
+
+  <!-- Column 2: Mainland-HK Arbitral Arrangement -->
+  <rect x="302" y="66" width="256" height="270" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.6"/>
+  <rect x="302" y="66" width="256" height="36" rx="6" fill="#8a6a3f"/>
+  <text x="430" y="89" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">路径 B：香港仲裁赴内地保全通道</text>
+  <text x="318" y="124" font-size="11.5" font-weight="600" fill="#8a6a3f">适用前提</text>
+  <text x="318" y="142" font-size="11" fill="#465260">须为“香港仲裁地”且由名单内机构</text>
+  <text x="318" y="158" font-size="11" fill="#465260">（如 HKIAC、CIETAC HK）管理</text>
+  <text x="318" y="186" font-size="11.5" font-weight="600" fill="#8a6a3f">转递机制</text>
+  <text x="318" y="204" font-size="11" fill="#465260">仲裁受理前可直接向中院申请，须</text>
+  <text x="318" y="220" font-size="11" fill="#465260">30 日内补交受理函；受理后由机构转递</text>
+  <text x="318" y="248" font-size="11.5" font-weight="600" fill="#1f3a5a">实务焦点</text>
+  <text x="318" y="266" font-size="11" fill="#465260">临时仲裁无法直通；香港法院亦可</text>
+  <text x="318" y="282" font-size="11" fill="#465260">为内地机构仲裁提供境外冻产协助</text>
+  <text x="318" y="316" font-size="10.5" fill="#8a6a3f">依据：2019 年《仲裁保全互助安排》</text>
+
+  <!-- Column 3: Common Law Freezing Order -->
+  <rect x="576" y="66" width="256" height="270" rx="6" fill="#ffffff" stroke="#2c5079" stroke-width="1.6"/>
+  <rect x="576" y="66" width="256" height="36" rx="6" fill="#2c5079"/>
+  <text x="704" y="89" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">路径 C：普通法系单方冻产禁令</text>
+  <text x="592" y="124" font-size="11.5" font-weight="600" fill="#2c5079">典型工具</text>
+  <text x="592" y="142" font-size="11" fill="#465260">Mareva 资产冻结令（含全球冻产）</text>
+  <text x="592" y="158" font-size="11" fill="#465260">与 Norwich Pharmacal 银行信息披露令</text>
+  <text x="592" y="186" font-size="11.5" font-weight="600" fill="#2c5079">核心审查门槛</text>
+  <text x="592" y="204" font-size="11" fill="#465260">须证明可争辩案情、真实转移风险</text>
+  <text x="592" y="220" font-size="11" fill="#465260">并履行全面坦诚披露义务 + 赔偿承诺</text>
+  <text x="592" y="248" font-size="11.5" font-weight="600" fill="#8a6a3f">实务焦点</text>
+  <text x="592" y="266" font-size="11" fill="#465260">遗漏不利事实可能导致禁令被撤销</text>
+  <text x="592" y="282" font-size="11" fill="#465260">并承担惩罚性律师费与损害赔偿</text>
+  <text x="592" y="316" font-size="10.5" fill="#2c5079">适用法域：香港、新加坡、英属离岸等</text>
+
+  <!-- Footer bar -->
+  <rect x="28" y="352" width="804" height="30" rx="4" fill="#ebf0f5"/>
+  <text x="430" y="372" text-anchor="middle" font-size="11" fill="#1f3a5a">协同原则：先锁定实际资产所在法域，再同步安排“内地查封 + 境外单方禁令 + 银行披露令”，将时间差压缩在 24–72 小时内</text>
+</svg>

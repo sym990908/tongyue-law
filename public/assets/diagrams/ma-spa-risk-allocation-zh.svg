@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2733">图 12　跨境并购股权收购协议（SPA）全周期风险切分图</text>
+  <line x1="170" y1="46" x2="690" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Timeline backbone -->
+  <line x1="60" y1="92" x2="800" y2="92" stroke="#1f3a5a" stroke-width="2.5"/>
+  <circle cx="135" cy="92" r="8" fill="#1f3a5a"/>
+  <circle cx="332" cy="92" r="8" fill="#2c5079"/>
+  <circle cx="529" cy="92" r="8" fill="#8a6a3f"/>
+  <circle cx="726" cy="92" r="8" fill="#1f3a5a"/>
+
+  <text x="135" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">签约日 Signing</text>
+  <text x="332" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5079">过渡期 Interim</text>
+  <text x="529" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a3f">交割日 Closing</text>
+  <text x="726" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">交割后 Post-Closing</text>
+
+  <!-- 4 Cards -->
+  <rect x="44" y="114" width="182" height="214" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <text x="135" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f3a5a">定价与披露锚定</text>
+  <text x="56" y="164" font-size="10.8" fill="#465260">• 锁箱机制 vs 交割账目</text>
+  <text x="56" y="184" font-size="10.8" fill="#465260">• 披露函公平披露门槛</text>
+  <text x="56" y="204" font-size="10.8" fill="#465260">• 已知缺陷转入特别赔偿</text>
+  <text x="56" y="224" font-size="10.8" fill="#465260">• 关键雇员与控制权变更</text>
+  <text x="56" y="244" font-size="10.8" fill="#465260">  同意清单提前锁死</text>
+  <text x="56" y="294" font-size="10.3" fill="#8a6a3f">核心：漏损界定与沙袋条款</text>
+
+  <rect x="241" y="114" width="182" height="214" rx="6" fill="#ffffff" stroke="#2c5079" stroke-width="1.5"/>
+  <text x="332" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2c5079">先决条件与长止日</text>
+  <text x="253" y="164" font-size="10.8" fill="#465260">• 反垄断、FDI 与 ODI 审批</text>
+  <text x="253" y="184" font-size="10.8" fill="#465260">• 正常经营承诺清单</text>
+  <text x="253" y="204" font-size="10.8" fill="#465260">• 重大不利变化（MAC）</text>
+  <text x="253" y="224" font-size="10.8" fill="#465260">• 反向分手费与长止日</text>
+  <text x="253" y="244" font-size="10.8" fill="#465260">  （Long-Stop Date）触发</text>
+  <text x="253" y="294" font-size="10.3" fill="#8a6a3f">核心：审批责任归属与退出权</text>
+
+  <rect x="438" y="114" width="182" height="214" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <text x="529" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a6a3f">交割资金与权属切换</text>
+  <text x="450" y="164" font-size="10.8" fill="#465260">• 陈述保证交割日重述</text>
+  <text x="450" y="184" font-size="10.8" fill="#465260">• 监管账户留置尾款</text>
+  <text x="450" y="204" font-size="10.8" fill="#465260">• 股权过户与董事改选</text>
+  <text x="450" y="224" font-size="10.8" fill="#465260">• 预提税代扣代缴凭证</text>
+  <text x="450" y="244" font-size="10.8" fill="#465260">• W&amp;I 保险保单生效</text>
+  <text x="450" y="294" font-size="10.3" fill="#1f3a5a">核心：付款与过户严格同步</text>
+
+  <rect x="635" y="114" width="181" height="214" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <text x="725" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f3a5a">索赔边界与调价结算</text>
+  <text x="647" y="164" font-size="10.8" fill="#465260">• 单项起赔与起赔篮子</text>
+  <text x="647" y="184" font-size="10.8" fill="#465260">• 商业 vs 基础保证上限</text>
+  <text x="647" y="204" font-size="10.8" fill="#465260">• 税务与合规存续期更长</text>
+  <text x="647" y="224" font-size="10.8" fill="#465260">• 交割调价与业绩对价</text>
+  <text x="647" y="244" font-size="10.8" fill="#465260">  （Earn-out）审计机制</text>
+  <text x="647" y="294" font-size="10.3" fill="#8a6a3f">核心：共管释放与抵销权</text>
+
+  <!-- Footer -->
+  <rect x="44" y="344" width="772" height="28" rx="4" fill="#ebf0f5"/>
+  <text x="430" y="362" text-anchor="middle" font-size="11" fill="#1f3a5a">实务要点：尽调中已发现的税务、环保或权属瑕疵，不能指望普通陈述保证兜底，应单列不受起赔篮子限制的特别赔偿条款</text>
+</svg>

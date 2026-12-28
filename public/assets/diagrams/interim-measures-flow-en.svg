@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="860" height="400" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1d2733">Figure 10 — Three-Track Cross-Border Asset Preservation &amp; Interim Relief</text>
+  <line x1="160" y1="46" x2="700" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Column 1 -->
+  <rect x="28" y="66" width="256" height="270" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.6"/>
+  <rect x="28" y="66" width="256" height="36" rx="6" fill="#1f3a5a"/>
+  <text x="156" y="89" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">Track A: Domestic Court Preservation</text>
+  <text x="44" y="124" font-size="11.5" font-weight="600" fill="#1f3a5a">Gateway</text>
+  <text x="44" y="142" font-size="10.8" fill="#465260">Domestic court jurisdiction, or domestic</text>
+  <text x="44" y="158" font-size="10.8" fill="#465260">arbitral institution referral to local court</text>
+  <text x="44" y="186" font-size="11.5" font-weight="600" fill="#1f3a5a">Deadlines &amp; Security</text>
+  <text x="44" y="204" font-size="10.8" fill="#465260">File suit/arbitration within 30 days of</text>
+  <text x="44" y="220" font-size="10.8" fill="#465260">pre-suit freeze; bond or liability policy</text>
+  <text x="44" y="248" font-size="11.5" font-weight="600" fill="#8a6a3f">Practice Focus</text>
+  <text x="44" y="266" font-size="10.8" fill="#465260">Run quiet registry, title, equity, and</text>
+  <text x="44" y="282" font-size="10.8" fill="#465260">bank-account traces before alerting debtor</text>
+  <text x="44" y="316" font-size="10.3" fill="#1f3a5a">Basis: Civil Procedure Law Arts. 103–104</text>
+
+  <!-- Column 2 -->
+  <rect x="302" y="66" width="256" height="270" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.6"/>
+  <rect x="302" y="66" width="256" height="36" rx="6" fill="#8a6a3f"/>
+  <text x="430" y="89" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">Track B: HK–Mainland Arbitral Bridge</text>
+  <text x="318" y="124" font-size="11.5" font-weight="600" fill="#8a6a3f">Gateway</text>
+  <text x="318" y="142" font-size="10.8" fill="#465260">Hong Kong–seated arbitration administered</text>
+  <text x="318" y="158" font-size="10.8" fill="#465260">by designated bodies (HKIAC, CIETAC HK)</text>
+  <text x="318" y="186" font-size="11.5" font-weight="600" fill="#8a6a3f">Transmission Rules</text>
+  <text x="318" y="204" font-size="10.8" fill="#465260">Direct pre-filing application with 30-day</text>
+  <text x="318" y="220" font-size="10.8" fill="#465260">acceptance letter, or institutional relay</text>
+  <text x="318" y="248" font-size="11.5" font-weight="600" fill="#1f3a5a">Practice Focus</text>
+  <text x="318" y="266" font-size="10.8" fill="#465260">Ad hoc arbitrations excluded; HK courts</text>
+  <text x="318" y="282" font-size="10.8" fill="#465260">also grant interim relief for onshore seats</text>
+  <text x="318" y="316" font-size="10.3" fill="#8a6a3f">Basis: 2019 Interim Measures Arrangement</text>
+
+  <!-- Column 3 -->
+  <rect x="576" y="66" width="256" height="270" rx="6" fill="#ffffff" stroke="#2c5079" stroke-width="1.6"/>
+  <rect x="576" y="66" width="256" height="36" rx="6" fill="#2c5079"/>
+  <text x="704" y="89" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">Track C: Common-Law Freezing Orders</text>
+  <text x="592" y="124" font-size="11.5" font-weight="600" fill="#2c5079">Core Remedies</text>
+  <text x="592" y="142" font-size="10.8" fill="#465260">Mareva / worldwide freezing injunctions</text>
+  <text x="592" y="158" font-size="10.8" fill="#465260">and Norwich Pharmacal bank disclosures</text>
+  <text x="592" y="186" font-size="11.5" font-weight="600" fill="#2c5079">Threshold Requirements</text>
+  <text x="592" y="204" font-size="10.8" fill="#465260">Good arguable case, real dissipation risk,</text>
+  <text x="592" y="220" font-size="10.8" fill="#465260">full and frank disclosure, cross-undertaking</text>
+  <text x="592" y="248" font-size="11.5" font-weight="600" fill="#8a6a3f">Practice Focus</text>
+  <text x="592" y="266" font-size="10.8" fill="#465260">Material non-disclosure risks discharge,</text>
+  <text x="592" y="282" font-size="10.8" fill="#465260">indemnity costs, and inquiry as to damages</text>
+  <text x="592" y="316" font-size="10.3" fill="#2c5079">Forums: Hong Kong, Singapore, BVI, Cayman</text>
+
+  <!-- Footer bar -->
+  <rect x="28" y="352" width="804" height="30" rx="4" fill="#ebf0f5"/>
+  <text x="430" y="372" text-anchor="middle" font-size="10.8" fill="#1f3a5a">Coordination rule: Map asset situs first, then synchronize domestic attachment with ex parte freezing and disclosure orders within 24–72 hours</text>
+</svg>

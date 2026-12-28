@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="860" height="390" fill="#f7f5f0" rx="8"/>
+  <text x="430" y="34" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1d2733">Figure 11 — UCP 600 Independence Principle &amp; L/C Injunction Gates</text>
+  <line x1="160" y1="46" x2="700" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Underlying Contract -->
+  <rect x="44" y="64" width="772" height="60" rx="6" fill="#f7efe3" stroke="#8a6a3f" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="64" y="88" font-size="12.5" font-weight="600" fill="#8a6a3f">Underlying Sale Contract Layer (Buyer ⇄ Seller: quality defects, quantity shortfalls, delay claims)</text>
+  <text x="64" y="109" font-size="10.8" fill="#56606b">UCP 600 Arts. 4–5: Banks deal with documents, not goods; ordinary commercial breach does not stop payment under a complying presentation</text>
+
+  <!-- Firewall -->
+  <rect x="44" y="136" width="772" height="26" rx="4" fill="#1f3a5a"/>
+  <text x="430" y="153" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Documentary Autonomy Wall — Injunctions apply only for material L/C fraud where no protected bona fide third party intervenes</text>
+
+  <!-- Step 1 -->
+  <rect x="44" y="180" width="174" height="142" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <text x="131" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">1. Presentation Window</text>
+  <text x="58" y="228" font-size="10.5" fill="#465260">Within 21 calendar days of</text>
+  <text x="58" y="245" font-size="10.5" fill="#465260">shipment and before expiry</text>
+  <text x="58" y="271" font-size="10.3" fill="#8a6a3f">Check B/L, invoice, policy,</text>
+  <text x="58" y="287" font-size="10.3" fill="#8a6a3f">and origin data alignment</text>
+
+  <line x1="218" y1="251" x2="242" y2="251" stroke="#1f3a5a" stroke-width="2"/>
+  <polygon points="244,251 236,246 236,256" fill="#1f3a5a"/>
+
+  <!-- Step 2 -->
+  <rect x="244" y="180" width="174" height="142" rx="6" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.5"/>
+  <text x="331" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#1f3a5a">2. 5-Banking-Day Rule</text>
+  <text x="258" y="228" font-size="10.5" fill="#465260">UCP 600 Arts. 14(b) &amp; 16</text>
+  <text x="258" y="245" font-size="10.5" fill="#465260">Late or defective refusal</text>
+  <text x="258" y="262" font-size="10.5" fill="#465260">precludes discrepancy claims</text>
+  <text x="258" y="287" font-size="10.3" fill="#8a6a3f">Single notice lists all defects</text>
+
+  <line x1="418" y1="251" x2="442" y2="251" stroke="#1f3a5a" stroke-width="2"/>
+  <polygon points="444,251 436,246 436,256" fill="#1f3a5a"/>
+
+  <!-- Step 3 -->
+  <rect x="444" y="180" width="174" height="142" rx="6" fill="#ffffff" stroke="#8a6a3f" stroke-width="1.5"/>
+  <text x="531" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a3f">3. Fraud-Exception Gate</text>
+  <text x="458" y="228" font-size="10.5" fill="#465260">Forged documents, sham</text>
+  <text x="458" y="245" font-size="10.5" fill="#465260">shipment, worthless cargo</text>
+  <text x="458" y="271" font-size="10.3" fill="#1f3a5a">Requires clear proof plus full</text>
+  <text x="458" y="287" font-size="10.3" fill="#1f3a5a">court security within 48 hrs</text>
+
+  <line x1="618" y1="251" x2="642" y2="251" stroke="#1f3a5a" stroke-width="2"/>
+  <polygon points="644,251 636,246 636,256" fill="#1f3a5a"/>
+
+  <!-- Step 4 -->
+  <rect x="644" y="180" width="172" height="142" rx="6" fill="#ffffff" stroke="#2c5079" stroke-width="1.5"/>
+  <text x="730" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#2c5079">4. Protected Third Party</text>
+  <text x="658" y="228" font-size="10.5" fill="#465260">Bona fide nominated bank</text>
+  <text x="658" y="245" font-size="10.5" fill="#465260">negotiation, acceptance, or</text>
+  <text x="658" y="262" font-size="10.5" fill="#465260">confirmed payment bars stop</text>
+  <text x="658" y="287" font-size="10.3" fill="#8a6a3f">Verify usance discounting</text>
+
+  <!-- Footer -->
+  <rect x="44" y="340" width="772" height="30" rx="4" fill="#ebf0f5"/>
+  <text x="430" y="360" text-anchor="middle" font-size="10.6" fill="#1f3a5a">Practice note: Cross-border factoring recovery likewise hinges on genuine receivables, verified debtor notice, and recourse scope</text>
+</svg>
